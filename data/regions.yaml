@@ -134,6 +134,16 @@ regions:
     provider: South West Water
     headline: "The collated England forecasts do not include the Isles of Scilly."
     sources: [ea_wrmp24]
+  humber_bank:
+    name: South Humber Bank zone
+    provider: Anglian Water
+    headline: "The collated England forecasts give no balance for the South Humber Bank zone."
+    sources: [ea_wrmp24]
+  barepot:
+    name: Barepot zone
+    provider: United Utilities
+    headline: "The collated England forecasts give no balance for the Barepot zone."
+    sources: [ea_wrmp24]
 
 nations:
   England:

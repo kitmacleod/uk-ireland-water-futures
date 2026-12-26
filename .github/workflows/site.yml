@@ -15,8 +15,8 @@ jobs:
         with: { node-version: 22 }
       - uses: quarto-dev/quarto-actions/setup@v2
         with: { version: 1.11.10 }
-      - run: npm install --no-audit --no-fund
-      - run: npm test
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
       - run: quarto render site
       - run: npx playwright install --with-deps chromium
       - run: npm run test:site
