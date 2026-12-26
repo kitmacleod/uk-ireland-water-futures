@@ -1,0 +1,14 @@
+---
+title: "Design decisions"
+listing:
+  contents: decisions
+  type: table
+  fields: [title, status]
+  field-display-names: {title: Decision, status: Status}
+  sort: "order"
+  sort-ui: false
+  filter-ui: false
+  page-size: 50
+---
+
+These records explain the main choices behind the site, what else was considered, and what each choice costs.

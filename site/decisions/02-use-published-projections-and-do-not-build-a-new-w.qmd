@@ -1,0 +1,24 @@
+---
+title: "2. Use published projections and do not build a new water model"
+status: "Accepted for this stage, 26 December 2026"
+order: 2
+toc: false
+---
+
+**Status:** Accepted for this stage, 26 December 2026
+
+## Context
+
+Water companies, UKCEH and the Environment Agency already publish reviewed projections. More datasets are expected later.
+
+## Decision
+
+Select, combine and explain existing results. Limit new calculation to averages, changes and unit conversions. Keep a source register so that datasets can be added without changing the design.
+
+## Rejected
+
+Building our own hydrological and demand model would allow custom scenarios. It would also need specialist calibration and would carry less authority.
+
+## Consequences
+
+The site inherits each source's gaps and update cycle. Users cannot invent their own scenarios in version 1.

@@ -1,0 +1,24 @@
+---
+title: "7. Calculate everything in advance and publish files"
+status: "Proposed"
+order: 7
+toc: false
+---
+
+**Status:** Proposed
+
+## Context
+
+Sources change at most a few times a year, and there is a limited number of zones and gauges.
+
+## Decision
+
+Run a Python pipeline that writes JSON files. Run no live database or server code.
+
+## Rejected
+
+A database with an API suits open-ended questions, but it adds cost, maintenance and a security surface that version 1 does not need.
+
+## Consequences
+
+Hosting is cheap and results are reproducible. A new source needs a pipeline run.

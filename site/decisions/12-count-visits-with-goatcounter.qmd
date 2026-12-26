@@ -1,0 +1,24 @@
+---
+title: "12. Count visits with GoatCounter"
+status: "Accepted, 26 December 2026"
+order: 12
+toc: false
+---
+
+**Status:** Accepted, 26 December 2026
+
+## Context
+
+The project needs to know whether the site is used, without tracking people.
+
+## Decision
+
+Use GoatCounter, which sets no cookies. Send only the page path, never the chosen place. Say so in the footer.
+
+## Rejected
+
+Google Analytics gives more detail but needs a consent banner and shares data more widely.
+
+## Consequences
+
+There is no record of which places people look up, so popular places cannot be ranked.

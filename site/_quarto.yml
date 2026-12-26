@@ -1,0 +1,41 @@
+project:
+  type: website
+  resources: [app/, data/, vendor/, fonts/]
+
+website:
+  title: "Water futures"
+  description: "How water supply and demand are projected to change across the UK and Ireland, in about 2035 and 2050."
+  site-url: https://kitmacleod.github.io/uk-ireland-water-futures/
+  repo-url: https://github.com/kitmacleod/uk-ireland-water-futures
+  search: false
+  sidebar:
+    style: docked
+    collapse-level: 2
+    contents:
+      - text: Explore a place
+        href: index.qmd
+      - text: What this adds
+        href: added-value.qmd
+      - text: Methodology
+        href: methodology.qmd
+      - text: Countries compared
+        href: countries.qmd
+      - text: Data sources
+        href: sources.qmd
+      - text: Design decisions
+        href: decisions.qmd
+  page-footer:
+    left: |
+      Projections come from published plans and models. They are not predictions of supply cuts or hosepipe bans.
+    right: |
+      Visits are counted with [GoatCounter](https://uk-ireland-water-futures.goatcounter.com/), without cookies. The place you look up is not recorded. [Code on GitHub](https://github.com/kitmacleod/uk-ireland-water-futures)
+
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    toc: true
+    toc-title: On this page
+    include-in-header: goatcounter.html
+    grid:
+      sidebar-width: 230px
+      body-width: 760px

@@ -1,0 +1,24 @@
+---
+title: "6. Cover the UK and Ireland, and show each country's strengths and limits"
+status: "Accepted, 26 December 2026"
+order: 6
+toc: false
+---
+
+**Status:** Accepted, 26 December 2026
+
+## Context
+
+Open zone forecasts exist for England. Wales, Scotland, Northern Ireland and Ireland publish less, or publish it in documents.
+
+## Decision
+
+Launch in all five countries with two labels, Detailed and Summary. Give each country a page section on its data strengths and limits. Do not estimate missing values.
+
+## Rejected
+
+Launching for England only is quicker but repeats existing tools. Estimating zones from national totals would invent local results.
+
+## Consequences
+
+Coverage looks uneven until more data is added. Irish plans stop at 2044, so 2050 cannot be shown there.

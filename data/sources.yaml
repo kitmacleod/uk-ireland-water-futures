@@ -1,0 +1,224 @@
+# The source register. The site's "Data sources" page and every "Source" link are built from this file.
+#
+# To add a dataset:
+#   1. Add an entry here with status "planned".
+#   2. Write or extend a script in pipeline/ that turns it into a file in site/data/.
+#   3. Add a test in tests/ that checks one published total or value.
+#   4. Change the status to "used" and rebuild.
+sources:
+  - id: ea_wrmp24
+    name: Water resources management plan 2024, collated supply and demand data
+    publisher: Environment Agency
+    covers: England
+    topic: Supply and demand
+    used_for: Yearly balance, demand and supply for each zone, in both cases
+    edition: 4 October 2024
+    licence: Open Government Licence v3.0
+    credit: Contains Environment Agency information © Environment Agency and database right.
+    url: https://www.data.gov.uk/dataset/water-resource-management-plan-supply-demand-balance-forecast-collated-data
+    status: used
+  - id: ea_zones
+    name: Water resource zone boundaries
+    publisher: Environment Agency
+    covers: England and some of Wales
+    topic: Boundaries
+    used_for: Matching a place to its supply zone, and the map
+    edition: Downloaded December 2026
+    licence: Not stated in the catalogue, to be confirmed
+    credit: Contains Environment Agency information © Environment Agency and database right.
+    url: https://environment.data.gov.uk/spatialdata/water-resource-zones/ogc/features/v1
+    status: used
+  - id: eflag
+    name: eFLaG river flow, rainfall and evaporation projections
+    publisher: UK Centre for Ecology & Hydrology
+    covers: UK
+    topic: Rivers and climate
+    used_for: Change in river flow, rainfall and evaporation at 200 gauges
+    edition: 2022, doi 10.5285/1bb90673-ad37-4679-90b9-0126109639a9
+    licence: Open Government Licence v3.0
+    credit: Contains data supplied by UK Centre for Ecology & Hydrology. Hannaford and others (2022).
+    url: https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9
+    status: used
+  - id: chess_scape
+    name: CHESS-SCAPE climate projections
+    publisher: UK Centre for Ecology & Hydrology, through CEDA
+    covers: Great Britain
+    topic: Rivers and climate
+    used_for: Rainfall and temperature under four emissions pathways
+    edition: "2022"
+    licence: Open Government Licence v3.0
+    credit: Contains data supplied by UK Centre for Ecology & Hydrology.
+    url: https://catalogue.ceda.ac.uk/uuid/8194b416cbee482b89e0dfbe17c5786c
+    status: used
+  - id: dcww_rd
+    name: Revised draft water resources management plan 2024
+    publisher: Dŵr Cymru Welsh Water
+    covers: Wales and Herefordshire
+    topic: Supply and demand
+    used_for: Three zone shortfalls by 2050
+    edition: June 2023, revised draft
+    licence: Published document, figures quoted
+    url: https://www.dwrcymru.com/en/our-services/water/water-resources/final-water-resources-management-plan-2024
+    status: used
+  - id: hd_draft
+    name: Draft water resources management plan 2024
+    publisher: Hafren Dyfrdwy
+    covers: Wrexham and parts of mid Wales
+    topic: Supply and demand
+    used_for: Balance for four zones
+    edition: Draft
+    licence: Published document, figures quoted
+    url: https://www.hdcymru.co.uk/content/dam/dwrmp-hd/HDdWRMP24-Main-Narrative.pdf
+    status: used
+  - id: sw_briefing
+    name: Briefing to the Climate Action Committee
+    publisher: Scottish Water
+    covers: Scotland
+    topic: Supply and demand
+    used_for: National drought shortfall now and in 2050
+    edition: August 2026
+    licence: Published document, figures quoted
+    url: https://www.parliament.scot/-/media/files/committees/session-7/climate-action-committee/correspondence/2026/20260826_sw_briefing.pdf
+    status: used
+  - id: niw_2020
+    name: Water resource and supply resilience plan
+    publisher: NI Water
+    covers: Northern Ireland
+    topic: Supply and demand
+    used_for: Balance for seven zones to 2042
+    edition: "2020"
+    licence: Published document, figures quoted
+    url: https://www.niwater.com/sitefiles/resources/pdf/2020/wrm/waterresourcesupplyresilienceplan-mainreport.pdf
+    status: used
+  - id: ue_nw
+    name: "Regional water resources plan: North West, section 3"
+    publisher: Uisce Éireann
+    covers: Ireland
+    topic: Supply and demand
+    used_for: Regional shortfall, supply and demand in 2019 and 2044
+    edition: "2023"
+    licence: Published document, figures quoted
+    url: https://www.water.ie/sites/default/files/docs/rwrp-northwest/2023/RWRP-NW_Section-3.pdf
+    status: used
+  - id: ue_em
+    name: "Regional water resources plan: Eastern and Midlands, section 3"
+    publisher: Uisce Éireann
+    covers: Ireland
+    topic: Supply and demand
+    used_for: Regional shortfall, supply and demand in 2019 and 2044
+    edition: "2022"
+    licence: Published document, figures quoted
+    url: https://water.ie/sites/default/files/docs/rwrp-easternmidlands/2022/rwrp-em/RWRP__EM-Section-3.pdf
+    status: used
+  - id: ue_sw
+    name: "Regional water resources plan: South West, section 3"
+    publisher: Uisce Éireann
+    covers: Ireland
+    topic: Supply and demand
+    used_for: Regional shortfall, supply and demand in 2019 and 2044
+    edition: "2023"
+    licence: Published document, figures quoted
+    url: https://water.ie/sites/default/files/docs/rwrp-southwest/2023/fRWRP-SW_Section-3.pdf
+    status: used
+  - id: ue_se
+    name: "Regional water resources plan: South East, section 3"
+    publisher: Uisce Éireann
+    covers: Ireland
+    topic: Supply and demand
+    used_for: Regional shortfall, supply and demand in 2019 and 2044
+    edition: "2023"
+    licence: Published document, figures quoted
+    url: https://www.water.ie/sites/default/files/docs/projects/strategic-plans/national-water-resources/rwrp/2023/fRWRP-SE_Section-3.pdf
+    status: used
+  - id: ue_sam
+    name: "Study Area M technical report: Wexford and Wicklow"
+    publisher: Uisce Éireann
+    covers: Ireland
+    topic: Supply and demand
+    used_for: Shortfall for 26 zones, including 2035
+    edition: "2023"
+    licence: Published document, figures quoted
+    url: https://www.water.ie/sites/default/files/docs/projects/strategic-plans/national-water-resources/rwrp/2023/fRWRP-SE-Appendix-3-Study-Area-M-Technical-Report.pdf
+    status: used
+  - id: epa_339
+    name: High-resolution climate projections for Ireland, Research Report 339
+    publisher: Environmental Protection Agency
+    covers: Ireland
+    topic: Rivers and climate
+    used_for: National warming range by mid-century
+    edition: "2020"
+    licence: Published document, figures quoted
+    url: https://www.epa.ie/publications/research/climate-change/research-339-high-resolution-climate-projections-for-ireland--a-multi-model-ensemble-approach.php
+    status: used
+  - id: natural_earth
+    name: Natural Earth 1:10m boundaries
+    publisher: Natural Earth
+    covers: UK and Ireland
+    topic: Boundaries
+    used_for: Outlines of nations and Irish counties
+    edition: 1:10m, states and provinces
+    licence: Public domain
+    url: https://www.naturalearthdata.com/
+    status: used
+  - id: geonames
+    name: GeoNames places with more than 1,000 people
+    publisher: GeoNames
+    covers: UK and Ireland
+    topic: Place search
+    used_for: Finding a place by name
+    edition: all-the-cities 3.1.0
+    licence: Creative Commons Attribution 4.0
+    credit: Place names from GeoNames.
+    url: https://www.geonames.org/
+    status: used
+  - id: postcodes_io
+    name: postcodes.io
+    publisher: Ideal Postcodes, from ONS and Ordnance Survey data
+    covers: UK
+    topic: Place search
+    used_for: Finding the centre of a postcode district. Only the first half of a postcode is sent
+    edition: Live service
+    licence: Open Government Licence v3.0
+    credit: Contains OS data, Royal Mail data and National Statistics data © Crown copyright and database right.
+    url: https://postcodes.io/
+    status: used
+  - id: dcww_tables
+    name: Water resources management plan 2024, planning tables
+    publisher: Dŵr Cymru Welsh Water
+    covers: Wales and Herefordshire
+    topic: Supply and demand
+    used_for: Zone figures for 2035 and 2050, which would make Wales “Detailed”
+    edition: "2024"
+    licence: To be confirmed
+    url: https://www.dwrcymru.com/en/our-services/water/water-resources/final-water-resources-management-plan-2024
+    status: planned
+  - id: ue_study_areas
+    name: Study area technical reports for the rest of Ireland
+    publisher: Uisce Éireann
+    covers: Ireland
+    topic: Supply and demand
+    used_for: Shortfall for each zone in 2035
+    edition: 2022 to 2024
+    licence: To be confirmed
+    url: https://www.water.ie/projects/strategic-plans/national-water-resources/rwrp/south-east
+    status: planned
+  - id: translate
+    name: TRANSLATE standardised climate projections
+    publisher: Met Éireann
+    covers: Ireland
+    topic: Rivers and climate
+    used_for: Rainfall and temperature change by place
+    edition: "2023"
+    licence: To be confirmed
+    url: https://doi.org/10.3389/fclim.2023.1166828
+    status: planned
+  - id: cs_now
+    name: CS-N0W gridded river flows and abstraction scenarios
+    publisher: Department for Energy Security and Net Zero, through CEDA
+    covers: Great Britain
+    topic: Rivers and climate
+    used_for: River flow for places far from a modelled gauge, and the effect of abstraction
+    edition: "2024"
+    licence: Open Government Licence v3.0
+    url: https://catalogue.ceda.ac.uk/uuid/cf66055440344d7eb9b6f834e81736c6/
+    status: planned

@@ -1,0 +1,24 @@
+---
+title: "4. Show 2035 and 2050 as 30-year averages for rivers"
+status: "Proposed"
+order: 4
+toc: false
+---
+
+**Status:** Proposed
+
+## Context
+
+Any single year in a climate model is dominated by natural variation. Company forecasts give planned values for particular years.
+
+## Decision
+
+Use 2020–2049 for 2035 and 2035–2064 for 2050, against 1981–2010. Use the company forecast for the year itself. CHESS-SCAPE is published as 20-year averages, so its periods differ slightly and are stated.
+
+## Rejected
+
+Ten-year averages are closer to the named year but much noisier. Fixed warming levels suit specialists but do not answer “what about 2035?”
+
+## Consequences
+
+The two windows overlap, so differences between 2035 and 2050 look modest.

@@ -1,0 +1,24 @@
+---
+title: "11. Offer a simple view and an expert view of the same results"
+status: "Accepted, 26 December 2026"
+order: 11
+toc: false
+---
+
+**Status:** Accepted, 26 December 2026
+
+## Context
+
+The first version is for residents and for water professionals equally. One group needs a plain answer. The other needs components, units and comparisons.
+
+## Decision
+
+Build one site with one set of result files and two views. The simple view opens first, a switch opens the expert view, and the link remembers the choice.
+
+## Rejected
+
+Two separate sites would drift apart. One page with everything on it would overwhelm residents and slow down professionals.
+
+## Consequences
+
+There are two designs to test with two groups. An automated test checks that both views show the same headline.

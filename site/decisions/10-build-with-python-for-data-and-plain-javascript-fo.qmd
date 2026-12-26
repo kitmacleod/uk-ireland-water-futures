@@ -1,0 +1,24 @@
+---
+title: "10. Build with Python for data and plain JavaScript for the explorer"
+status: "Proposed, changed 26 December 2026"
+order: 10
+toc: false
+---
+
+**Status:** Proposed, changed 26 December 2026
+
+## Context
+
+The site needs one interactive page. The rest is text.
+
+## Decision
+
+Use Python for the pipeline, Leaflet for the map and no JavaScript framework or build step. Every result is also readable as text or a table.
+
+## Rejected
+
+React with MapLibre was the first plan. It suits a larger application, but it adds a build chain that a Quarto site does not need. Shiny and Streamlit need a running server.
+
+## Consequences
+
+The code is easy to host and change. If the explorer grows much larger, this should be revisited.

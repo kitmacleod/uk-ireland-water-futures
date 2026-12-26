@@ -1,0 +1,24 @@
+---
+title: "1. Describe each place through its supply zone and its rivers"
+status: "Proposed"
+order: 1
+toc: false
+---
+
+**Status:** Proposed
+
+## Context
+
+Tap water is often piped in from another catchment, so one area cannot describe both the public supply and the local environment.
+
+## Decision
+
+Match every location to a supply zone and to nearby modelled river gauges. Show the two results separately.
+
+## Rejected
+
+A single water stress score is simple, but it hides which problem a place has. Council areas are familiar, but they match neither water system.
+
+## Consequences
+
+The page has to explain two areas. A place near a boundary may surprise people, so the map shows the zone outline.

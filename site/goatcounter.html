@@ -1,0 +1,5 @@
+<!-- Counts page visits. Only the page path is sent, never the part of the link after #, which holds the place. -->
+<script>
+  window.goatcounter = { path: function () { return location.pathname; }, no_onload: location.hostname === "localhost" || location.hostname === "127.0.0.1" };
+</script>
+<script data-goatcounter="https://uk-ireland-water-futures.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

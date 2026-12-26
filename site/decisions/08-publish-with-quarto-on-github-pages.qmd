@@ -1,0 +1,24 @@
+---
+title: "8. Publish with Quarto on GitHub Pages"
+status: "Accepted, 26 December 2026"
+order: 8
+toc: false
+---
+
+**Status:** Accepted, 26 December 2026
+
+## Context
+
+The site is static files, and the project team prefers Quarto or plain HTML and JavaScript on GitHub Pages, with navigation on the left.
+
+## Decision
+
+Write pages in Quarto and the explorer in plain JavaScript. GitHub Actions tests, builds and publishes each change to the main branch.
+
+## Rejected
+
+Cloudflare suits large map files and heavy traffic better, but the first version has neither. A server is not needed.
+
+## Consequences
+
+There is one place for code, data and hosting. GitHub Pages sites are limited to 1 GB, so large grids must be summarised first.

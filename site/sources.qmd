@@ -1,0 +1,7 @@
+---
+title: "Data sources"
+---
+
+Every figure on this site comes from a source listed here. The list is built from one file, [`data/sources.yaml`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/data/sources.yaml), which also explains how to add a new dataset.
+
+{{< include _generated/_sources.md >}}

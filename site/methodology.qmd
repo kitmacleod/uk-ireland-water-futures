@@ -1,0 +1,98 @@
+---
+title: "Methodology"
+---
+
+This site presents published projections. It does not run a new water model. The only calculations are averages, changes, unit conversions and matching places to areas.
+
+## From a place to its water
+
+1. **Find the place.** Place names are looked up in your browser. For a UK postcode, only the first half (such as TR18) is sent to postcodes.io, which returns the centre of that district.
+2. **Find the supply zone.** In England, the site uses the zone boundary that contains the place. A supply zone is an area where the water company can move water around, so everyone in it faces much the same risk of shortage. Elsewhere, the site uses the country, or the planning region in Ireland.
+3. **Find rivers.** The site lists the five nearest river gauges with projections. The nearest gauge may be on a different river from the one closest to you.
+
+Places close to a zone boundary may be matched to the neighbouring zone. Your water bill names your supplier.
+
+## Public supply and demand
+
+For England, figures come from the Environment Agency's collated workbook of company plans.
+
+> Balance = water available for use − demand − safety margin
+
+- **Nothing more is done** is the companies' baseline forecast.
+- **The plan is delivered** is their final plan forecast.
+- **2035** is plan year 2035–36. **2050** is 2049–50, the last year that every zone has in common.
+- All figures are the **average day in a dry year**. Some zones face a tighter squeeze in a hot week, which is not shown.
+- The baseline already includes the companies' own allowance for climate change.
+
+### How the drivers are worked out
+
+Each bar is the change in one component between 2025–26 and the chosen year, in the baseline case. A rise in demand counts as minus, and a rise in supply counts as plus. The bars add up exactly to the change in the balance.
+
+Leakage from customers' own pipes is counted under leakage, not under use at home.
+
+### The "people" comparison
+
+The site divides the volume by the average use per person in that zone, year and case, then rounds to two significant figures.
+
+## Rivers
+
+River figures come from [eFLaG](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9), which ran four river models with 12 versions of the Met Office's UKCP18 regional climate model. That gives up to 48 projections for each gauge.
+
+| Shown as | Period |
+|---|---|
+| Baseline | December 1982 to November 2010 (the simulated flows start in December 1982) |
+| 2035 | 2020–2049 |
+| 2050 | 2035–2064 |
+
+- **Dry-spell flow** is Q95, the flow exceeded 95% of the time.
+- **Summer** is June to August. **Winter** is December to February.
+- **The middle projection** is the median. **The range** runs from the 10th to the 90th percentile.
+- The two future periods overlap, so 2035 and 2050 can look similar.
+
+Rivers are shown as natural flows. The models leave out abstraction, discharges and reservoirs.
+
+## Climate
+
+Rainfall at river gauges comes from eFLaG and uses one high-emissions pathway (RCP8.5).
+
+The expert view adds CHESS-SCAPE, which has four pathways from low (RCP2.6) to high (RCP8.5), averaged over 20 km squares. It is published as 20-year averages, so its periods differ:
+
+| Shown as | CHESS-SCAPE periods used |
+|---|---|
+| Baseline | Mean of 1980–2000 and 1990–2010 |
+| 2035 | Mean of 2020–2040 and 2030–2050 |
+| 2050 | 2040–2060 |
+
+Supply figures and river figures are not driven by the same climate runs. Read them side by side, not as one combined model.
+
+## Ireland
+
+Uisce Éireann's regional plans give shortfalls for 2019 and 2044. The site shows those years as published and does not estimate 2035 or 2050 from them. For Wexford and part of Wicklow, a technical report gives 2035 for each zone.
+
+The zone table shows a peak period in a dry year. The regional table shows both the average day and the peak period. A zone listed as "No Deficit" in the source appears as "no shortfall".
+
+## Confidence labels
+
+| Label | Meaning |
+|---|---|
+| Detailed | A published forecast for the supply zone, in both cases |
+| Summary | A regional, national or older figure. The page says what is missing |
+
+## What the results do not mean
+
+- **They are not probabilities.** A range shows what the model runs produced. It does not say how likely each result is.
+- **They do not predict cuts or hosepipe bans.** A shortfall is what planners must close in a dry year.
+- **They do not describe a street or a home.**
+- **They leave out other water users.** Farming, industry and power stations with their own supplies are not included. Nor are private wells and springs.
+
+## Checks
+
+Automated tests run on every change:
+
+- The sum of all English zones matches the national totals in the source workbook.
+- In every zone, supply minus demand minus margin equals the published balance.
+- Driver bars add up to the change in balance.
+- The Irish zone shortfalls add up to the total in the source report.
+- The simple and expert views show the same headline.
+
+The method has not yet had an independent review.

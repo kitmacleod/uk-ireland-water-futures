@@ -1,0 +1,10 @@
+raw
+_site/
+.quarto/
+__pycache__/
+.venv/
+node_modules
+.pytest_cache/
+site/_site/
+site/.quarto/
+site/.gitignore

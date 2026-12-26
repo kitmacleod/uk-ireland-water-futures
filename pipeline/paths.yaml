@@ -1,0 +1,11 @@
+# Folder of downloaded source files, relative to the repository (never committed).
+raw: raw
+england_workbook: ea.xlsb
+zone_boundaries: wrz.geojson
+eflag_dir: ef
+eflag_metadata: sd/supporting-documents/eFLaG_Station_Metadata.xlsx
+eflag_sheet: River Flow
+chess_dir: cs
+admin1: geo/adm1.geojson
+places: geo/places.json
+ireland_study_area_m: ie/SE_M.pdf

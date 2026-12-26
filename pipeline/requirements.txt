@@ -1,0 +1,11 @@
+geopandas==1.2.1
+h5netcdf==1.9.0
+netCDF4==1.7.6
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.2
+pyproj==3.8.0
+pyxlsb==1.0.10
+PyYAML==6.0.5
+shapely==2.2.0
+xarray==2026.12.0

@@ -1,0 +1,31 @@
+---
+title: "What this adds"
+---
+
+Good tools already show parts of the UK's water future. None that we found starts from a place and shows public supply, demand and rivers together across the UK and Ireland. That is the gap this site fills.
+
+| | This site | [CS-N0W explorer](https://environment.data.gov.uk/future-water/) | [eFLaG portal](https://hydroprojections.ceh.ac.uk/) | Environment Agency National Framework |
+|---|---|---|---|---|
+| Covers | UK and Ireland | England | UK | England |
+| Starts from | A town, postcode or point | A river catchment | A river gauge or borehole | A region or company |
+| Public water supply and demand | Yes | No | No | Yes |
+| What the plan would change | Yes, beside "nothing more is done" | Abstraction scenarios | No | Yes, as scenarios |
+| River flows | Yes, at 200 gauges | Yes, in more detail | Yes, in more detail | Not its focus |
+| Groundwater levels | No | No | Yes | No |
+| Written for residents | Yes, simple view | No | No | No |
+| Detail for professionals | Yes, expert view and CSV | Yes | Yes | Yes |
+
+## Where the other tools are better
+
+- **CS-N0W** covers far more river locations in England and shows the effect of abstraction. Use it for detailed work on English rivers.
+- **eFLaG** gives daily flows, groundwater levels and recharge. Use it for drought analysis and as model input.
+- **The National Framework** covers farming, industry and power as well as public supply. Use it for regional planning in England.
+- **Water company plans** explain the schemes behind each figure. Use them for what will be built and when.
+
+## What is new here
+
+1. **One place, two questions.** Tap water often comes from another river catchment. The site shows the local supply zone and nearby rivers separately, because either can be in trouble without the other.
+2. **Both outcomes together.** A shortfall and the plan to fix it always appear side by side.
+3. **Drivers in the same unit.** Population, use at home, leakage, climate and river protection are all shown as millions of litres a day, so they can be compared.
+4. **Two views of the same numbers.** Residents and professionals see the same headline. An automated test checks this.
+5. **Gaps shown openly.** Each country's strengths and limits are [set out side by side](countries.qmd).

@@ -1,0 +1,24 @@
+---
+title: "9. Keep place searches private"
+status: "Proposed, changed 26 December 2026"
+order: 9
+toc: false
+---
+
+**Status:** Proposed, changed 26 December 2026
+
+## Context
+
+A full postcode can identify a home. There is no free full Eircode lookup.
+
+## Decision
+
+Search place names in the browser. For a UK postcode, send only the first half to postcodes.io. Keep the chosen place after the # in the link, which browsers do not send to servers. In Ireland, use place names or the map.
+
+## Rejected
+
+Sending full postcodes to a lookup service is more exact but less private. Our own index of 1.8 million postcodes would be private and exact, and can replace this later.
+
+## Consequences
+
+A district centre can fall in the wrong zone near a boundary, so the page suggests clicking the map.

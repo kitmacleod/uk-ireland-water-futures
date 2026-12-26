@@ -1,0 +1,24 @@
+---
+title: "5. Show “nothing more is done” and “plan delivered” together"
+status: "Accepted, 26 December 2026"
+order: 5
+toc: false
+---
+
+**Status:** Accepted, 26 December 2026
+
+## Context
+
+Company plans are designed to end in balance. Showing only the final plan hides the problem. Showing only the baseline hides the response.
+
+## Decision
+
+Always show both cases with equal weight, and split the change into its drivers.
+
+## Rejected
+
+Sliders for personal assumptions are engaging, but the result would no longer be a published projection.
+
+## Consequences
+
+Users see that the outcome depends on choices as well as climate. Outside England, most sources give only one case.
