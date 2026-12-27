@@ -77,24 +77,18 @@ export function zoneSection(supply, state, data) {
       <h3 id="supply" tabindex="-1">Will there be enough water for homes and businesses?</h3>
       <div class="cases">${caseCard(zone, state, "baseline")}${caseCard(zone, state, "plan")}</div>
       <p class="how">
-        Planned balance for an average day in a dry year, ${planYear}. “Water needed” is demand plus
-        the company’s safety margin. A shortfall here is what a plan has to fix. It is not a
-        forecast that taps will run dry. The 2025 figures are also for a dry year in the plans, so
-        they do not mean that the area is short of water today.
+        For an average day in a dry year (${planYear}). “Water needed” includes a safety margin. A
+        shortfall, even in 2025, is a gap for the plan to fix. It does not mean that taps run dry.
       </p>
-      ${terms(SUPPLY_TERMS)}
+      ${terms(SUPPLY_TERMS)} ${sourceLine([WRMP24_SOURCE], data.sources)}
     </section>
     ${zoneMeaning(supply, state, data)}
     <section>
       <h3 id="drivers" tabindex="-1">What is driving the change?</h3>
       <ul class="facts">
         <li>
-          <strong>${formatSigned(percentChange(population, index), 0)}%</strong> people living in
-          this zone, from ${formatPeople(peopleNow)} in 2025
-        </li>
-        <li>
-          <strong>${Math.round(zone.plan.pcc[0])} to ${Math.round(zone.plan.pcc[index])}</strong>
-          litres each person uses a day, if the plan is delivered
+          <strong>${formatSigned(percentChange(population, index), 0)}%</strong> people, from
+          ${formatPeople(peopleNow)} in 2025
         </li>
         <li>
           <strong>${formatSigned(percentChange(zone.plan.leakage, index), 0)}%</strong> leakage, if
@@ -110,13 +104,11 @@ export function zoneSection(supply, state, data) {
       ${
         leavesMoreInRivers &&
         html`<p class="how">
-          Leaving more water in rivers means taking less from sensitive places. It counts as a loss
-          to public supply and a gain for nature.
+          Leaving more water in rivers helps nature, but leaves less for public supply.
         </p>`
       }
       ${otherSuppliesNote(changes.items, data.advice.zone_notes[zoneId])} ${climateNote(zone, year)}
       ${view === "detailed" && zoneDetail(zoneId, zone, state, data)}
-      ${sourceLine([WRMP24_SOURCE], data.sources)}
     </section>`;
 }
 
@@ -129,8 +121,7 @@ function otherSuppliesNote(items, note) {
   const other = items.find(({ id }) => id === "supply")?.value ?? 0;
   if (Math.abs(other) < NOTABLE_REDUCTION) return null;
   return html`<p class="how">
-    “Other changes to supplies” is everything else that alters the water available, such as sources
-    opening or closing, and transfers to and from other areas.
+    “Other changes to supplies” include sources opening or closing, and transfers between areas.
     ${note && html`${note.text} Source: ${link(note.link)}.`}
   </p>`;
 }
@@ -146,9 +137,8 @@ function climateNote({ baseline }, year) {
   const last = baseline.climate?.[YEAR_INDEX[year]] ?? 0;
   if (last - first < NOTABLE_REDUCTION) return null;
   return html`<p class="how">
-    The climate change effect counts as a gain here because the company’s published figure goes from
-    ${formatSigned(first)} in 2025 to ${formatSigned(last)} in ${year}. Its plan may count the
-    effect elsewhere, so check it before relying on this figure.
+    Climate change shows as a gain because the company’s figure goes from ${formatSigned(first)} in
+    2025 to ${formatSigned(last)} in ${year}. Its plan may count the effect elsewhere.
   </p>`;
 }
 
@@ -185,11 +175,11 @@ function caseCard(zone, { year }, whichCase) {
 function comparePeople(outcome, people, residents) {
   if (outcome === "even") return "";
   if (outcome === "spare") {
-    return `That is about what ${formatPeople(people)} more people could use at home.`;
+    return `Enough for about ${formatPeople(people)} more people at home.`;
   }
   return people > residents
-    ? "That is more than everyone in this zone would use at home."
-    : `That is about what ${formatPeople(people)} people would use at home.`;
+    ? "More than everyone in this zone would use at home."
+    : `About what ${formatPeople(people)} people would use at home.`;
 }
 
 /**
@@ -225,7 +215,7 @@ function componentTable(zone, whichCase, years) {
   const figures = zone[whichCase];
   return html`<details id="table-${whichCase}">
     <summary>${CASE_LABELS[whichCase]}</summary>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="group" aria-label="Table">
       <table class="wf-grid">
         <caption class="sr-only">
           ${CASE_LABELS[whichCase]}
@@ -284,7 +274,7 @@ function comparisonTable({ compare, year }, { england }) {
     </tr>`;
   });
   return html`<h4 id="comparison" tabindex="-1">Your comparison, ${year}</h4>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="group" aria-label="Table">
       <table class="wf-grid">
         <thead>
           <tr>
@@ -301,5 +291,5 @@ function comparisonTable({ compare, year }, { england }) {
         </tbody>
       </table>
     </div>
-    <p class="how">Holds up to four zones. Find another place, then add it.</p>`;
+    <p class="how">Holds up to four zones.</p>`;
 }

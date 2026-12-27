@@ -3,7 +3,7 @@ title: "Data sources"
 description: "Every dataset behind the UK and Ireland water futures site, with its publisher, edition, licence and link."
 ---
 
-Every figure on this site comes from a source listed here. The list is built from one file, [`data/sources.yaml`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/data/sources.yaml), which also explains how to add a new dataset.
+Every figure on this site comes from a source listed here. The list is built from [`data/sources.yaml`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/data/sources.yaml), which explains how to add a dataset.
 
 Each source keeps its own licence, shown below. The code and text written for this site are open source under the [MIT licence](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/LICENSE), which does not cover the data.
 

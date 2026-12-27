@@ -1,6 +1,9 @@
-/** The map of supply zones. Leaflet is loaded by the page as the global `L`. */
+/**
+ * The map of supply zones. Leaflet is loaded by the page as the global `L`. Colours are variables
+ * from `theme.scss`, so the browser changes them between light and dark by itself.
+ */
 
-import { cssColour, requireElement, setHtml } from "./dom.js";
+import { requireElement, setHtml } from "./dom.js";
 import { html } from "./html.js";
 import { addNorthArrow, addScaleBar } from "./map-controls.js";
 import { balance, headline } from "./model/balance.js";
@@ -20,13 +23,13 @@ const CREDIT = "Zones: Environment Agency. Outlines: Natural Earth.";
 
 /** Colour bands for the balance as a percentage of need. `below` is the top of each band. */
 const BANDS = [
-  { below: -20, colour: "--short-2", label: "Short by over 20%" },
-  { below: -10, colour: "--short-1", label: "Short by 10 to 20%" },
-  { below: 0, colour: "--short-0", label: "Short by up to 10%" },
-  { below: 10, colour: "--spare-0", label: "Up to 10% spare" },
-  { below: Infinity, colour: "--spare-1", label: "Over 10% spare" },
+  { below: -20, colour: "--short-2", label: "Short: over 20%" },
+  { below: -10, colour: "--short-1", label: "10–20%" },
+  { below: 0, colour: "--short-0", label: "under 10%" },
+  { below: 10, colour: "--spare-0", label: "Spare: under 10%" },
+  { below: Infinity, colour: "--spare-1", label: "over 10%" },
 ];
-const NO_FIGURES = { colour: "--map-none", label: "No open zone figures" };
+const NO_FIGURES = { colour: "--map-none", label: "No figures" };
 
 export class ZoneMap {
   /**
@@ -47,7 +50,7 @@ export class ZoneMap {
 
     this.map = L.map("map", {
       zoomSnap: 0.25,
-      minZoom: 5,
+      minZoom: 4.5,
       maxZoom: 11,
       scrollWheelZoom: false,
     }).fitBounds(START_BOUNDS);
@@ -72,9 +75,9 @@ export class ZoneMap {
       pane: "land",
       interactive: false,
       style: {
-        color: cssColour("--map-line"),
+        color: "var(--map-line)",
         weight: 0.8,
-        fillColor: cssColour("--map-land"),
+        fillColor: "var(--map-land)",
         fillOpacity: 1,
       },
     }).addTo(this.map);
@@ -108,9 +111,9 @@ export class ZoneMap {
   zoneStyle({ id }) {
     const isPicked = id === this.pickedZoneId;
     return {
-      color: cssColour(isPicked ? "--ink" : "--map-line"),
+      color: `var(${isPicked ? "--ink" : "--map-line"})`,
       weight: isPicked ? 2.5 : 0.7,
-      fillColor: cssColour(this.zoneColour(id)),
+      fillColor: `var(${this.zoneColour(id)})`,
       fillOpacity: 1,
     };
   }
@@ -154,9 +157,9 @@ export class ZoneMap {
     this.clearPlace();
     this.placeMarker = L.circleMarker([lat, lon], {
       radius: 7,
-      color: cssColour("--paper"),
+      color: "var(--paper)",
       weight: 2,
-      fillColor: cssColour("--ink"),
+      fillColor: "var(--ink)",
       fillOpacity: 1,
       interactive: false,
     }).addTo(this.map);
@@ -164,9 +167,9 @@ export class ZoneMap {
       const isShown = option === shown;
       L.circleMarker([option.gauge.lat, option.gauge.lon], {
         radius: isShown ? 6 : 4,
-        color: cssColour("--ink"),
+        color: "var(--ink)",
         weight: 1.5,
-        fillColor: cssColour(isShown ? "--water" : "--paper"),
+        fillColor: `var(${isShown ? "--water" : "--paper"})`,
         fillOpacity: 1,
         interactive: false,
       }).addTo(this.gaugeMarkers);

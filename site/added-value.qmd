@@ -3,9 +3,9 @@ title: "What this adds"
 description: "How this site compares with CS-N0W, the eFLaG portal and the National Framework, and when to use each one."
 ---
 
-Good tools already show parts of the UK's water future. None that we found starts from a place and shows public supply, demand and rivers together across the UK and Ireland. That is the gap this site fills.
+Other tools show parts of the UK's water future. None that we found starts from a place and shows public supply, demand and rivers together across the UK and Ireland.
 
-| | This site | [CS-N0W explorer](https://environment.data.gov.uk/future-water/) | [eFLaG portal](https://hydroprojections.ceh.ac.uk/) | Environment Agency National Framework |
+| What it offers | This site | [CS-N0W explorer](https://environment.data.gov.uk/future-water/) | [eFLaG portal](https://hydroprojections.ceh.ac.uk/) | Environment Agency National Framework |
 |---|---|---|---|---|
 | Covers | UK and Ireland | England | UK | England |
 | Starts from | A town, postcode or point | A river catchment | A river gauge or borehole | A region or company |
@@ -18,16 +18,16 @@ Good tools already show parts of the UK's water future. None that we found start
 
 ## Where the other tools are better
 
-- **CS-N0W** covers far more river locations in England and shows the effect of abstraction. Use it for detailed work on English rivers.
-- **eFLaG** gives daily flows, groundwater levels and recharge. Use it for drought analysis and as model input.
-- **The National Framework** covers farming, industry and power as well as public supply. Use it for regional planning in England.
-- **Water company plans** explain the schemes behind each figure. Use them for what will be built and when.
+- **CS-N0W** has far more river locations in England, and the effect of abstraction.
+- **eFLaG** gives daily flows, groundwater levels and recharge, for drought analysis or as model input.
+- **The National Framework** also covers farming, industry and power, for regional planning.
+- **Water company plans** say what will be built and when.
 
 ## What is new here
 
-1. **One place, two questions.** Tap water often comes from another river catchment. The site shows the local supply zone and nearby rivers separately, because either can be in trouble without the other.
-2. **Both outcomes together.** A shortfall and the plan to fix it always appear side by side.
-3. **Drivers in the same unit.** Population, use at home, leakage, climate and river protection are all shown as millions of litres a day, so they can be compared.
-4. **Two views of the same numbers.** Residents and professionals see the same headline. An automated test checks this.
-5. **More recent hydroclimate data.** River flow, rainfall and evaporation come from the [CANARI-LE hydro-SMILE](https://doi.org/10.5281/zenodo.22958664), released by UKCEH in October 2026. It covers more gauges than eFLaG (2022), with more river models and climate runs, and the site shows where the two agree. It is preliminary and still under review: see the [methodology](methodology.qmd#rivers).
+1. **One place, two questions.** Tap water often comes from another catchment, so supply and nearby rivers are shown separately.
+2. **Both outcomes together.** A shortfall always appears beside the plan to fix it.
+3. **Drivers in the same unit.** Home use, leakage, climate and river protection can be compared, in millions of litres a day.
+4. **Two views of the same numbers.** Residents and professionals see the same headline.
+5. **More recent hydroclimate data.** River flow, rainfall and evaporation come from the [CANARI-LE hydro-SMILE](https://doi.org/10.5281/zenodo.22958664), released by UKCEH in October 2026. It has more gauges, river models and climate runs than eFLaG (2022), and the site shows where the two agree. It is [preliminary and under review](methodology.qmd#rivers).
 6. **Gaps shown openly.** Each country's strengths and limits are [set out side by side](countries.qmd).

@@ -7,7 +7,7 @@ import { SUPPLY_TERMS, terms } from "./terms.js";
 
 /**
  * @import {
- *   IrishZone, RegionSummary, SiteData, State, StudyArea, SummarySupply, SummaryTable, Year,
+ *   IrishZone, RegionSummary, SiteData, State, StudyArea, SummarySupply, SummaryTable,
  * } from "../types.js"
  */
 
@@ -15,28 +15,6 @@ import { SUPPLY_TERMS, terms } from "./terms.js";
 export const COUNTIES_WITH_ZONES = new Set(["Wexford", "Wicklow"]);
 /** Zones with fewer people than this appear only in the detailed view. */
 const SMALL_ZONE_PEOPLE = 1500;
-
-/**
- * Explains where a plan's years do not match the chosen year.
- * @param {string} nation
- * @param {Year} year
- */
-function yearNote(nation, year) {
-  switch (nation) {
-    case "Ireland":
-      return year === 2050
-        ? "Irish plans run to 2044. There is no 2050 figure, so 2044 is the closest."
-        : "Irish plans run to 2044. Regional totals are published for 2019 and 2044, not 2035.";
-    case "Northern Ireland":
-      return "This plan stops in 2042, so there is no 2050 figure.";
-    case "Scotland":
-      return year === 2035
-        ? "No national figure for 2035 was found, so the figures for now and 2050 are shown."
-        : "";
-    default:
-      return "";
-  }
-}
 
 /** @param {number} shortfall */
 function formatShortfall(shortfall) {
@@ -89,7 +67,7 @@ function ownHeadline({ regions: [{ own }], zoneId, boundary }, placeName) {
  * @param {SiteData} data
  */
 export function summarySection(supply, state, data) {
-  const { nation, county, regions } = supply;
+  const { county, regions } = supply;
   const [main, ...others] = regions;
   const studyArea = data.regions.wexford_wicklow;
   const placeName = state.place?.name ?? "";
@@ -102,8 +80,8 @@ export function summarySection(supply, state, data) {
     ${own && html`<p class="headline" data-headline="own">${own}</p>`}
     <p class="${!own && "headline"}" data-headline="summary">${main.headline}</p>
     <p class="how">
-      The ${own ? "second statement" : "statement above"} describes ${article}${main.name}, not
-      ${isUnnamed(state.place) ? "this point" : placeName} alone. ${yearNote(nation, state.year)}
+      ${own ? "The second statement is" : "This is"} for ${article}${main.name}, not
+      ${isUnnamed(state.place) ? "this point" : placeName} alone.
     </p>
     ${COUNTIES_WITH_ZONES.has(county) && studyAreaTable(studyArea, townZone, state, data)}
     ${
@@ -123,8 +101,7 @@ export function summarySection(supply, state, data) {
 function otherRegions(county, regions) {
   if (!regions.length) return null;
   return html`<p class="how">
-    Some parts of County ${county} are planned in the
-    ${regions.map(({ name }) => name).join(" and the ")}.
+    Parts of County ${county} are in the ${regions.map(({ name }) => name).join(" and the ")}.
   </p>`;
 }
 
@@ -148,7 +125,7 @@ function summaryTable({ columns, rows }) {
     if (value === null) return "not given";
     return typeof value === "number" ? formatWhole(value) : value;
   };
-  return html`<div class="scroll">
+  return html`<div class="scroll" tabindex="0" role="group" aria-label="Table">
     <table class="wf-grid">
       <thead>
         <tr>
@@ -184,7 +161,7 @@ function studyAreaTable(studyArea, townZone, { view }, data) {
     )
     .sort((a, b) => b.population - a.population);
   return html`<h4>Zones in Wexford and south Wicklow, peak period in a dry year</h4>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="group" aria-label="Table">
       <table class="wf-grid">
         <thead>
           <tr>

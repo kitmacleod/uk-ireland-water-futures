@@ -50,10 +50,7 @@ export function chooseGroundwater(place, nation, boreholeName, { boreholes, bodi
 export function groundwaterSection(nation, state, data) {
   const choice = chooseGroundwater(state.place, nation, state.boreholeName, data.groundwater);
   const intro = html`<h3 id="groundwater" tabindex="-1">What is happening to groundwater?</h3>
-    <p>
-      Groundwater is water held in rock below the ground. It feeds springs and rivers in dry
-      weather, and some public water supplies.
-    </p>`;
+    <p>Water held in rock below the ground feeds springs, rivers and some public supplies.</p>`;
   if (!choice) {
     return html`<section>
       ${intro}
@@ -64,25 +61,38 @@ export function groundwaterSection(nation, state, data) {
   const { nearby, shown, body } = choice;
   const yearKey = /** @type {YearKey} */ (String(state.year));
   const isDetailed = state.view === "detailed";
-  const recharge = body.recharge[yearKey];
+  const rechargeTitle = `Rain reaching groundwater (recharge), change from 1981–2010 to ${RIVER_WINDOW[state.year]}`;
   return html`<section>
     ${intro} ${shown ? levels(nearby, shown, yearKey) : noBorehole()}
-    <h4>
-      Rain and snowmelt reaching groundwater, change from 1981–2010 to ${RIVER_WINDOW[state.year]}
-    </h4>
-    <p>This is called recharge. The nearest mapped groundwater area is ${body.name}.</p>
-    ${rangeRows([
-      { label: "Autumn recharge", ...recharge.autumn },
-      { label: "Winter recharge", ...recharge.winter },
-      { label: "Recharge over the whole year", ...recharge.annual },
-    ])}
+    ${
+      isDetailed
+        ? html`<h4>${rechargeTitle}</h4>
+            ${rechargeRows(body, yearKey)}`
+        : html`<details id="recharge">
+            <summary>${rechargeTitle}</summary>
+            ${rechargeRows(body, yearKey)}
+          </details>`
+    }
     <p class="how">
-      The bar covers the middle 80% of 12 model runs, which are possible outcomes and not odds. All
-      use one high-emissions pathway, and leave out pumping. The nearest area is judged by its
-      centre, so this place may sit on different rock.
+      Bars cover the middle 80% of 12 model runs: possible outcomes, not odds. All use a
+      high-emissions pathway and leave out pumping.
     </p>
     ${isDetailed && modelDetails(shown, body)} ${sourceLine(["eflag_groundwater"], data.sources)}
   </section>`;
+}
+
+/**
+ * @param {GroundwaterBody} body
+ * @param {YearKey} yearKey
+ */
+function rechargeRows({ name, recharge }, yearKey) {
+  const { autumn, winter, annual } = recharge[yearKey];
+  return html`${rangeRows([
+      { label: "Autumn", ...autumn },
+      { label: "Winter", ...winter },
+      { label: "Whole year", ...annual },
+    ])}
+    <p class="how">For the nearest mapped area, ${name}. This place may sit on different rock.</p>`;
 }
 
 /**
@@ -106,14 +116,13 @@ function levels(nearby, shown, yearKey) {
     <h4>Level, change from 1981–2010 to ${RIVER_WINDOW[yearKey]}</h4>
     ${rangeRows(
       [
-        { label: "Low groundwater level", ...low },
-        { label: "Average groundwater level", ...average },
+        { label: "Low level", ...low },
+        { label: "Average level", ...average },
       ],
       METRES,
     )}
     <p class="how">
-      For scale, levels here usually vary by about ${borehole.swing} m between high and low. The
-      borehole is in ${borehole.aquifer.toLowerCase()}, and other rock nearby can respond
+      Levels here usually vary by about ${borehole.swing} m. Other rock nearby can respond
       differently.
       ${km > FAR_BOREHOLE_KM && `It is ${Math.round(km)} km away, so treat it as a regional guide.`}
     </p>`;

@@ -41,10 +41,15 @@ website:
 lang: en-GB
 author-meta: "Kit Macleod"
 
+filters: [tables.lua]
+
 format:
   html:
     canonical-url: true
-    theme: [cosmo, theme.scss]
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [cosmo, theme.scss, theme-dark.scss]
+    respect-user-color-scheme: true
     toc: true
     toc-title: On this page
     include-in-header: goatcounter.html

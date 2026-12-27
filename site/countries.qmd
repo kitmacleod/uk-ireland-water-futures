@@ -3,9 +3,9 @@ title: "Countries compared"
 description: "What England, Wales, Scotland, Northern Ireland and Ireland each publish about future water supply and demand, and what is missing."
 ---
 
-The five countries publish very different amounts about future water. This site shows what each one has and says what is missing. It does not estimate the gaps.
+The five countries publish very different amounts about future water. This site does not estimate the gaps.
 
-| | Supply and demand by zone | Furthest year | Both cases shown | Modelled river gauges | Climate by place |
+| Country | Supply and demand by zone | Furthest year | Both cases shown | Modelled river gauges | Climate by place |
 |---|---|---|---|---|---|
 | England | 99 zones | 2050 | Yes | 118 | Four emissions pathways |
 | Wales | 4 zones, and 3 published shortfalls | 2050 | No | 27 | Four emissions pathways |
@@ -17,7 +17,7 @@ The five countries publish very different amounts about future water. This site 
 
 ::: {.callout-note}
 ## Do not rank the countries by these figures
-England's forecasts describe an average day in a dry year. Ireland's zone figures describe a peak period in a dry year. Scotland's national figure describes a drought. A larger shortfall can simply mean a tougher test.
+England's figures are for an average day in a dry year, Ireland's zone figures for a peak period in a dry year, and Scotland's for a drought. A larger shortfall can simply mean a tougher test.
 :::
 
 {{< include _generated/_countries.md >}}

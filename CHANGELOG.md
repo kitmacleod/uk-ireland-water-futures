@@ -12,6 +12,7 @@ To make a release, change the version in `package.json` and `site/_variables.yml
 
 ### Added
 
+- Dark mode. It follows the device setting, and "Light or dark" in the menu changes it.
 - Preliminary river flow, rainfall and evaporation changes at 645 UK gauges, from the CANARI-LE hydro-SMILE (version 0), shown first and compared with eFLaG.
 - More recent hydroclimate data listed on the "What this adds" page.
 - An explanation of the projections that water companies use, including stochastic weather data.
@@ -28,6 +29,9 @@ To make a release, change the version in `package.json` and `site/_variables.yml
 
 ### Changed
 
+- On phones, the map comes straight after the options and above the results.
+- Shorter text on every page. In the simple view, groundwater recharge is closed until you open it.
+- Wide tables scroll inside their own box, so pages no longer scroll sideways on phones.
 - Places that share a name now show where each one is, and the site asks which you meant.
 - Results in Cardiff, Hereford and other places with their own published figures start with those figures.
 - "Climate change" among the drivers is now "Climate change effect on supplies", with a note that it is the extra effect after 2025.

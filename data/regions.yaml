@@ -78,7 +78,7 @@ regions:
     provider: Uisce Éireann
     figure_years: "2019 and 2044"
     headline: "In a dry year, the South East region as a whole would be 26 million litres a day short by 2044, up from 3 in 2019, if nothing more is done."
-    note: "The South East figure matches total supply minus total demand, so spare water in some zones appears to offset shortfalls in others. Do not compare it directly with the other three regions."
+    note: "Here, spare water in some zones appears to offset shortfalls in others. Do not compare this figure with the other three regions."
     table:
       columns: ["If nothing more is done (million litres a day)", "2019", "2044"]
       rows:
@@ -130,7 +130,7 @@ regions:
         headline: "The Llanfyllin supply zone is forecast to have about 2.0 million litres a day to spare in 2030 and 2.2 in 2050."
       - zones: [HDDSAL]
         headline: "The Saltney supply zone is forecast to have about 1.8 million litres a day to spare in 2030 and 1.9 in 2050."
-    note: "The draft plan does not say whether these figures are before or after its own new schemes, so they are shown once and not as two cases."
+    note: "The draft plan does not say whether these figures include its new schemes."
     table:
       columns: ["Spare water (million litres a day)", "2025–26", "2030–31", "2040–41", "2050–51"]
       rows:
@@ -185,7 +185,7 @@ nations:
       - 27 modelled river gauges and climate projections for four emissions pathways.
       - Water company plans cover the whole country.
     limits:
-      - Welsh Water publishes its zone tables, but they could not be downloaded automatically. Only three zone shortfalls are shown until they are added.
+      - Only three Welsh Water zone shortfalls are shown, until its full tables are added.
       - Hafren Dyfrdwy figures come from a draft plan that does not label its case.
       - The open boundary file covers only zones near the border with England.
   Scotland:
@@ -214,12 +214,12 @@ nations:
       - National plans use one method across the whole country.
     limits:
       - Plans stop at 2044, so there is no 2050 figure.
-      - Forecasts for 2035 are in separate technical reports for each study area. Only one could be opened so far.
-      - Figures describe “nothing more is done” only, and use different dry-year rules from England.
-      - No openly downloadable river, groundwater or climate projections have been added yet.
+      - Forecasts for 2035 are in separate reports for each study area. Only one has been added.
+      - Figures are for “nothing more is done” only, with different dry-year rules from England.
+      - No river, groundwater or local climate projections have been added yet.
 
 ireland_climate:
-  text: "Uisce Éireann’s plans assume that, by 2044, the water a river source can give in a dry year falls by 12%, lake, reservoir and spring sources by 4%, and groundwater by 1%. A national climate study projects 1 to 1.6 °C of warming by 2041–2060 compared with 1981–2000, with the most in the east."
+  text: "Uisce Éireann’s plans assume that, by 2044, rivers can supply 12% less in a dry year, lakes, reservoirs and springs 4% less, and groundwater 1% less. A national study projects 1 to 1.6 °C of warming from 1981–2000 to 2041–2060, most in the east."
   sources: [ue_nw, epa_339]
 
 # Study Area M: supply shortfalls in million litres a day, peak period in a dry year, “do minimum” case.

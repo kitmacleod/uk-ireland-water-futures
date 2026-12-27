@@ -20,9 +20,9 @@ const GUIDELINE = {
 /** Sections to jump to. Each id is on a heading. */
 const SECTIONS = [
   ["supply", "Enough water?"],
-  ["meaning", "What it means for you"],
-  ["drivers", "What is driving it"],
-  ["rivers", "Rivers and climate"],
+  ["meaning", "For you"],
+  ["drivers", "Drivers"],
+  ["rivers", "Rivers"],
   ["groundwater", "Groundwater"],
   ["limits", "What is missing"],
 ];
@@ -64,8 +64,8 @@ function figureYears({ nation, county, regions: [{ figure_years: published }] },
     ? `2035 and 2044 for zones, and ${published} for the region`
     : published;
   return html`<p class="in-short">
-    Water supply figures here are for <strong>${years}</strong>.
-    ${nation !== "Ireland" && `Rivers and climate are for about ${year}.`}
+    Supply figures are for <strong>${years}</strong>.
+    ${nation !== "Ireland" && `Rivers are for about ${year}.`}
   </p>`;
 }
 
@@ -76,8 +76,7 @@ function figureYears({ nation, county, regions: [{ figure_years: published }] },
  */
 function planEdition(supply, { sources }) {
   if (supply.kind === "zone") {
-    return html`From the 2024 water resources plans. The next draft plans are due in
-    ${link(GUIDELINE)}.`;
+    return html`From 2024 plans. The next drafts are due in ${link(GUIDELINE)}.`;
   }
   const { name, publisher, edition } = sources[supply.regions[0].sources[0]];
   return `From ${publisher}: ${name} (${edition}).`;
@@ -90,9 +89,7 @@ function jumpLinks(hasDrivers) {
     ${SECTIONS.filter(([id]) => hasDrivers || id !== "drivers").map(
       ([id, label]) =>
         html`<button type="button" data-act="jump" data-value="${id}">${label}</button>`,
-    )}<button type="button" data-act="jump" data-value="map" class="narrow-only">
-      See the map
-    </button>
+    )}
   </nav>`;
 }
 
@@ -113,9 +110,8 @@ function reportLink(placeName, state) {
   ].join("\n");
   const query = new URLSearchParams({ title: `${placeName}, ${year}: `, body });
   return html`<p class="report">
-    ${link({ text: "Report a problem with this result", url: `${REPOSITORY}/issues/new?${query}` })}.
-    This opens GitHub with the place and year filled in. You need a GitHub account, and what you
-    post is public.
+    ${link({ text: "Report a problem on GitHub", url: `${REPOSITORY}/issues/new?${query}` })}. You
+    need an account, and posts are public.
   </p>`;
 }
 
@@ -135,7 +131,7 @@ function describeArea(supply) {
 function detailTag({ kind }) {
   return kind === "zone"
     ? html`<span class="tag detailed">Full forecast for this supply zone</span>`
-    : html`<span class="tag summary">Limited figures: no full forecast for this place</span>`;
+    : html`<span class="tag summary">Limited figures: no full forecast here</span>`;
 }
 
 /**
@@ -147,11 +143,10 @@ function limitsSection(nation, { nations }) {
     <h3 id="limits" tabindex="-1">What this cannot tell you</h3>
     <ul>
       ${nations[nation].limits.map((limit) => html`<li>${limit}</li>`)}
-      <li>Homes on a private well, spring or borehole are not part of these supply figures.</li>
       <li>
-        Water used by farming, industry and power stations with their own supply is not included.
+        Private wells, and farms, industry and power stations with their own supply, are left out.
       </li>
     </ul>
-    <p><a href="countries.html">Compare what each country publishes</a></p>
+    <p><a href="countries.html">Compare the countries</a></p>
   </section>`;
 }

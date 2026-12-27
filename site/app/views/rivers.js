@@ -104,10 +104,7 @@ export function riverSection({ nearby, shown }, nation, state, data) {
         ${nearby.map((option) => gaugeOption(option, option === shown))}
       </select>
     </p>
-    <p class="how">
-      These are the nearest gauges in a straight line. They may be on a different river system from
-      the one closest to you.
-    </p>
+    <p class="how">Nearest in a straight line, so they may not be on your closest river.</p>
     <h4>Change from 1981–2010 to ${RIVER_WINDOW[state.year]} (about ${state.year})</h4>
     ${rangeRows([
       { label: "River flow in dry spells", ...flow.q95 },
@@ -117,9 +114,9 @@ export function riverSection({ nearby, shown }, nation, state, data) {
       { label: "Winter rainfall", ...rain.winter },
     ])}
     <p class="how">
-      The bar covers the middle 80% of model runs, which are possible outcomes and not odds. All use
-      one high-emissions pathway (${PROJECTIONS[projectionId].pathway}), and show natural flow
-      without abstraction or reservoirs.
+      Bars cover the middle 80% of model runs: possible outcomes, not odds. All use a high-emissions
+      pathway (${PROJECTIONS[projectionId].pathway}) and natural flow, without abstraction or
+      reservoirs.
       ${
         modelCount <= FEW_MODELS &&
         `Only ${modelCount} river ${modelCount === 1 ? "model covers" : "models cover"} this gauge, so the range is less certain.`
@@ -177,7 +174,7 @@ function riverModels({ id, area }, projectionId, { models, pet }, yearKey) {
   const evaporation = pet[yearKey].summer;
   return html`<details id="table-rivers">
     <summary>Middle projection from each river model</summary>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="group" aria-label="Table">
       <table class="wf-grid">
         <thead>
           <tr>
@@ -213,7 +210,9 @@ function riverModels({ id, area }, projectionId, { models, pet }, yearKey) {
 function climatePlaceholder() {
   return html`<details id="table-climate">
     <summary>Climate under four emissions pathways, 20 km square around this place</summary>
-    <div id="climate-table" class="scroll"><p class="how">Loading…</p></div>
+    <div id="climate-table" class="scroll" tabindex="0" role="group" aria-label="Table">
+      <p class="how">Loading…</p>
+    </div>
   </details>`;
 }
 
@@ -263,7 +262,7 @@ export function climateTable({ pathways, cells }, { place, year }) {
     </table>
     <p class="how">
       Mean of four model runs, with the lowest and highest. Change from 1980–2010 to
-      ${CLIMATE_WINDOW[year]}. These windows differ from the river windows: see the
-      <a href="methodology.html">methodology</a>.
+      ${CLIMATE_WINDOW[year]}. The years differ from those for rivers: see the
+      <a href="methodology.html#climate">methodology</a>.
     </p>`;
 }

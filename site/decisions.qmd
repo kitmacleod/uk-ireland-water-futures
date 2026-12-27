@@ -12,4 +12,4 @@ listing:
   page-size: 50
 ---
 
-These records explain the main choices behind the site, what else was considered, and what each choice costs.
+Each record gives the choice, the alternatives and what it costs.

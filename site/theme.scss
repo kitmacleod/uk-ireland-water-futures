@@ -1,17 +1,17 @@
 /*-- scss:defaults --*/
-$font-family-sans-serif: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
-$body-bg: #ffffff;
-$body-color: #14303d;
-$link-color: #14608f;
-$sidebar-bg: #e3eff3;
-$footer-bg: #e3eff3;
-$footer-fg: #14303d;
-$font-size-root: 17px;
-$h1-font-size: 2.1rem;
-$h2-font-size: 1.6rem;
-$h3-font-size: 1.25rem;
-$h4-font-size: 1rem;
-$headings-font-weight: 650;
+$font-family-sans-serif: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif !default;
+$body-bg: #ffffff !default;
+$body-color: #14303d !default;
+$link-color: #14608f !default;
+$sidebar-bg: #e3eff3 !default;
+$footer-bg: #e3eff3 !default;
+$footer-fg: #14303d !default;
+$font-size-root: 17px !default;
+$h1-font-size: 2.1rem !default;
+$h2-font-size: 1.6rem !default;
+$h3-font-size: 1.25rem !default;
+$h4-font-size: 1rem !default;
+$headings-font-weight: 650 !default;
 
 /*-- scss:rules --*/
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
@@ -22,10 +22,14 @@ $headings-font-weight: 650;
   --water: #257de0; --short: #f47230; --short-ink: #a63f07; --spare-ink: #14608f;
   --short-2: #c4490c; --short-1: #f08a50; --short-0: #f9cdb1; --spare-0: #bcd8f5; --spare-1: #5b9fe6;
   --map-none: #f1f3f1; --map-land: #f1f3f1; --map-line: #8fa3ab;
+  --map-sea: #cfe3ea; --map-chip: rgba(255, 255, 255, .88); --range: #9cc4ee; --range-old: #7d8fa3;
 }
 
 /* Quarto frame */
-#quarto-sidebar { border-right: 0; }
+#quarto-sidebar { border-right: 0 !important; }
+.quarto-color-scheme-toggle { min-height: 32px; font-size: .9rem; }
+.quarto-color-scheme-toggle::after { content: "Light or dark"; margin-left: .3rem; }
+body.quarto-light code span.at { color: #56631c; } // The default is just below the contrast needed.
 .sidebar-title { font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
 .sidebar-title a { color: var(--ink); }
 .sidebar nav[role="doc-toc"] { font-size: .9rem; }
@@ -43,7 +47,6 @@ main table td, main table th { vertical-align: top; }
   h3 { margin: 0 0 .6rem; }
   h4 { margin: 1.4rem 0 .4rem; }
   .lede { font-size: 1.15rem; max-width: 60ch; margin-bottom: .5rem; }
-  .start { max-width: 68ch; }
   .step { font-size: 1.05rem; font-weight: 650; margin: 0 0 .4rem; }
   .hint { color: var(--soft); font-size: .9rem; margin: .4rem 0 0; max-width: 44ch; }
   button { font: inherit; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); padding: .4rem .8rem; border-radius: 3px; min-height: 44px; }
@@ -70,9 +73,9 @@ main table td, main table th { vertical-align: top; }
 .switches button + button, .mini button + button { margin-left: -1.5px; }
 .wf-columns { display: grid; grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr); gap: 2rem; align-items: start; }
 .map-side { position: sticky; top: 1rem; }
-#map { height: min(62vh, 620px); background: #cfe3ea; border-radius: 3px; font: inherit; z-index: 0; }
+#map { height: min(62vh, 620px); background: var(--map-sea); border-radius: 3px; font: inherit; z-index: 0; }
 .leaflet-tooltip { font: .9rem/1.35 $font-family-sans-serif; color: var(--ink); white-space: normal; width: max-content; max-width: 240px; }
-.map-scale, .map-north { background: rgba(255, 255, 255, .88); color: var(--ink); border-radius: 3px; pointer-events: none; }
+.map-scale, .map-north { background: var(--map-chip); color: var(--ink); border-radius: 3px; pointer-events: none; }
 .map-scale { padding: .2rem 1.9rem .3rem .5rem; font: .75rem/1.2 $font-family-sans-serif;
   .labels { position: relative; height: 1.15em; }
   .labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
@@ -83,7 +86,10 @@ main table td, main table th { vertical-align: top; }
 .map-north { padding: .2rem .35rem; line-height: 0;
   svg { width: 20px; height: 34px; } path { fill: var(--ink); } text { fill: var(--ink); font: 700 12px $font-family-sans-serif; }
 }
-.leaflet-container .leaflet-control-attribution { font-size: .72rem; }
+#explorer .leaflet-control-attribution { font-size: .72rem; background: var(--map-chip); color: var(--ink); }
+#explorer .leaflet-tooltip { background: var(--paper); border-color: var(--rule); }
+.leaflet-tooltip::before { display: none; }
+#explorer .leaflet-bar a { background: var(--paper); color: var(--ink); border-color: var(--rule); }
 .leaflet-bottom.leaflet-left { bottom: 1.6rem; } // Clear of the credit line, which can wrap on small phones.
 /* The description is for search engines and link previews. The page text already says it. */
 #title-block-header .description { display: none; }
@@ -122,16 +128,15 @@ main table td, main table th { vertical-align: top; }
   #explorer & button { font-size: .88rem; padding: .3rem .6rem; border-color: var(--rule); }
 }
 #results details { margin: .8rem 0; }
-#results summary { cursor: pointer; padding: .55rem 0; font-weight: 650; }
+#results summary { color: var(--ink); cursor: pointer; padding: .55rem 0; font-weight: 650; }
 .preliminary { border-left: 4px solid var(--short); padding: .1rem 0 .1rem .8rem; max-width: 68ch; }
 .terms dt { font-weight: 650; }
 .terms dd { margin: 0 0 .5rem; max-width: 68ch; }
 .report { font-size: .9rem; color: var(--soft); margin-top: 1.5rem; }
-.narrow-only { display: none; }
 .facts { padding-left: 1.1rem; }
 .drivers, .ranges { width: 100%; font-size: .95rem; border-collapse: collapse;
   th { font-weight: 400; padding: .4rem .5rem .4rem 0; }
-  thead th { font-size: .85rem; color: var(--soft); border-bottom: 1px solid var(--rule); }
+  thead th, thead td { font-size: .85rem; color: var(--soft); border-bottom: 1px solid var(--rule); }
   td { padding: .4rem 0; }
   tfoot th, tfoot td { border-top: 1px solid var(--rule); font-weight: 700; }
   .bar-cell, .range-cell { position: relative; width: 38%; }
@@ -142,8 +147,8 @@ main table td, main table th { vertical-align: top; }
   .bar-head span, .range-head span { display: inline-block; width: 50%; text-align: center; }
   .range-head span { width: 33.3%; } .range-head span:first-child { text-align: left; } .range-head span:last-child { text-align: right; }
   .zero { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--soft); }
-  .range { position: absolute; top: calc(50% - 4px); height: 8px; border-radius: 4px; background: #9cc4ee; }
-  .earlier .range { background: transparent; border: 2px solid #7d8fa3; }
+  .range { position: absolute; top: calc(50% - 4px); height: 8px; border-radius: 4px; background: var(--range); }
+  .earlier .range { background: transparent; border: 2px solid var(--range-old); }
   .earlier .range-cell b { background: var(--paper); border: 2px solid var(--ink); }
   .range-cell b { position: absolute; top: calc(50% - 6px); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); }
 }
@@ -168,11 +173,13 @@ main table td, main table th { vertical-align: top; }
 @media (max-width: 1100px) { .cases { gap: 1rem; } .gauge { width: 180px; } }
 @media (max-width: 860px) {
   .wf-columns { grid-template-columns: minmax(0, 1fr); }
-  .narrow-only, #explorer .jump .narrow-only { display: inline-block; }
-  .map-side { position: static; order: 2; } #map { height: 380px; }
+  .map-side { position: static; } #map { height: 290px; }
+  #map, #results h3 { scroll-margin-top: 3.2rem; } // Clear of the bar at the top.
+  .wf-columns { gap: 1.25rem; } .search, .switches { margin-bottom: .75rem; }
 }
 @media (max-width: 480px) {
-  .search .search-row { flex-wrap: wrap; } .search .combo { flex-basis: 100%; }
+  .search .search-row button { padding: .4rem .6rem; } .search #search-message { min-height: 0; margin: 0; }
+  #explorer .lede { font-size: 1.02rem; } #explorer .hint { display: none; }
   .cases { grid-template-columns: 1fr; } .case { flex-direction: row; align-items: flex-start; } .gauge { width: 150px; flex: none; }
   .drivers .bar-cell { width: 26%; } .drivers .bar-head span { width: 100%; } .drivers .bar-head span:last-child { display: none; } .drivers .bar-head span:first-child { visibility: hidden; }
   .ranges thead { display: none; } .ranges .range-cell { width: 34%; } .ranges .num { white-space: normal; padding-left: .5rem !important; } .ranges .sub { display: block; }

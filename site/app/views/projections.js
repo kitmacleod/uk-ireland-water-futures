@@ -49,12 +49,10 @@ export function newest({ projections }) {
 export function preliminaryNote(projectionId) {
   return projectionId === "canari"
     ? html`<p class="preliminary">
-        <strong>New and preliminary.</strong> These projections were released in October 2026 and
-        are still being reviewed by other scientists, so the figures may change.
+        <strong>New and preliminary.</strong> Released in October 2026 and still under scientific
+        review, so figures may change.
       </p>`
-    : html`<p class="how">
-        The newest projections do not cover this gauge, so these are the earlier ones, from 2022.
-      </p>`;
+    : html`<p class="how">These are from 2022. The newest projections do not cover this gauge.</p>`;
 }
 
 /** @param {Pick<Range, "mid">} range */
@@ -105,10 +103,9 @@ export function comparison({ projections: { canari, eflag } }, offered, yearKey,
       ]),
     )}
     <p class="how">
-      The newer set has ${countRuns(canari, "canari")} model runs here: up to seven river models,
-      each with 40 runs of one global climate model. The earlier set has
-      ${countRuns(eflag, "eflag")}: up to four river models, each with 12 runs of a finer regional
-      climate model. They also use different emissions pathways, so some difference is expected.
+      The newer set has ${countRuns(canari, "canari")} model runs here, from one global climate
+      model. The earlier set has ${countRuns(eflag, "eflag")}, from a finer regional one. Their
+      emissions pathways also differ, so some difference is expected.
     </p>`;
   return html`<h4>Do different projections agree?</h4>
     <p data-headline="agreement">${describeAgreement(newer, earlier)}</p>
@@ -151,26 +148,24 @@ function whoUsesWhat() {
     <dl>
       <dt>Stochastic weather, the established method</dt>
       <dd>
-        A computer makes thousands of years of possible weather, based on the statistics of past
-        records, to test supplies against rare droughts. For example, ${link(ANGLIAN_FORECAST)} used
-        19,200 years, then adjusted for climate change. An ${link(STOCHASTICS_REVIEW)} said the
-        method needs to take better account of a changing climate.
+        Thousands of years of possible weather, based on past records, test supplies against rare
+        droughts. ${link(ANGLIAN_FORECAST)} used 19,200 years, then adjusted for climate change. An
+        ${link(STOCHASTICS_REVIEW)} said the method needs to take better account of a changing
+        climate.
       </dd>
       <dt>eFLaG, 2022</dt>
       <dd>
-        River and groundwater projections made to show how droughts may change. This site still uses
-        it for groundwater, which the newer set does not cover.
+        River and groundwater projections of changing drought. Still used here for groundwater,
+        which the newer set does not cover.
       </dd>
       <dt>CANARI large ensemble, 2026</dt>
       <dd>
-        The newest set, shown first here. Its 40 climate runs differ only by natural chance, so they
-        show how far luck with the weather can widen the range. It rests on one climate model, which
-        is hotter and drier than most.
+        The newest set, shown first here. Its 40 climate runs differ only by natural chance. They
+        come from one climate model, which is hotter and drier than most.
       </dd>
     </dl>
     <p class="how">
-      The supply figures on this page come from company plans, not from either set of river
-      projections.
+      The supply figures on this page come from company plans, not from these river projections.
     </p>
   </details>`;
 }
