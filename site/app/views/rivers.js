@@ -19,6 +19,8 @@ import { RIVER_TERMS, terms } from "./terms.js";
 const GAUGES_OFFERED = 5;
 /** Beyond this distance a gauge says little about the place itself. */
 const FAR_GAUGE_KM = 40;
+/** With this many river models or fewer, the page warns that the range is less certain. */
+const FEW_MODELS = 3;
 
 /** The 30-year window that stands for each year, in the river and the climate data. */
 export const RIVER_WINDOW = { 2035: "2020–2049", 2050: "2035–2064" };
@@ -79,6 +81,7 @@ export function riverSection({ nearby, shown }, nation, state, data) {
   const yearKey = /** @type {YearKey} */ (String(state.year));
   const projectionId = newest(gauge);
   const projection = /** @type {Projection} */ (gauge.projections[projectionId]);
+  const modelCount = Object.keys(projection.models).length;
   const flow = projection.flow[yearKey];
   const rain = projection.rain[yearKey];
   const isDetailed = state.view === "detailed";
@@ -117,10 +120,19 @@ export function riverSection({ nearby, shown }, nation, state, data) {
       The bar covers the middle 80% of model runs, which are possible outcomes and not odds. All use
       one high-emissions pathway (${PROJECTIONS[projectionId].pathway}), and show natural flow
       without abstraction or reservoirs.
+      ${
+        modelCount <= FEW_MODELS &&
+        `Only ${modelCount} river ${modelCount === 1 ? "model covers" : "models cover"} this gauge, so the range is less certain.`
+      }
       ${km > FAR_GAUGE_KM && `It is ${Math.round(km)} km away, so treat it as a regional guide.`}
     </p>
-    ${comparison(gauge, yearKey, isDetailed)} ${terms(RIVER_TERMS)}
-    ${isDetailed && riverModels(gauge, projectionId, projection, yearKey)}
+    ${comparison(
+      gauge,
+      nearby.map((option) => option.gauge),
+      yearKey,
+      isDetailed,
+    )}
+    ${terms(RIVER_TERMS)} ${isDetailed && riverModels(gauge, projectionId, projection, yearKey)}
     ${isDetailed && (hasClimateSquares ? climatePlaceholder() : noClimateSquares())}
     ${
       isDetailed &&

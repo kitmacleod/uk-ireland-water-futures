@@ -19,7 +19,7 @@
 
 | Dataset | Covers | Used for | Edition | Licence |
 |---|---|---|---|---|
-| [CANARI-LE hydro-SMILE river flow and climate projections, version 0 (preliminary)](https://doi.org/10.5281/zenodo.22958664)<br>UK Centre for Ecology & Hydrology | UK | Change in river flow, rainfall and evaporation at 646 gauges | Version 0, October 2026, not yet peer reviewed, doi 10.5281/zenodo.22958664 | Creative Commons Attribution 4.0 |
+| [CANARI-LE hydro-SMILE river flow and climate projections, version 0 (preliminary)](https://doi.org/10.5281/zenodo.22958664)<br>UK Centre for Ecology & Hydrology | UK | Change in river flow, rainfall and evaporation at 645 gauges | Version 0, October 2026, not yet peer reviewed, doi 10.5281/zenodo.22958664 | Creative Commons Attribution 4.0 |
 | [eFLaG river flow, rainfall and evaporation projections](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9)<br>UK Centre for Ecology & Hydrology | UK | Change in river flow, rainfall and evaporation at 200 gauges | 2022, doi 10.5285/1bb90673-ad37-4679-90b9-0126109639a9 | Open Government Licence v3.0 |
 | [eFLaG groundwater level and recharge projections](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9)<br>UK Centre for Ecology & Hydrology and British Geological Survey | Great Britain | Change in groundwater level at 53 boreholes, and in recharge for 558 groundwater areas | 2022, doi 10.5285/1bb90673-ad37-4679-90b9-0126109639a9 | Open Government Licence v3.0 |
 | [CHESS-SCAPE climate projections](https://catalogue.ceda.ac.uk/uuid/8194b416cbee482b89e0dfbe17c5786c)<br>UK Centre for Ecology & Hydrology, through CEDA | Great Britain | Rainfall and temperature under four emissions pathways | 2022 | Open Government Licence v3.0 |

@@ -33,7 +33,7 @@ sources:
     publisher: UK Centre for Ecology & Hydrology
     covers: UK
     topic: Rivers and climate
-    used_for: Change in river flow, rainfall and evaporation at 646 gauges
+    used_for: Change in river flow, rainfall and evaporation at 645 gauges
     edition: Version 0, October 2026, not yet peer reviewed, doi 10.5281/zenodo.22958664
     licence: Creative Commons Attribution 4.0
     credit: "Chan and others (2026), CANARI-LE hydro-SMILE version 0, UK Centre for Ecology & Hydrology, CC BY 4.0. Changes over 30-year periods were worked out for this site."

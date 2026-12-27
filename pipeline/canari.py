@@ -34,6 +34,9 @@ NRFA = "https://nrfaapps.ceh.ac.uk/nrfa/ws/station-info?format=json-object&field
 FLOW_FILE = re.compile(r"canari-le/(\w+)/\w+_(\d+)\.csv$")
 CLIMATE_FILE = re.compile(r"bias-adjusted/(PRECIP|PET)/\w+_(\d+)\.csv$")
 RUNS = 40
+# A yearly flow that grows this much, in percent, means that the simulated river had all but dried up in
+# the baseline, so a percentage change says nothing.
+DRIED_UP = 1000
 READERS = 6  # At once, to be considerate to the publisher.
 ATTEMPTS = 5
 
@@ -181,12 +184,20 @@ def middle(result):
     return {w: {k: spread([np.nan if x is None else x for x in v])["mid"] for k, v in result[w].items()} for w in WINDOWS}
 
 
+def dried_up(result):
+    return any(x is None or x > DRIED_UP for w in result.values() for x in w["annual"])
+
+
 def write(folder):
     flows, climate = {}, {}
     for path in sorted(folder.glob("*_*.json")):
         kind, station = path.stem.rsplit("_", 1)
         group = climate if kind in ("PRECIP", "PET") else flows
-        group.setdefault(int(station), {})[kind] = json.loads(path.read_text())
+        result = json.loads(path.read_text())
+        if group is flows and dried_up(result):
+            print("left out:", kind, "at", station, "because its simulated river dries up in the baseline")
+            continue
+        group.setdefault(int(station), {})[kind] = result
     ids = sorted(i for i in flows if {"PRECIP", "PET"} <= set(climate.get(i, {})))
     about = stations(ids, folder / "stations.json")
     rows = []

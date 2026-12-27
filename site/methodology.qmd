@@ -139,14 +139,15 @@ River figures come from two sets of projections, and the newer one is shown firs
 |---|---|---|
 | Published | [Version 0, October 2026](https://doi.org/10.5281/zenodo.22958664), by Wilson Chan and others | [2022](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9), by Jamie Hannaford and others |
 | Review | **Preliminary.** The [paper](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-6090/) is under review, and the authors say the data may change | Published dataset |
-| Gauges | 646 in the UK | 200 in the UK |
+| Gauges | 645 in the UK | 200 in the UK |
 | River models | Up to seven: GR6J, HBV, TOPMODEL, ARNO, PRMS, Sacramento and G2G | Up to four: GR4J, GR6J, PDM and G2G |
 | Climate runs | 40 runs of one global climate model, HadGEM3-GC3.1, with squares of about 60 km | 12 versions of the Met Office's UKCP18 regional climate model, with squares of 12 km |
 | Emissions pathway | SSP3-7.0 (high) | RCP8.5 (high) |
 
 ### Which one you see
 
-- Where a gauge is in both sets, the headline and the first chart use the newer set. "Do different projections agree?" compares the two.
+- Where a gauge is in both sets, the headline and the first chart use the newer set. "Do different projections agree?" compares the two. 188 gauges are in both.
+- Where a gauge is only in the newer set, the page points to a nearby gauge that can be compared, if there is one.
 - Where a gauge is only in the earlier set, the page says so and uses that set.
 - In the comparison, a middle projection within 2% of zero is called "little change".
 
@@ -154,7 +155,9 @@ River figures come from two sets of projections, and the newer one is shown firs
 
 - **The runs differ only by natural chance.** All 40 come from one climate model, so the range shows natural variability and differences between river models. It does not show how other climate models would differ.
 - **That climate model is hotter and drier than most**, according to the paper.
-- **Only suitable models are used.** The authors tested each river model at each gauge and left out those that performed poorly, so the number of models varies from gauge to gauge.
+- **Only suitable models are used.** The authors tested each river model at each gauge and left out those that performed poorly, so the number of models varies from gauge to gauge. The page says so where there are three or fewer.
+- **One gauge is left out.** At Letcombe Bassett (Letcombe Brook), the only river model has the stream all but drying up in the baseline, so a percentage change means nothing.
+- **Very small streams need care.** Where dry-spell flow is close to zero to begin with, a small change in water is a large change in percent.
 
 ### Why the two sets can differ
 
@@ -253,7 +256,7 @@ The tests are in [`tests/`](https://github.com/kitmacleod/uk-ireland-water-futur
 
 ## Repeat it yourself {#repeat}
 
-The code is open under the [MIT licence](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/LICENSE). You need Python 3.13, Node.js 22 and `pdftotext`, and about 160 climate files, 990 river files and 612 groundwater files (3.5 GB) are downloaded. The newer river projections are too large to keep (85 GB), so the pipeline reads them from the publisher one file at a time and keeps only the changes. That takes about three hours.
+The code is open under the [MIT licence](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/LICENSE). You need Python 3.13, Node.js 22 and `pdftotext`, and about 160 climate files, 990 river files and 612 groundwater files (3.5 GB) are downloaded. The newer river projections are too large to keep (85 GB), so the pipeline reads them from the publisher one file at a time and keeps only the changes. That takes about two to three hours. It was last done on 27 December 2026, when every file passed the check built into the archive.
 
 1. Copy the repository and install the tools:
 

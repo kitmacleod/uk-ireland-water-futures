@@ -1,6 +1,7 @@
 /** The two sets of river projections: which one is shown, and how they compare. */
 
 import { rangeRows } from "../charts/range-rows.js";
+import { formatGaugeName } from "../format.js";
 import { html } from "../html.js";
 import { link } from "./shared.js";
 
@@ -89,11 +90,12 @@ export function describeAgreement(newer, earlier) {
 
 /**
  * @param {Gauge} gauge
+ * @param {Gauge[]} offered The gauges someone can pick instead, nearest first.
  * @param {YearKey} yearKey
  * @param {boolean} isOpen
  */
-export function comparison({ projections: { canari, eflag } }, yearKey, isOpen) {
-  if (!canari || !eflag) return whoUsesWhat();
+export function comparison({ projections: { canari, eflag } }, offered, yearKey, isOpen) {
+  if (!canari || !eflag) return html`${canari && whereToCompare(offered)} ${whoUsesWhat()}`;
   const [newer, earlier] = [canari.flow[yearKey], eflag.flow[yearKey]];
   const body = html`<summary>Compare with the earlier projections (eFLaG, 2022)</summary>
     ${rangeRows(
@@ -116,6 +118,23 @@ export function comparison({ projections: { canari, eflag } }, yearKey, isOpen) 
         : html`<details id="compare-projections">${body}</details>`
     }
     ${whoUsesWhat()}`;
+}
+
+/**
+ * Most gauges are only in the newer set, so point to one that is in both.
+ * @param {Gauge[]} offered
+ */
+function whereToCompare(offered) {
+  const both = offered.find(({ projections }) => projections.canari && projections.eflag);
+  return html`<h4>Do different projections agree?</h4>
+    <p data-headline="agreement">
+      The earlier projections (eFLaG, 2022) do not cover this gauge.
+      ${
+        both
+          ? `To compare the two, choose ${formatGaugeName(both)} in the list above.`
+          : "They do not cover the other gauges in the list above either."
+      }
+    </p>`;
 }
 
 /**

@@ -45,7 +45,7 @@ This file holds the figures shown for one place: the chosen river gauge and bore
 |---|---|
 | `dataset` | River flow, catchment rainfall, groundwater level, groundwater recharge or climate |
 | `site` | The gauge with its National River Flow Archive number, the borehole, the groundwater area or the climate square |
-| `pathway` | Emissions pathway, from RCP2.6 (low) to RCP8.5 (high) |
+| `pathway` | Emissions pathway: RCP2.6 (low) to RCP8.5 (high), or SSP3-7.0 (high) for the newer river projections |
 | `measure` | What is measured, such as `Q95 low flow` (the flow exceeded 95% of the time) or `L90 low level` (the level exceeded 90% of the time) |
 | `about_year` | The year button it belongs to |
 | `baseline_period`, `future_period` | The years averaged at each end of the change |
