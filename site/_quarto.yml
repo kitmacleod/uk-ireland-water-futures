@@ -36,7 +36,8 @@ website:
         href: decisions.qmd
   page-footer:
     left: |
-      Visits are counted with [GoatCounter](https://uk-ireland-water-futures.goatcounter.com/), without cookies. The place you look up is not recorded. [Code on GitHub](https://github.com/kitmacleod/uk-ireland-water-futures)
+      Visits are counted with [GoatCounter](https://uk-ireland-water-futures.goatcounter.com/), without cookies. The place you look up is not recorded.
+    right: "[Code on GitHub](https://github.com/kitmacleod/uk-ireland-water-futures)"
 
 lang: en-GB
 author-meta: "Kit Macleod"
