@@ -11,7 +11,7 @@ Good tools already show parts of the UK's water future. None that we found start
 | Starts from | A town, postcode or point | A river catchment | A river gauge or borehole | A region or company |
 | Public water supply and demand | Yes | No | No | Yes |
 | What the plan would change | Yes, beside "nothing more is done" | Abstraction scenarios | No | Yes, as scenarios |
-| River flows | Yes, at 657 gauges | Yes, in more detail | Yes, in more detail | Not its focus |
+| River flows | Yes, at 657 gauges, with projections from 2026 (preliminary) and 2022 | Yes, in more detail | Yes, in more detail | Not its focus |
 | Groundwater | Yes, changes at 53 boreholes and in recharge | No | Yes, in more detail | No |
 | Written for residents | Yes, simple view | No | No | No |
 | Detail for professionals | Yes, detailed view and CSV | Yes | Yes | Yes |
@@ -29,4 +29,5 @@ Good tools already show parts of the UK's water future. None that we found start
 2. **Both outcomes together.** A shortfall and the plan to fix it always appear side by side.
 3. **Drivers in the same unit.** Population, use at home, leakage, climate and river protection are all shown as millions of litres a day, so they can be compared.
 4. **Two views of the same numbers.** Residents and professionals see the same headline. An automated test checks this.
-5. **Gaps shown openly.** Each country's strengths and limits are [set out side by side](countries.qmd).
+5. **More recent hydroclimate data.** River flow, rainfall and evaporation come from the [CANARI-LE hydro-SMILE](https://doi.org/10.5281/zenodo.22958664), released by UKCEH in October 2026. It covers more gauges than eFLaG (2022), with more river models and climate runs, and the site shows where the two agree. It is preliminary and still under review: see the [methodology](methodology.qmd#rivers).
+6. **Gaps shown openly.** Each country's strengths and limits are [set out side by side](countries.qmd).
