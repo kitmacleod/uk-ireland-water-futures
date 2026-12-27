@@ -202,7 +202,7 @@ class Explorer {
     const gauges = chooseGauges(place, supply.nation, gaugeId, this.data.gauges);
     this.map.showPlace(place, gauges);
     setHtml(this.results, resultsView(supply, gauges, { ...this.state, place }, this.data));
-    if (view !== "expert") return;
+    if (view !== "detailed") return;
 
     if (supply.kind === "zone") {
       const container = requireElement("#balance-lines", this.results);

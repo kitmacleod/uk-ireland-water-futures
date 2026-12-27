@@ -147,7 +147,7 @@ regions:
 
 nations:
   England:
-    label: Detailed
+    label: Full forecast
     strengths:
       - Yearly supply and demand forecasts for 99 zones, from 2025 to at least 2050.
       - Both cases, “nothing more is done” and “plan delivered”, in one open workbook.
@@ -157,7 +157,7 @@ nations:
       - The zone boundary file states no licence, so its terms need confirming.
       - Hereford, Ross-on-Wye and a few other places near the border are served by Welsh Water and have no open zone figures here yet.
   Wales:
-    label: Summary
+    label: Limited figures
     strengths:
       - 27 modelled river gauges and climate projections for four emissions pathways.
       - Water company plans cover the whole country.
@@ -166,7 +166,7 @@ nations:
       - Hafren Dyfrdwy figures come from a draft plan that does not label its case.
       - The open boundary file covers only zones near the border with England.
   Scotland:
-    label: Summary
+    label: Limited figures
     strengths:
       - 46 modelled river gauges and climate projections for four emissions pathways.
     limits:
@@ -174,7 +174,7 @@ nations:
       - The public supply figure is national and for drought only.
       - No published figure for 2035 was found.
   Northern Ireland:
-    label: Summary
+    label: Limited figures
     strengths:
       - Nine modelled river gauges, with rainfall and evaporation for each.
       - A published plan with seven zones.
@@ -183,7 +183,7 @@ nations:
       - No open zone boundaries were found.
       - The four-pathway climate data covers Great Britain only.
   Ireland:
-    label: Summary
+    label: Limited figures
     strengths:
       - Regional plans cover every public supply zone, for four weather scenarios.
       - Shortfalls by zone in 2035 for Wexford and part of Wicklow, with more to add from the same series.

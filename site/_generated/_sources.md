@@ -41,7 +41,7 @@
 
 | Dataset | Covers | Used for | Edition | Licence |
 |---|---|---|---|---|
-| [Water resources management plan 2024, planning tables](https://www.dwrcymru.com/en/our-services/water/water-resources/final-water-resources-management-plan-2024)<br>Dŵr Cymru Welsh Water | Wales and Herefordshire | Zone figures for 2035 and 2050, which would make Wales “Detailed” | 2024 | To be confirmed |
+| [Water resources management plan 2024, planning tables](https://www.dwrcymru.com/en/our-services/water/water-resources/final-water-resources-management-plan-2024)<br>Dŵr Cymru Welsh Water | Wales and Herefordshire | Zone figures for 2035 and 2050, which would give Wales full forecasts | 2024 | To be confirmed |
 | [Study area technical reports for the rest of Ireland](https://www.water.ie/projects/strategic-plans/national-water-resources/rwrp/south-east)<br>Uisce Éireann | Ireland | Shortfall for each zone in 2035 | 2022 to 2024 | To be confirmed |
 | [TRANSLATE standardised climate projections](https://doi.org/10.3389/fclim.2023.1166828)<br>Met Éireann | Ireland | Rainfall and temperature change by place | 2023 | To be confirmed |
 | [CS-N0W gridded river flows and abstraction scenarios](https://catalogue.ceda.ac.uk/uuid/cf66055440344d7eb9b6f834e81736c6/)<br>Department for Energy Security and Net Zero, through CEDA | Great Britain | River flow for places far from a modelled gauge, and the effect of abstraction | 2024 | Open Government Licence v3.0 |

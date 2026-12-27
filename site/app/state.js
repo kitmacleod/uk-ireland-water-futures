@@ -8,6 +8,8 @@
 
 /** Name given to a point picked on the map. */
 export const CHOSEN_POINT = "Chosen point";
+/** The detailed view was first called "expert", so links made then still work. */
+const DETAILED_VIEW_NAMES = ["detailed", "expert"];
 /** Links hold four decimal places, about 10 metres. */
 const SAME_PLACE_DEGREES = 0.001;
 
@@ -33,7 +35,7 @@ export function parseHash(hash, places) {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   return {
     year: params.get("year") === "2050" ? 2050 : 2035,
-    view: params.get("view") === "expert" ? "expert" : "simple",
+    view: DETAILED_VIEW_NAMES.includes(params.get("view") ?? "") ? "detailed" : "simple",
     place: parsePlace(params, places),
   };
 }

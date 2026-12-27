@@ -12,7 +12,7 @@ import { isUnnamed, sourceLine } from "./shared.js";
 
 /** Irish counties that have figures for single zones, from the Study Area M report. */
 const COUNTIES_WITH_ZONES = new Set(["Wexford", "Wicklow"]);
-/** Zones with fewer people than this appear only in the expert view. */
+/** Zones with fewer people than this appear only in the detailed view. */
 const SMALL_ZONE_PEOPLE = 1500;
 
 /**
@@ -155,7 +155,9 @@ function summaryTable({ columns, rows }) {
  */
 function studyAreaTable(studyArea, townZone, { view }, data) {
   const zones = studyArea.zones
-    .filter((zone) => view === "expert" || zone.population > SMALL_ZONE_PEOPLE || zone === townZone)
+    .filter(
+      (zone) => view === "detailed" || zone.population > SMALL_ZONE_PEOPLE || zone === townZone,
+    )
     .sort((a, b) => b.population - a.population);
   return html`<h4>Zones in Wexford and south Wicklow, peak period in a dry year</h4>
     <div class="scroll">

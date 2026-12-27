@@ -1,6 +1,6 @@
 # Water futures for the UK and Ireland
 
-A website that shows how water supply and demand are projected to change for a chosen place, in about 2035 and 2050. It has a simple view for residents and an expert view for water professionals, both built from the same published figures.
+A website that shows how water supply and demand are projected to change for a chosen place, in about 2035 and 2050. It has a simple view for residents and a detailed view for water professionals, both built from the same published figures.
 
 - **Pages:** Quarto and plain JavaScript in `site/`. [How the JavaScript is organised](docs/javascript.md)
 - **Data:** Python pipeline in `pipeline/`, results in `site/data/`

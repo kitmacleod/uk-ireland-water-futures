@@ -1,5 +1,6 @@
 ---
 title: "9. Keep place searches private"
+description: "Search place names in the browser."
 status: "Proposed, changed 26 December 2026"
 order: 9
 toc: false

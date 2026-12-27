@@ -1,5 +1,7 @@
 ---
-title: "11. Offer a simple view and an expert view of the same results"
+title: "11. Offer a simple view and a detailed view of the same results"
+aliases: [11-offer-a-simple-view-and-an-expert-view-of-the-same.html]
+description: "Build one site with one set of result files and two views."
 status: "Accepted, 26 December 2026"
 order: 11
 toc: false
@@ -13,7 +15,9 @@ The first version is for residents and for water professionals equally. One grou
 
 ## Decision
 
-Build one site with one set of result files and two views. The simple view opens first, a switch opens the expert view, and the link remembers the choice.
+Build one site with one set of result files and two views. The simple view opens first, a switch opens the detailed view, and the link remembers the choice.
+
+The second view was first called "Expert view". It was renamed on 27 December 2026, because a label should describe the page and not the reader.
 
 ## Rejected
 

@@ -2,6 +2,7 @@
 
 import { cssColour, requireElement, setHtml } from "./dom.js";
 import { html } from "./html.js";
+import { addNorthArrow, addScaleBar } from "./map-controls.js";
 import { balance, headline } from "./model/balance.js";
 
 /** @import { NearbyGauge, Place, Point, SiteData, State, ZoneArea } from "./types.js" */
@@ -51,6 +52,8 @@ export class ZoneMap {
       scrollWheelZoom: false,
     }).fitBounds(START_BOUNDS);
     this.map.attributionControl.setPrefix(false).addAttribution(CREDIT);
+    addScaleBar(this.map);
+    addNorthArrow(this.map);
     this.addLand();
     this.zones = L.geoJSON(data.zones, {
       style: (feature) => this.zoneStyle(feature?.properties),

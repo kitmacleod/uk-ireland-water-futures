@@ -15,6 +15,8 @@ const types = {
   ".json": "application/json",
   ".geojson": "application/json",
   ".woff2": "font/woff2",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
 };
 let server, browser, base;
 before(async () => {
@@ -68,10 +70,10 @@ test("both views show the same headlines, in both years, in every country", asyn
       await page.click(`[data-act=year][data-value="${year}"]`);
       await page.click("[data-act=view][data-value=simple]");
       const simple = await heads(page);
-      await page.click("[data-act=view][data-value=expert]");
-      const expert = await heads(page);
+      await page.click("[data-act=view][data-value=detailed]");
+      const detailed = await heads(page);
       assert.ok(simple.length >= 1 && (await page.textContent("#place-name")).includes(name), name);
-      assert.deepEqual(simple, expert, `${name} ${year}`);
+      assert.deepEqual(simple, detailed, `${name} ${year}`);
     }
   }
   assert.deepEqual(errors, []);
@@ -80,7 +82,7 @@ test("a shared link opens the same place, and the place is never sent out", asyn
   const { page, outside } = await open(
     1280,
     800,
-    "#place=Leeds&at=53.7965,-1.5478&year=2050&view=expert",
+    "#place=Leeds&at=53.7965,-1.5478&year=2050&view=detailed",
   );
   assert.match(await page.textContent("#place-name"), /Leeds in about 2050/);
   await page.waitForSelector("#climate-table table");
@@ -103,7 +105,7 @@ test("a postcode search sends only the district", async () => {
 });
 test("nothing overflows the page sideways", async () => {
   for (const w of [360, 820, 1280]) {
-    const { page } = await open(w, 800, "#place=London&at=51.5085,-0.1257&year=2035&view=expert");
+    const { page } = await open(w, 800, "#place=London&at=51.5085,-0.1257&year=2035&view=detailed");
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
       `width ${w}`,
@@ -117,7 +119,7 @@ test("the left-hand navigation shows on a laptop and the footer names GoatCounte
   assert.match(await page.textContent("footer"), /GoatCounter/);
 });
 
-const LONDON = "#place=London&at=51.5085,-0.1257&year=2035&view=expert";
+const LONDON = "#place=London&at=51.5085,-0.1257&year=2035&view=detailed";
 
 test("adding to and removing from the comparison keeps the keyboard focus in place", async () => {
   const { page } = await open(1280, 800, LONDON);
@@ -153,7 +155,7 @@ test("a slow postcode reply does not replace a newer choice", async () => {
 });
 
 test("a climate file that fails to load gives a message and can be tried again", async () => {
-  const { page, errors } = await open(1280, 800, "#year=2035&view=expert");
+  const { page, errors } = await open(1280, 800, "#year=2035&view=detailed");
   let isBroken = true;
   await page.route("**/climate.json", (route) => (isBroken ? route.abort() : route.continue()));
   await page.click('[data-act=example][data-value="London"]');
@@ -180,4 +182,60 @@ test("markup in a shared link is shown as text", async () => {
   const { page } = await open(1280, 800, `#place=${name}&at=51.5085,-0.1257`);
   assert.match(await page.textContent("#place-name"), /<img src=x/);
   assert.equal(await page.locator("#results img").count(), 0);
+});
+
+test("the map has a scale bar that follows the zoom, and a north arrow", async () => {
+  const { page, errors } = await open(1280, 800);
+  const length = async () =>
+    Number((await page.getAttribute(".map-scale [role=img]", "aria-label")).match(/[\d.]+/)[0]);
+  const wholeMap = await length();
+  await page.click(".leaflet-control-zoom-in");
+  await page.waitForFunction(
+    (before) =>
+      !document.querySelector(".map-scale [role=img]").ariaLabel.includes(` ${before} kilometres`),
+    wholeMap,
+  );
+  assert.ok((await length()) < wholeMap);
+  assert.equal(await page.getAttribute(".map-north svg", "aria-label"), "North is up");
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("each choice has a heading, and links to the old expert view open the detailed view", async () => {
+  const { page } = await open(390, 844, "#view=expert");
+  assert.deepEqual(await page.$$eval("h2.step", (all) => all.map((h) => h.textContent)), [
+    "1. Choose a place",
+    "2. Choose a year",
+    "3. Choose how much detail",
+  ]);
+  assert.equal(
+    await page.getAttribute("[data-act=view][data-value=detailed]", "aria-pressed"),
+    "true",
+  );
+  await page.close();
+});
+
+test("every page describes itself to search engines and link previews", async () => {
+  const page = await browser.newPage();
+  await page.route(
+    (url) => !url.href.startsWith(base),
+    (route) => route.abort(),
+  );
+  const descriptions = new Set();
+  const pages = ["index", "added-value", "methodology", "countries", "sources", "decisions"];
+  for (const name of pages) {
+    await page.goto(`${base}${name}.html`);
+    const content = (selector) => page.getAttribute(selector, "content");
+    const description = await content('meta[name="description"]');
+    assert.ok(description.length > 50 && description.length < 200, `${name}: ${description}`);
+    descriptions.add(description);
+    assert.match(await content('meta[property="og:image"]'), /^https:.*social-card\.png$/);
+    assert.match(await page.getAttribute('link[rel="canonical"]', "href"), /^https:/);
+    assert.equal(await page.getAttribute("html", "lang"), "en-GB");
+  }
+  assert.equal(descriptions.size, pages.length);
+  await page.goto(`${base}index.html`);
+  const structured = JSON.parse(await page.textContent('script[type="application/ld+json"]'));
+  assert.equal(structured["@type"], "WebApplication");
+  await page.close();
 });

@@ -1,5 +1,6 @@
 // Checks the published data files against totals from the original sources.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { balance, drivers } from "../../site/app/model/balance.js";
 import { siteData } from "../helpers.mjs";
@@ -77,4 +78,17 @@ test("every source id used in the regions file is in the register", () => {
     regions.wexford_wicklow.source,
   ];
   for (const id of used) assert.ok(sources[id], id);
+});
+
+test("the worked example in the methodology matches the data", () => {
+  const page = readFileSync(new URL("../../site/methodology.qmd", import.meta.url), "utf8");
+  const london = siteData.england.zones.TWSLND;
+  const format = (value) =>
+    (value < 0 ? "−" : "") +
+    Math.abs(value).toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  for (const component of ["supply", "demand", "headroom", "balance"]) {
+    const [baseline, plan] = CASES.map((whichCase) => format(london[whichCase][component][10]));
+    const row = new RegExp(`\\| \\**${baseline}\\** \\| \\**${plan}\\** \\|`);
+    assert.match(page, row, component);
+  }
 });

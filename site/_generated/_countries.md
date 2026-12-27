@@ -1,6 +1,6 @@
 ## England
 
-**Supply and demand label: Detailed**
+**Supply and demand: full forecast**
 
 **Strengths**
 
@@ -16,7 +16,7 @@
 
 ## Wales
 
-**Supply and demand label: Summary**
+**Supply and demand: limited figures**
 
 **Strengths**
 
@@ -31,7 +31,7 @@
 
 ## Scotland
 
-**Supply and demand label: Summary**
+**Supply and demand: limited figures**
 
 **Strengths**
 
@@ -45,7 +45,7 @@
 
 ## Northern Ireland
 
-**Supply and demand label: Summary**
+**Supply and demand: limited figures**
 
 **Strengths**
 
@@ -60,7 +60,7 @@
 
 ## Ireland
 
-**Supply and demand label: Summary**
+**Supply and demand: limited figures**
 
 **Strengths**
 

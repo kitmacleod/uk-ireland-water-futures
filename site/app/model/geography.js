@@ -20,6 +20,16 @@ export function distance(a, b) {
 }
 
 /**
+ * The longest round distance that fits: 1, 2 or 5 times a power of ten.
+ * @param {number} longest
+ */
+export function roundDistance(longest) {
+  const magnitude = 10 ** Math.floor(Math.log10(longest));
+  const multiple = [5, 2, 1].find((size) => size * magnitude <= longest) ?? 1;
+  return multiple * magnitude;
+}
+
+/**
  * The closest items to a point, nearest first.
  * @template {Point} Item
  * @param {Point} point

@@ -76,9 +76,9 @@ export function riverSection({ nearby, shown }, nation, state, data) {
   const yearKey = /** @type {YearKey} */ (String(state.year));
   const flow = gauge.flow[yearKey];
   const rain = gauge.rain[yearKey];
-  const isExpert = state.view === "expert";
+  const isDetailed = state.view === "detailed";
   const hasClimateSquares = nation !== "Northern Ireland";
-  const sources = isExpert && hasClimateSquares ? ["eflag", "chess_scape"] : ["eflag"];
+  const sources = isDetailed && hasClimateSquares ? ["eflag", "chess_scape"] : ["eflag"];
 
   return html`<section>
     <h3>What is happening to rivers and the climate?</h3>
@@ -105,8 +105,8 @@ export function riverSection({ nearby, shown }, nation, state, data) {
       natural flow without abstraction or reservoirs.
       ${km > FAR_GAUGE_KM && `It is ${Math.round(km)} km away, so treat it as a regional guide.`}
     </p>
-    ${isExpert && riverModels(gauge, yearKey)}
-    ${isExpert && (hasClimateSquares ? climatePlaceholder() : noClimateSquares())}
+    ${isDetailed && riverModels(gauge, yearKey)}
+    ${isDetailed && (hasClimateSquares ? climatePlaceholder() : noClimateSquares())}
     ${sourceLine(sources, data.sources)}
   </section>`;
 }

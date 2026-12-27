@@ -46,8 +46,8 @@ function describeArea(supply) {
 /** @param {Supply} supply */
 function detailTag({ kind }) {
   return kind === "zone"
-    ? html`<span class="tag detailed">Detailed: forecast for this supply zone</span>`
-    : html`<span class="tag summary">Summary: limited published figures here</span>`;
+    ? html`<span class="tag detailed">Full forecast for this supply zone</span>`
+    : html`<span class="tag summary">Limited figures: no full forecast for this place</span>`;
 }
 
 /**

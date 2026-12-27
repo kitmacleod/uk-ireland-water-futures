@@ -1,5 +1,6 @@
 ---
 title: "3. Use eFLaG for rivers, with CHESS-SCAPE for the spread between emissions pathways"
+description: "Take river flow from the nearest eFLaG gauges."
 status: "Proposed, changed 26 December 2026"
 order: 3
 toc: false

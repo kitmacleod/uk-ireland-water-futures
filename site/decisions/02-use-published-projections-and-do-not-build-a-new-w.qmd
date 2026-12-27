@@ -1,5 +1,6 @@
 ---
 title: "2. Use published projections and do not build a new water model"
+description: "Select, combine and explain existing results."
 status: "Accepted for this stage, 26 December 2026"
 order: 2
 toc: false

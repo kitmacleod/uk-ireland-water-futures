@@ -59,7 +59,7 @@ export async function loadSiteData() {
 /** @type {Promise<ClimateData> | undefined} */
 let climate;
 
-/** Climate squares, which only the expert view needs. A failed load can be tried again. */
+/** Climate squares, which only the detailed view needs. A failed load can be tried again. */
 export function loadClimate() {
   climate ??= loadJson("climate.json").catch((error) => {
     climate = undefined;

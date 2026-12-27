@@ -19,11 +19,11 @@ import { sourceLine } from "./shared.js";
 /** Reductions smaller than this, in million litres a day, are not worth explaining. */
 const NOTABLE_REDUCTION = 0.05;
 
-/** Columns of the expert table, as positions in the published series: every five years. */
+/** Columns of the detailed table, as positions in the published series: every five years. */
 const TABLE_YEARS = [0, 5, 10, 15, 20, 24];
 
 /**
- * Rows of the expert table.
+ * Rows of the detailed table.
  * @type {[keyof CaseFigures, string][]}
  */
 const TABLE_ROWS = [
@@ -99,7 +99,7 @@ export function zoneSection({ zone, zoneId }, state, data) {
           to public supply and a gain for nature.
         </p>`
       }
-      ${view === "expert" && expertDetail(zoneId, zone, state, data)}
+      ${view === "detailed" && zoneDetail(zoneId, zone, state, data)}
       ${sourceLine(["ea_wrmp24"], data.sources)}
     </section>`;
 }
@@ -136,7 +136,7 @@ function caseCard(zone, { year }, whichCase) {
  * @param {State} state
  * @param {SiteData} data
  */
-function expertDetail(zoneId, zone, state, data) {
+function zoneDetail(zoneId, zone, state, data) {
   const { years } = data.england;
   const isCompared = state.compare.includes(zoneId);
   return html`<h4>Balance year by year, million litres a day</h4>

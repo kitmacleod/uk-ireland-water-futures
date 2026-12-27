@@ -1,5 +1,6 @@
 ---
 title: "10. Build with Python for data and plain JavaScript for the explorer"
+description: "Use Python for the pipeline, Leaflet for the map and no JavaScript framework or build step."
 status: "Proposed, changed 26 December 2026"
 order: 10
 toc: false

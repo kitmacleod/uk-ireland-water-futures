@@ -8,7 +8,7 @@ The explorer is plain JavaScript in `site/app/`. Browsers load the modules as th
 |---|---|---|
 | `app.js` | Starts the explorer, holds the state, answers clicks and redraws | Yes |
 | `search.js` | Search box and suggestions | Yes |
-| `map.js` | Leaflet map of the zones | Yes |
+| `map.js`, `map-controls.js` | Leaflet map of the zones, its scale bar and north arrow | Yes |
 | `dom.js` | Finding elements and writing markup | Yes |
 | `data.js` | Loads the files in `site/data/` | No |
 | `postcodes.js` | Asks postcodes.io for the centre of a district | No |
@@ -24,9 +24,9 @@ The explorer is plain JavaScript in `site/app/`. Browsers load the modules as th
 1. `app.js` changes `state`. Nothing else changes it.
 2. `render()` writes the link, then asks `model/supply.js` which figures cover the place.
 3. `views/results.js` turns them into markup, and `map.js` updates the map.
-4. In the expert view, the line chart is drawn and the climate file is loaded if it is not there yet.
+4. In the detailed view, the line chart is drawn and the climate file is loaded if it is not there yet.
 
-The simple and expert views call the same functions in `model/`, so they always show the same headline.
+The simple and detailed views call the same functions in `model/`, so they always show the same headline.
 
 ## Rules
 

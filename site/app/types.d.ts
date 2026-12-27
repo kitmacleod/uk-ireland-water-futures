@@ -4,7 +4,7 @@ export type Year = 2035 | 2050;
 export type YearKey = "2035" | "2050";
 /** "baseline" means nothing more is done; "plan" means the water company's plan is delivered. */
 export type Case = "baseline" | "plan";
-export type View = "simple" | "expert";
+export type View = "simple" | "detailed";
 export type Nation = "England" | "Wales" | "Scotland" | "Northern Ireland" | "Ireland";
 
 export interface Point {
