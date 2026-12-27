@@ -1,6 +1,6 @@
 # Parked suggestions
 
-Ideas from the user experience review of 27 December 2026 that are not on the site yet, with the reason for each. The numbers are those in the review. The other suggestions are in the [change log](../CHANGELOG.md).
+Ideas that are not on the site yet, with the reason for each. Most come from the user experience review of 27 December 2026, and the numbers are those in the review. A row marked "New" was added later. The other suggestions are in the [change log](../CHANGELOG.md).
 
 When one is picked up, move it to an issue or a pull request and delete it here.
 
@@ -14,6 +14,8 @@ When one is picked up, move it to an issue or a pull request and delete it here.
 | 8 | Link to South West Water's plan | The address of its final 2024 plan, which could not be found. Its zones say to look on the company's website. |
 | 8 | Show how far plans depend on lower use at home outside England | Zone tables for Wales, Scotland, Northern Ireland and Ireland. Welsh Water's planning tables would cover most of Wales. |
 | 14 | Look up Irish Eircodes | Eircode data is sold under licence. The page asks for a town instead. |
+| New | Storylines of drought, and newer river projections, by Wilson Chan and colleagues at UKCEH | Noted for future work. The sources still have to be confirmed. Likely ones are [storylines of the 2010–2012 drought](https://hess.copernicus.org/articles/26/1755/2022/hess-26-1755-2022.html) and the [CANARI-LE river flow dataset](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-6090/egusphere-2026-6090.pdf), a preprint under review with [preliminary data](https://zenodo.org/records/22958664). |
+| New | The [UKCP18 comparison](https://hydroprojections.ceh.ac.uk/comparisons/about/) of 14 hydrological models at up to 887 gauges, which is newer than eFLaG | Two data files, and confirmation that they may be published. |
 
 ## Large pieces of work
 
