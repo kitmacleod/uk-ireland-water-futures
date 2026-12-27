@@ -12,6 +12,8 @@ To make a release, change the version in `package.json` and `site/_variables.yml
 
 ### Added
 
+- Preliminary river flow, rainfall and evaporation changes at 646 UK gauges, from the CANARI-LE hydro-SMILE (version 0), shown first and compared with eFLaG.
+- An explanation of the projections that water companies use, including stochastic weather data.
 - Groundwater level change at 53 boreholes, and recharge change for 558 groundwater areas in Great Britain, from eFLaG.
 - "What this means for you": where each plan finds its water, how far it depends on people using less at home, what would be left if they did not, who has to act and what you can do.
 - One or two sentences at the top of each English result that give the answer.

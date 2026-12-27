@@ -9,6 +9,8 @@ One file has to be downloaded by hand: the Environment Agency workbook, from [it
 | `download.py` | The publishers' websites | `raw/` |
 | `england.py` | Environment Agency workbook | `england.json` |
 | `rivers.py` | eFLaG station files (`{model}_simrcm_{station}.csv`, `ukcp18_simrcm_{station}.csv`) | `rivers.json` |
+| `canari.py read` | CANARI-LE hydro-SMILE archives on Zenodo, one file at a time (85 GB, about three hours) | `raw/canari/` |
+| `canari.py` | `raw/canari/`, and gauge names from the National River Flow Archive | `canari.json` |
 | `groundwater.py` | eFLaG borehole and groundwater body files (`AquiMod_simrcm_{borehole}.csv`, `zoodrm_simrcm_{body}.csv`) | `groundwater.json` |
 | `climate.py` | CHESS-SCAPE bias-corrected 20-year `pr` and `tas` files | `climate.json` |
 | `geography.py` | Zone boundaries, Natural Earth, GeoNames, OS Open Names | `zones.geojson`, `land.geojson`, `places.json` |
@@ -20,7 +22,8 @@ One file has to be downloaded by hand: the Environment Agency workbook, from [it
 pip install -r pipeline/requirements.txt    # also needs pdftotext (poppler) and "npm install"
 cd <repository>
 python pipeline/download.py
-for s in england rivers groundwater climate geography regions advice pages; do python pipeline/$s.py; done
+python pipeline/canari.py read
+for s in england rivers canari groundwater climate geography regions advice pages; do python pipeline/$s.py; done
 npm test
 ```
 

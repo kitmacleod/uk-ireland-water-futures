@@ -23,7 +23,8 @@ This site presents published projections. It does not run a new water model ([de
 | Enough water, short or spare | Water company plans | [`pipeline/england.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/england.py), then [`site/app/model/balance.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/model/balance.js) |
 | What is driving the change | Water company plans | [`site/app/model/balance.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/model/balance.js) |
 | How the plan depends on people using less | Water company plans | [`site/app/model/reliance.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/model/reliance.js) |
-| Rivers, and rainfall at river gauges | eFLaG | [`pipeline/rivers.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/rivers.py) |
+| Rivers, and rainfall at river gauges | CANARI-LE hydro-SMILE | [`pipeline/canari.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/canari.py) |
+| The comparison with earlier river projections | eFLaG | [`pipeline/rivers.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/rivers.py) |
 | Groundwater levels and recharge | eFLaG | [`pipeline/groundwater.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/groundwater.py), then [`site/app/views/groundwater.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/views/groundwater.js) |
 | Climate under four emissions pathways | CHESS-SCAPE | [`pipeline/climate.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/climate.py) |
 | Figures for Wales, Scotland, Northern Ireland and Ireland | Published plans and reports, copied by hand | [`data/regions.yaml`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/data/regions.yaml) |
@@ -132,11 +133,42 @@ The figures for three of the four Irish regions (Eastern and Midlands, South Wes
 
 ## Rivers
 
-River figures come from [eFLaG](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9), which ran up to four river models (GR4J, GR6J, PDM and G2G) with 12 versions of the Met Office's UKCP18 regional climate model. That gives up to 48 projections for each gauge. [Decision 3](decisions/03-use-eflag-for-rivers-with-chess-scape-for-the-spre.qmd) explains the choice.
+River figures come from two sets of projections, and the newer one is shown first. [Decision 3](decisions/03-use-eflag-for-rivers-with-chess-scape-for-the-spre.qmd) explains the choice.
+
+| | Newer: CANARI-LE hydro-SMILE | Earlier: eFLaG |
+|---|---|---|
+| Published | [Version 0, October 2026](https://doi.org/10.5281/zenodo.22958664), by Wilson Chan and others | [2022](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9), by Jamie Hannaford and others |
+| Review | **Preliminary.** The [paper](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-6090/) is under review, and the authors say the data may change | Published dataset |
+| Gauges | 646 in the UK | 200 in the UK |
+| River models | Up to seven: GR6J, HBV, TOPMODEL, ARNO, PRMS, Sacramento and G2G | Up to four: GR4J, GR6J, PDM and G2G |
+| Climate runs | 40 runs of one global climate model, HadGEM3-GC3.1, with squares of about 60 km | 12 versions of the Met Office's UKCP18 regional climate model, with squares of 12 km |
+| Emissions pathway | SSP3-7.0 (high) | RCP8.5 (high) |
+
+### Which one you see
+
+- Where a gauge is in both sets, the headline and the first chart use the newer set. "Do different projections agree?" compares the two.
+- Where a gauge is only in the earlier set, the page says so and uses that set.
+- In the comparison, a middle projection within 2% of zero is called "little change".
+
+### How to read the newer set
+
+- **The runs differ only by natural chance.** All 40 come from one climate model, so the range shows natural variability and differences between river models. It does not show how other climate models would differ.
+- **That climate model is hotter and drier than most**, according to the paper.
+- **Only suitable models are used.** The authors tested each river model at each gauge and left out those that performed poorly, so the number of models varies from gauge to gauge.
+
+### Why the two sets can differ
+
+They use different climate models, emissions pathways, river models and corrections to the climate data. At some gauges they point in opposite directions in winter. Neither is known to be right, so the page says where they disagree.
+
+### Stochastic weather data {#stochastics}
+
+Many water companies test their supplies with stochastic weather: thousands of years of possible weather, made from the statistics of past records. [Anglian Water's 2024 plan](https://anglianwater.co.uk/siteassets/household/corporate/wrmp24/wrmp24-supply-forecast.pdf), for example, used 19,200 years of it, and UKCP18 for climate change. An [Environment Agency review](https://www.gov.uk/government/publications/review-of-stochastic-and-other-approaches-in-water-resources-planning) in 2025 found that these methods are tied to past conditions, and recommended considering longer-term change. It also found that no single approach meets every planning need. This site has no stochastic data to show beside the river projections.
+
+### Periods and method
 
 | Shown as | Period |
 |---|---|
-| Baseline | December 1982 to November 2010 (the simulated flows start in December 1982) |
+| Baseline | 1981–2010. In eFLaG the simulated flows start in December 1982 |
 | 2035 | 2020–2049 |
 | 2050 | 2035–2064 |
 
@@ -153,7 +185,7 @@ Rivers are shown as natural flows. The models leave out abstraction, discharges 
 
 ## Groundwater {#groundwater}
 
-Groundwater figures also come from [eFLaG](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9), with the same periods, the same 12 climate runs and the same high-emissions pathway as rivers. The middle projection and range are worked out in the same way. They differ from the river figures in these ways:
+Groundwater figures also come from [eFLaG](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9), with the same periods, and the same 12 climate runs and high-emissions pathway as the earlier river projections. The newer set has no groundwater. The middle projection and range are worked out in the same way. They differ from the river figures in these ways:
 
 | | Levels | Recharge |
 |---|---|---|
@@ -164,7 +196,7 @@ Groundwater figures also come from [eFLaG](https://doi.org/10.5285/1bb90673-ad37
 | Measures | Low level (L90, exceeded 90% of the time) and average level | Autumn (September to November), winter (December to February) and the whole year |
 
 - **Why metres.** Levels are heights above sea level, so a percentage would mean nothing. A fall of half a metre matters more at some boreholes than others, so the site also shows how much the level usually varies. That is the gap between the levels exceeded 10% and 90% of the time in the baseline.
-- **One model for each.** Rivers have up to four models. The groundwater range covers only 12 climate runs, so it leaves out the uncertainty between groundwater models.
+- **One model for each.** Rivers have several models. The groundwater range covers only 12 climate runs, so it leaves out the uncertainty between groundwater models.
 - **Matching a place.** The site offers the five nearest boreholes, up to 100 km away. Recharge comes from the area whose centre is nearest, which may not be the one below the place. Neither is matched to the rock below the place.
 - **Pumping is left out.** The boreholes were chosen because pumping has little effect on them.
 - **Coverage.** The data has no groundwater sites in Northern Ireland or Ireland, so none are shown there.
@@ -172,7 +204,7 @@ Groundwater figures also come from [eFLaG](https://doi.org/10.5285/1bb90673-ad37
 
 ## Climate
 
-Rainfall at river gauges comes from eFLaG and uses one high-emissions pathway (RCP8.5). It is worked out in the same way as the flows.
+Rainfall at river gauges comes from the same set of projections as the flows above it, and uses the same high-emissions pathway. It is worked out in the same way as the flows.
 
 The detailed view adds CHESS-SCAPE, which has four pathways from low (RCP2.6) to high (RCP8.5). The pipeline averages its 1 km squares over 20 km squares, and drops any with fewer than 40 squares on land. The table shows the mean, lowest and highest of four climate runs for the square nearest the place.
 
@@ -216,7 +248,7 @@ The tests are in [`tests/`](https://github.com/kitmacleod/uk-ireland-water-futur
 
 ## Repeat it yourself {#repeat}
 
-The code is open under the [MIT licence](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/LICENSE). You need Python 3.13, Node.js 22 and `pdftotext`, and about 160 climate files, 990 river files and 612 groundwater files (3.5 GB) are downloaded.
+The code is open under the [MIT licence](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/LICENSE). You need Python 3.13, Node.js 22 and `pdftotext`, and about 160 climate files, 990 river files and 612 groundwater files (3.5 GB) are downloaded. The newer river projections are too large to keep (85 GB), so the pipeline reads them from the publisher one file at a time and keeps only the changes. That takes about three hours.
 
 1. Copy the repository and install the tools:
 
@@ -231,12 +263,13 @@ The code is open under the [MIT licence](https://github.com/kitmacleod/uk-irelan
 
    ```sh
    python pipeline/download.py
+   python pipeline/canari.py read
    ```
 
 3. Rebuild the data and run the checks:
 
    ```sh
-   for s in england rivers groundwater climate geography regions advice pages; do python pipeline/$s.py; done
+   for s in england rivers canari groundwater climate geography regions advice pages; do python pipeline/$s.py; done
    npm run check
    git diff --stat site/data
    ```
