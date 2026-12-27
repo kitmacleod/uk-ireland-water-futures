@@ -16,10 +16,10 @@ import json
 import re
 import struct
 import sys
-import threading
 import time
 import urllib.request
 import zipfile
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -34,7 +34,7 @@ NRFA = "https://nrfaapps.ceh.ac.uk/nrfa/ws/station-info?format=json-object&field
 FLOW_FILE = re.compile(r"canari-le/(\w+)/\w+_(\d+)\.csv$")
 CLIMATE_FILE = re.compile(r"bias-adjusted/(PRECIP|PET)/\w+_(\d+)\.csv$")
 RUNS = 40
-READERS = 4  # At once, to be considerate to the publisher.
+READERS = 6  # At once, to be considerate to the publisher.
 ATTEMPTS = 5
 
 
@@ -87,11 +87,11 @@ class RemoteFile(io.RawIOBase):
 
 
 def open_archive(remote):
-    return zipfile.ZipFile(io.BufferedReader(remote, 4 << 20))
+    return zipfile.ZipFile(io.BufferedReader(remote, 1 << 20))
 
 
 def flow_archive():
-    return open_archive(RemoteFile(f"{RECORD}/River_flows.zip/content"))
+    return RemoteFile(f"{RECORD}/River_flows.zip/content")
 
 
 def climate_archive():
@@ -103,7 +103,18 @@ def climate_archive():
         raise ValueError("bias_adjusted.zip is no longer stored uncompressed")
     header = outer.request(entry.header_offset, entry.header_offset + 29)[0]
     name_length, extra_length = struct.unpack("<HH", header[26:30])
-    return open_archive(RemoteFile(url, entry.header_offset + 30 + name_length + extra_length, entry.file_size))
+    return RemoteFile(url, entry.header_offset + 30 + name_length + extra_length, entry.file_size)
+
+
+def read_member(remote, entry):
+    """One file from an archive, fetched with a single request and checked against its CRC."""
+    header = remote.request(remote.start + entry.header_offset, remote.start + entry.header_offset + 29)[0]
+    first = remote.start + entry.header_offset + 30 + sum(struct.unpack("<HH", header[26:30]))
+    packed = remote.request(first, first + entry.compress_size - 1)[0]
+    data = zlib.decompress(packed, -zlib.MAX_WBITS) if entry.compress_type == zipfile.ZIP_DEFLATED else packed
+    if len(data) != entry.file_size or zlib.crc32(data) != entry.CRC:
+        raise ValueError(f"{entry.filename} arrived damaged")
+    return data
 
 
 def read_changes(raw, metrics):
@@ -117,23 +128,19 @@ def read_changes(raw, metrics):
             for w in result}
 
 
-def read_archive(open_remote, pattern, metrics, folder, first=()):
+def read_archive(remote, pattern, metrics, folder, first=()):
     """Read every matching file that has not been read yet. Stations in "first" are read first."""
-    local = threading.local()
-    index = open_remote()
     jobs = []
-    for name in index.namelist():
-        match = pattern.search(name)
+    for entry in open_archive(remote).infolist():
+        match = pattern.search(entry.filename)
         if match:
             target = folder / f"{match[1]}_{match[2]}.json"
             if not target.exists():
-                jobs.append((int(match[2]) not in first, int(match[2]), name, target))
+                jobs.append((int(match[2]) not in first, int(match[2]), target.name, entry, target))
 
     def read(job):
-        *_, name, target = job
-        if not hasattr(local, "archive"):
-            local.archive = open_remote()
-        result = read_changes(local.archive.read(name), metrics)  # zipfile checks the CRC.
+        *_, entry, target = job
+        result = read_changes(read_member(remote, entry), metrics)
         part = target.with_suffix(".part")
         part.write_text(json.dumps(result))
         part.rename(target)
@@ -147,20 +154,21 @@ def read_archive(open_remote, pattern, metrics, folder, first=()):
 
 def stations(ids, path):
     """Names and positions from the National River Flow Archive."""
-    if not path.exists():
+    rows = json.loads(path.read_text()) if path.exists() else []
+    if not set(ids) <= {row["id"] for row in rows}:
         rows = []
         for start in range(0, len(ids), 100):
             batch = ",".join(map(str, ids[start : start + 100]))
             with urllib.request.urlopen(NRFA + batch, timeout=120) as response:
                 rows += json.load(response)["data"]
         path.write_text(json.dumps(rows))
-    return {row["id"]: row for row in json.loads(path.read_text())}
+    return {row["id"]: row for row in rows}
 
 
 def read(folder, first):
     folder.mkdir(parents=True, exist_ok=True)
-    read_archive(flow_archive, FLOW_FILE, flow_metrics, folder, first)
-    read_archive(climate_archive, CLIMATE_FILE, climate_metrics, folder, first)
+    read_archive(flow_archive(), FLOW_FILE, flow_metrics, folder, first)
+    read_archive(climate_archive(), CLIMATE_FILE, climate_metrics, folder, first)
 
 
 def pooled(results):
