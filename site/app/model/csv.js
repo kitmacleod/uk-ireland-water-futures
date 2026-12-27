@@ -1,10 +1,11 @@
 /** The spreadsheet downloads. `site/data-dictionary.qmd` explains their columns. */
 
 import { formatPlanYear } from "../format.js";
+import { PROJECTIONS } from "../views/projections.js";
 
 /**
  * @import {
- *   Borehole, ClimateCell, Gauge, GroundwaterBody, Range, Source, Spread, YearKey, Zone,
+ *   Borehole, ClimateCell, Gauge, GroundwaterBody, ProjectionId, Range, Source, Spread, YearKey, Zone,
  * } from "../types.js"
  */
 /** @typedef {string | number | null} Cell */
@@ -23,7 +24,7 @@ const OTHER_UNITS = new Map([
 
 /** @type {YearKey[]} */
 const YEAR_KEYS = ["2035", "2050"];
-const EFLAG_WINDOWS = { baseline: "1981-2010", 2035: "2020-2049", 2050: "2035-2064" };
+const RIVER_WINDOWS = { baseline: "1981-2010", 2035: "2020-2049", 2050: "2035-2064" };
 const CLIMATE_WINDOWS = { baseline: "1980-2010", 2035: "2020-2050", 2050: "2040-2060" };
 const RUNS_RANGE = "10th to 90th percentile of model runs";
 const CLIMATE_RANGE = "lowest to highest of 4 model runs, with the mean in the middle";
@@ -91,19 +92,19 @@ export function zonesCsv(zones, years, sources) {
 }
 
 /**
- * Rows for one eFLaG site, which has a group of ranges for each year.
- * @param {{ dataset: string, site: string, unit: string, source: Source }} about
+ * Rows for one gauge, borehole or groundwater area, which has a group of ranges for each year.
+ * @param {{ dataset: string, site: string, unit: string, pathway: string, source: Source }} about
  * @param {Record<YearKey, Record<string, Range>>} ranges
  * @param {Record<string, string>} labels Name to print for each measure.
  * @returns {Cell[][]}
  */
-function rangeRows({ dataset, site, unit, source }, ranges, labels) {
+function rangeRows({ dataset, site, unit, pathway, source }, ranges, labels) {
   return YEAR_KEYS.flatMap((year) =>
     Object.entries(labels).map(([measure, label]) => {
       const { lo, mid, hi } = ranges[year][measure];
-      const periods = [EFLAG_WINDOWS.baseline, EFLAG_WINDOWS[year]];
+      const periods = [RIVER_WINDOWS.baseline, RIVER_WINDOWS[year]];
       const values = [lo, mid, hi];
-      const start = [dataset, site, "RCP8.5", label, year];
+      const start = [dataset, site, pathway, label, year];
       return [...start, ...periods, unit, ...values, RUNS_RANGE, ...provenance(source)];
     }),
   );
@@ -145,20 +146,23 @@ export function environmentCsv({ gauge, borehole, body, climate }, sources) {
   const rows = [ENVIRONMENT_HEADER];
   if (gauge) {
     const site = `${gauge.river} at ${gauge.name} (NRFA ${gauge.id})`;
-    const about = { site, unit: "%", source: sources.eflag };
     const flows = { q95: "Q95 low flow", ...seasons, annual: "annual" };
-    rows.push(
-      ...rangeRows({ ...about, dataset: "river flow" }, gauge.flow, flows),
-      ...rangeRows({ ...about, dataset: "catchment rainfall" }, gauge.rain, seasons),
-    );
+    for (const [id, { flow, rain }] of Object.entries(gauge.projections)) {
+      const { pathway } = PROJECTIONS[/** @type {ProjectionId} */ (id)];
+      const about = { site, unit: "%", pathway, source: sources[id] };
+      rows.push(
+        ...rangeRows({ ...about, dataset: "river flow" }, flow, flows),
+        ...rangeRows({ ...about, dataset: "catchment rainfall" }, rain, seasons),
+      );
+    }
   }
-  const source = sources.eflag_groundwater;
+  const eflag = { pathway: PROJECTIONS.eflag.pathway, source: sources.eflag_groundwater };
   if (borehole) {
-    const about = { dataset: "groundwater level", site: borehole.name, unit: "m", source };
+    const about = { dataset: "groundwater level", site: borehole.name, unit: "m", ...eflag };
     rows.push(...rangeRows(about, borehole.level, { low: "L90 low level", average: "average" }));
   }
   if (body) {
-    const about = { dataset: "groundwater recharge", site: body.name, unit: "%", source };
+    const about = { dataset: "groundwater recharge", site: body.name, unit: "%", ...eflag };
     const measures = { autumn: "autumn", winter: "winter", annual: "annual" };
     rows.push(...rangeRows(about, body.recharge, measures));
   }

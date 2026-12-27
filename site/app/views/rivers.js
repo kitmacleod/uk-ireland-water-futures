@@ -4,12 +4,14 @@ import { rangeRows } from "../charts/range-rows.js";
 import { formatGaugeName, formatSigned, formatWhole } from "../format.js";
 import { html } from "../html.js";
 import { nearest } from "../model/geography.js";
+import { PROJECTIONS, comparison, newest, preliminaryNote } from "./projections.js";
 import { sourceLine } from "./shared.js";
 import { RIVER_TERMS, terms } from "./terms.js";
 
 /**
  * @import {
- *   ClimateData, ClimateMeasure, FlowMeasure, Gauge, Nation, NearbyGauge, Place, Range,
+ *   ClimateData, ClimateMeasure, FlowMeasure, Gauge, Nation, NearbyGauge, Place, Projection,
+ *   ProjectionId, Range,
  *   SiteData, Spread, State, YearKey,
  * } from "../types.js"
  */
@@ -75,11 +77,16 @@ export function riverSection({ nearby, shown }, nation, state, data) {
 
   const { gauge, km } = shown;
   const yearKey = /** @type {YearKey} */ (String(state.year));
-  const flow = gauge.flow[yearKey];
-  const rain = gauge.rain[yearKey];
+  const projectionId = newest(gauge);
+  const projection = /** @type {Projection} */ (gauge.projections[projectionId]);
+  const flow = projection.flow[yearKey];
+  const rain = projection.rain[yearKey];
   const isDetailed = state.view === "detailed";
   const hasClimateSquares = nation !== "Northern Ireland";
-  const sources = isDetailed && hasClimateSquares ? ["eflag", "chess_scape"] : ["eflag"];
+  const sources = [
+    ...Object.keys(gauge.projections),
+    ...(isDetailed && hasClimateSquares ? ["chess_scape"] : []),
+  ];
 
   return html`<section>
     <h3 id="rivers" tabindex="-1">What is happening to rivers and the climate?</h3>
@@ -87,6 +94,7 @@ export function riverSection({ nearby, shown }, nation, state, data) {
       Dry-spell flows in the ${formatGaugeName(gauge)} are ${describeDirection(flow.q95)}. The
       middle projection is ${percent(flow.q95.mid)}.
     </p>
+    ${preliminaryNote(projectionId)}
     <p>
       <label for="gauge-pick">Nearest modelled river gauges</label>
       <select id="gauge-pick">
@@ -107,10 +115,12 @@ export function riverSection({ nearby, shown }, nation, state, data) {
     ])}
     <p class="how">
       The bar covers the middle 80% of model runs, which are possible outcomes and not odds. All use
-      one high-emissions pathway, and show natural flow without abstraction or reservoirs.
+      one high-emissions pathway (${PROJECTIONS[projectionId].pathway}), and show natural flow
+      without abstraction or reservoirs.
       ${km > FAR_GAUGE_KM && `It is ${Math.round(km)} km away, so treat it as a regional guide.`}
     </p>
-    ${terms(RIVER_TERMS)} ${isDetailed && riverModels(gauge, yearKey)}
+    ${comparison(gauge, yearKey, isDetailed)} ${terms(RIVER_TERMS)}
+    ${isDetailed && riverModels(gauge, projectionId, projection, yearKey)}
     ${isDetailed && (hasClimateSquares ? climatePlaceholder() : noClimateSquares())}
     ${
       isDetailed &&
@@ -147,9 +157,11 @@ function gaugeOption({ gauge, km }, isShown) {
 
 /**
  * @param {Gauge} gauge
+ * @param {ProjectionId} projectionId
+ * @param {Projection} projection
  * @param {YearKey} yearKey
  */
-function riverModels({ id, area, models, pet }, yearKey) {
+function riverModels({ id, area }, projectionId, { models, pet }, yearKey) {
   const evaporation = pet[yearKey].summer;
   return html`<details id="table-rivers">
     <summary>Middle projection from each river model</summary>
@@ -178,9 +190,9 @@ function riverModels({ id, area, models, pet }, yearKey) {
       </table>
     </div>
     <p class="how">
-      Each model has 12 climate runs. Catchment area ${formatWhole(area)} km², NRFA station ${id}.
-      Potential evaporation in summer changes by ${percent(evaporation.mid)}
-      (${percent(evaporation.lo)} to ${percent(evaporation.hi)}).
+      Each model has ${PROJECTIONS[projectionId].climateRuns} climate runs. Catchment area
+      ${formatWhole(area)} km², NRFA station ${id}. Potential evaporation in summer changes by
+      ${percent(evaporation.mid)} (${percent(evaporation.lo)} to ${percent(evaporation.hi)}).
     </p>
   </details>`;
 }

@@ -4,7 +4,7 @@ import { formatSigned } from "../format.js";
 import { html } from "../html.js";
 
 /** @import { Range } from "../types.js" */
-/** @typedef {Range & { label: string }} RangeRow */
+/** @typedef {Range & { label: string, isEarlier?: boolean }} RangeRow */
 
 /**
  * How to write the values. The scale ends on a multiple of `step`, and never closer to zero.
@@ -37,8 +37,8 @@ export function rangeRows(rows, { unit, digits, step } = PERCENT) {
     </thead>
     <tbody>
       ${rows.map(
-        ({ label, lo, mid, hi }) =>
-          html`<tr>
+        ({ label, lo, mid, hi, isEarlier }) =>
+          html`<tr class="${isEarlier && "earlier"}">
             <th scope="row">${label}</th>
             <td class="range-cell" aria-hidden="true">
               <i class="zero"></i

@@ -9,6 +9,7 @@ eflag_levels_dir: gw/levels
 eflag_levels_sheet: Groundwater level
 eflag_recharge_dir: gw/recharge
 eflag_recharge_sheet: Groundwater recharge
+canari_dir: canari
 chess_dir: cs
 admin1: geo/adm1.geojson
 places: geo/places.json

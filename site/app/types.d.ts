@@ -75,12 +75,22 @@ export interface Gauge extends Point {
   name: string;
   /** Catchment area in square kilometres. */
   area: number;
+  /** At least one of these. "canari" is the newer set and "eflag" the earlier one. */
+  projections: Partial<Record<ProjectionId, Projection>>;
+}
+export type ProjectionId = "canari" | "eflag";
+
+/** Changes at one gauge from one set of projections. */
+export interface Projection {
   flow: Record<YearKey, Record<FlowMeasure, Range>>;
   rain: Record<YearKey, Record<Season, Range>>;
   /** Potential evaporation. */
   pet: Record<YearKey, Record<Season, Range>>;
+  /** Middle projection from each river model. */
   models: Record<string, Record<YearKey, Record<FlowMeasure, number>>>;
 }
+/** A gauge as `rivers.json` and `canari.json` list it. */
+export type GaugeRecord = Omit<Gauge, "projections"> & Projection;
 
 export interface Borehole extends Point {
   /** Unique, and used to tell boreholes apart: the archive numbers in the source repeat. */

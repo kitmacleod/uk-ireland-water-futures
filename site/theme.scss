@@ -123,6 +123,7 @@ main table td, main table th { vertical-align: top; }
 }
 #results details { margin: .8rem 0; }
 #results summary { cursor: pointer; padding: .55rem 0; font-weight: 650; }
+.preliminary { border-left: 4px solid var(--short); padding: .1rem 0 .1rem .8rem; max-width: 68ch; }
 .terms dt { font-weight: 650; }
 .terms dd { margin: 0 0 .5rem; max-width: 68ch; }
 .report { font-size: .9rem; color: var(--soft); margin-top: 1.5rem; }
@@ -142,6 +143,8 @@ main table td, main table th { vertical-align: top; }
   .range-head span { width: 33.3%; } .range-head span:first-child { text-align: left; } .range-head span:last-child { text-align: right; }
   .zero { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--soft); }
   .range { position: absolute; top: calc(50% - 4px); height: 8px; border-radius: 4px; background: #9cc4ee; }
+  .earlier .range { background: transparent; border: 2px solid #7d8fa3; }
+  .earlier .range-cell b { background: var(--paper); border: 2px solid var(--ink); }
   .range-cell b { position: absolute; top: calc(50% - 6px); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); }
 }
 .num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: .8rem !important; }
