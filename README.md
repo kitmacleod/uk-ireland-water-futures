@@ -32,4 +32,10 @@ The site builds from the committed files in `site/data/`, so the pipeline is nee
 
 ## Licences
 
-Each source has its own licence and credit line in `data/sources.yaml`. Leaflet (BSD 2-Clause) and Atkinson Hyperlegible Next (SIL Open Font Licence) are included with their licence files. No licence has been chosen for the code yet.
+The code, tests and text written for this project are open source under the [MIT licence](LICENSE).
+
+That licence does not cover material from other people, which keeps its own terms:
+
+- **Data:** everything in `site/data/` comes from published sources, and so do the figures in `data/regions.yaml`. [`data/sources.yaml`](data/sources.yaml) gives the licence and credit line for each source. Check it before you reuse the data. The catalogue states no licence for the supply zone boundaries (`site/data/zones.geojson`).
+- **Leaflet:** BSD 2-Clause, in `site/vendor/`.
+- **Atkinson Hyperlegible Next:** SIL Open Font Licence, in `site/fonts/`.
