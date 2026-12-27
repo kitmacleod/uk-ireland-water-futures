@@ -28,7 +28,7 @@ def main():
     parts = []
     for name, n in nations.items():
         parts += [f"## {name}", "", f"**Supply and demand: {n['label'].lower()}**", "", "**Strengths**", ""]
-        parts += [f"- {t}" for t in n["strengths"]] + ["", "**Limits**", ""] + [f"- {t}" for t in n["limits"]] + [""]
+        parts += [f"- {t}" for t in n["strengths"]] + ["", "**Limits**", ""] + [f"- {t}" for t in n["limits"] + n.get("country_limits", [])] + [""]
     (OUT / "_countries.md").write_text("\n".join(parts))
 
 

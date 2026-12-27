@@ -1,0 +1,71 @@
+# Links for "What this means for you": each company's plan, and advice on using less water.
+# Keys under "companies" must match the company names in site/data/england.json and zones.geojson.
+# Pages were opened, or found by search on the company's own site, on 27 December 2026.
+# Run "python pipeline/advice.py" after a change.
+companies:
+  Affinity Water:
+    plan: { text: Water resources plan, url: "https://www.affinitywater.co.uk/corporate/plans/water-resources-plan" }
+  Anglian Water:
+    plan: { text: Water resources management plan, url: "https://www.anglianwater.co.uk/about-us/our-strategies-and-plans/water-resources-management-plan/" }
+  Bristol Water:
+    plan: { text: Water resources plans, url: "https://www.bristolwater.co.uk/about-us/our-plans/water-resources/" }
+  Cambridge Water:
+    plan: { text: 2024 plan and its first annual review (PDF), url: "https://www.cambridge-water.co.uk/media/ycwc4b1q/cambridge-water-wrmp-2024-annual-review-2024-25.pdf" }
+  Essex & Suffolk Water:
+    plan: { text: Water resources management plan 2024 (PDF), url: "https://www.nwg.co.uk/globalassets/wrmp/nwg/october-24/esw/esw-wrmp24-main-report_final-oct-24.pdf" }
+  Northumbrian Water:
+    plan: { text: Water resources management plan 2024 summary (PDF), url: "https://www.nwg.co.uk/globalassets/wrmp/nwg/october-24/nwl/nw-wrmp24-exec-summary_final.pdf" }
+  Portsmouth Water:
+    plan: { text: Water resources planning, url: "https://www.portsmouthwater.co.uk/news/publications/water-resources-planning/" }
+  SES Water:
+    plan: { text: Water resources management plan summary (PDF), url: "https://www.seswater.co.uk/siteassets/documents/publications/water-resources-management-plan-2025---2075/our-wrmp-2025-75-summary-booklet.pdf" }
+  South East Water:
+    plan: { text: Our plans, url: "https://www.southeastwater.co.uk/about/our-plans/" }
+  South Staffordshire Water:
+    plan: { text: Water resources management plan, url: "https://www.south-staffs-water.co.uk/environment/managing-water-resources/water-resources-management-plan" }
+  Severn Trent Water:
+    plan: { text: Water resources management plan 2024, url: "https://www.severntrent.com/about-us/our-plans/water-resources-management-plan/wrmp24-final-documents/" }
+  Southern Water:
+    plan: { text: Water resources management plan, url: "https://www.southernwater.co.uk/about-us/our-plans/water-resources-management-plan/" }
+  Thames Water:
+    plan: { text: Water resources plans, url: "https://www.thameswater.co.uk/about-us/regulation/water-resources" }
+  United Utilities:
+    plan: { text: Water resources management plan 2024 (PDF), url: "https://www.unitedutilities.com/globalassets/z_corporate-site/about-us-pdfs/wrmp24-final/wrmp-main-report.pdf" }
+  Wessex Water:
+    plan: { text: Water resources management plan, url: "https://corporate.wessexwater.co.uk/our-future/our-plans/water-resources-management-plan" }
+  Yorkshire Water:
+    plan: { text: Water resources management plan 2024 summary (PDF), url: "https://www.yorkshirewater.com/media/d4hlq32q/yorkshire-water-final-wrmp24-non-technical-summary-public.pdf" }
+  Veolia Water Projects Limited:
+    plan: { text: Draft water resources management plan 2024 (PDF), url: "https://www.veolia.co.uk/sites/g/files/dvc1681/files/document/2022/12/01.VWPL%20Draft%20WRMP24%20Main%20Report.pdf" }
+  Dŵr Cymru Welsh Water:
+    plan: { text: Water resources management plan 2024, url: "https://www.dwrcymru.com/en/our-services/water/water-resources/final-water-resources-management-plan-2024" }
+  Hafren Dyfrdwy:
+    plan: { text: Water resources management plan 2024 summary (PDF), url: "https://www.hdcymru.co.uk/content/dam/hdcymru/about-us/water-resource/management-plan-24/WRMP24-HD-Non-Technical-Summary.pdf" }
+  NI Water:
+    plan: { text: Water resource and supply resilience plan (PDF), url: "https://www.niwater.com/sitefiles/resources/pdf/2020/wrm/waterresourcesupplyresilienceplan-mainreport.pdf" }
+  Uisce Éireann:
+    plan: { text: National water resources plan, url: "https://www.water.ie/projects/strategic-plans/national-water-resources" }
+# South West Water is left out: no page for its final plan was found.
+
+nations:
+  England:
+    save: &gb
+      - { text: "Waterwise: how to save water", url: "https://waterwise.org.uk/how-to-save-water/" }
+      - { text: "Consumer Council for Water: save money and water", url: "https://www.ccw.org.uk/save-money-and-water/" }
+  Wales:
+    save: *gb
+  Scotland:
+    save:
+      - { text: "Scottish Water: water saving advice", url: "https://www.scottishwater.co.uk/your-home/save-water/water-saving-advice" }
+  Northern Ireland:
+    save:
+      - { text: "NI Water: save water, save money", url: "https://www.niwater.com/SaveWaterandMoney" }
+  Ireland:
+    save:
+      - { text: "Uisce Éireann: water conservation", url: "https://water.ie/conserve" }
+
+# Extra explanation for single zones, shown under the drivers. Only add what the source says.
+zone_notes:
+  YWSGRD:
+    text: "Here, that includes the end in 2035 of an import from Severn Trent, which provides about 50 million litres a day."
+    link: { text: Yorkshire Water’s plan summary, url: "https://www.yorkshirewater.com/media/d4hlq32q/yorkshire-water-final-wrmp24-non-technical-summary-public.pdf" }

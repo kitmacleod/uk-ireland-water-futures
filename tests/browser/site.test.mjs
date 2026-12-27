@@ -85,7 +85,7 @@ test("a shared link opens the same place, and the place is never sent out", asyn
     "#place=Leeds&at=53.7965,-1.5478&year=2050&view=detailed",
   );
   assert.match(await page.textContent("#place-name"), /Leeds in about 2050/);
-  await page.waitForSelector("#climate-table table");
+  await page.waitForSelector("#climate-table table", { state: "attached" });
   assert.deepEqual(
     outside.filter((u) => /leeds|53\.79/i.test(u)),
     [],
@@ -159,10 +159,10 @@ test("a climate file that fails to load gives a message and can be tried again",
   let isBroken = true;
   await page.route("**/climate.json", (route) => (isBroken ? route.abort() : route.continue()));
   await page.click('[data-act=example][data-value="London"]');
-  await page.waitForSelector("#climate-table .notice");
+  await page.waitForSelector("#climate-table .notice", { state: "attached" });
   isBroken = false;
   await page.click('[data-act=year][data-value="2050"]');
-  await page.waitForSelector("#climate-table table");
+  await page.waitForSelector("#climate-table table", { state: "attached" });
   assert.deepEqual(errors, []);
 });
 
@@ -222,7 +222,15 @@ test("every page describes itself to search engines and link previews", async ()
     (route) => route.abort(),
   );
   const descriptions = new Set();
-  const pages = ["index", "added-value", "methodology", "countries", "sources", "decisions"];
+  const pages = [
+    "index",
+    "added-value",
+    "methodology",
+    "countries",
+    "sources",
+    "data-dictionary",
+    "decisions",
+  ];
   for (const name of pages) {
     await page.goto(`${base}${name}.html`);
     const content = (selector) => page.getAttribute(selector, "content");
@@ -258,4 +266,81 @@ test("groundwater shows where there is data, and picking a borehole keeps the fo
   );
   assert.equal(await page.locator("#borehole-pick").count(), 0);
   assert.deepEqual(errors, []);
+});
+
+const placeName = (page) => page.textContent("#place-name");
+async function search(page, text) {
+  await page.fill("#place-input", text);
+  await page.keyboard.press("Enter");
+}
+
+test("a name shared by several towns opens a list instead of guessing", async () => {
+  const { page, errors } = await open(1280, 800);
+  await search(page, "St Ives");
+  assert.match(await page.textContent("#search-message"), /There are 3 places called St Ives/);
+  await page.click("#place-list li:has-text('Cambridgeshire')");
+  assert.match(await placeName(page), /St Ives/);
+  assert.match(await page.textContent("#results"), /Cambridge Water/);
+  await search(page, "Camebridge");
+  assert.match(await page.textContent("#search-message"), /Did you mean/);
+  await search(page, "D02 X285");
+  assert.match(await page.textContent("#search-message"), /Eircodes cannot be looked up/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("the browser's Back button returns to the last place", async () => {
+  const { page } = await open(1280, 800, LONDON);
+  await search(page, "Leeds");
+  assert.match(await placeName(page), /Leeds/);
+  await page.click('[data-act=year][data-value="2050"]');
+  await page.goBack();
+  assert.match(await placeName(page), /London/);
+  await page.close();
+});
+
+test("a compared zone is still there when the link is opened again", async () => {
+  const { page } = await open(1280, 800, LONDON);
+  await page.click("[data-act=compare]");
+  const link = await page.evaluate(() => location.hash);
+  await page.close();
+  const { page: second } = await open(1280, 800, link);
+  assert.equal(await second.locator("[data-act=uncompare]").count(), 1);
+  await second.close();
+});
+
+test("every result says what it means for people who live there", async () => {
+  const { page, errors } = await open(390, 844);
+  for (const name of ["London", "Cardiff", "Edinburgh", "Belfast", "Wexford"]) {
+    await search(page, name);
+    assert.match(await placeName(page), new RegExp(name));
+    assert.equal(await page.textContent("#meaning"), "What this means for you");
+    assert.ok((await page.locator("#meaning ~ ul a").count()) > 0, name);
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test("the downloads give files with the zones and the figures for the place", async () => {
+  const { page } = await open(1280, 800, LONDON);
+  const saved = async (selector) => {
+    const [download] = await Promise.all([page.waitForEvent("download"), page.click(selector)]);
+    return {
+      name: download.suggestedFilename(),
+      text: await readFile(await download.path(), "utf8"),
+    };
+  };
+  const all = await saved('[data-act=csv][data-value="all"]');
+  const zones = new Set(
+    all.text
+      .trim()
+      .split("\n")
+      .slice(1)
+      .map((row) => row.split(",")[0]),
+  );
+  assert.equal(zones.size, 99);
+  const place = await saved('[data-act=csv][data-value="environment"]');
+  assert.match(place.name, /^rivers-groundwater-climate\.csv$/);
+  assert.match(place.text, /river flow/);
+  await page.close();
 });

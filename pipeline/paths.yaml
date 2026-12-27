@@ -12,4 +12,5 @@ eflag_recharge_sheet: Groundwater recharge
 chess_dir: cs
 admin1: geo/adm1.geojson
 places: geo/places.json
+os_open_names: os/opname_csv_gb.zip
 ireland_study_area_m: ie/SE_M.pdf

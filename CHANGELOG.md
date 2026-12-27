@@ -13,6 +13,29 @@ To make a release, change the version in `package.json` and `site/_variables.yml
 ### Added
 
 - Groundwater level change at 53 boreholes, and recharge change for 558 groundwater areas in Great Britain, from eFLaG.
+- "What this means for you": where each plan finds its water, how far it depends on people using less at home, what would be left if they did not, who has to act and what you can do.
+- One or two sentences at the top of each English result that give the answer.
+- 13,000 more cities, towns and villages in Great Britain, with council areas and Welsh and Gaelic names, from OS Open Names.
+- Search suggestions for misspelt names, and a message for Irish Eircodes.
+- A figure for 2025 next to each result, when the next plans are due, and links to each company's plan.
+- Buttons that jump to each section, and a link to report a problem with a result.
+- Downloads for all 99 zones and for river, groundwater and climate figures, with the source and licence on every row, and a data dictionary.
+- Compared zones are kept in the link, and the browser's Back button returns to the last place.
+- A list of [parked suggestions](docs/parked-suggestions.md), with the reason for each.
+
+### Changed
+
+- Places that share a name now show where each one is, and the site asks which you meant.
+- Results in Cardiff, Hereford and other places with their own published figures start with those figures.
+- "Climate change" among the drivers is now "Climate change effect on supplies", with a note that it is the extra effect after 2025.
+- Headings give the years that the figures cover, and what the changes are measured from.
+- Long tables are closed until you open them, and units are written in full.
+
+### Fixed
+
+- The "people" comparison could give more people than live in the zone.
+- Results outside England had 2035 or 2050 in the heading when their figures were for other years.
+- St Ives in Cambridgeshire, and other towns missing from GeoNames, could not be found.
 
 ## [0.1.0] - 2026-12-27
 

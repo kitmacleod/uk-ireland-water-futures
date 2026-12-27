@@ -5,6 +5,7 @@ import { formatGaugeName, formatSigned, formatWhole } from "../format.js";
 import { html } from "../html.js";
 import { nearest } from "../model/geography.js";
 import { sourceLine } from "./shared.js";
+import { RIVER_TERMS, terms } from "./terms.js";
 
 /**
  * @import {
@@ -81,7 +82,7 @@ export function riverSection({ nearby, shown }, nation, state, data) {
   const sources = isDetailed && hasClimateSquares ? ["eflag", "chess_scape"] : ["eflag"];
 
   return html`<section>
-    <h3>What is happening to rivers and the climate?</h3>
+    <h3 id="rivers" tabindex="-1">What is happening to rivers and the climate?</h3>
     <p class="headline small" data-headline="river">
       Dry-spell flows in the ${formatGaugeName(gauge)} are ${describeDirection(flow.q95)}. The
       middle projection is ${percent(flow.q95.mid)}.
@@ -92,6 +93,11 @@ export function riverSection({ nearby, shown }, nation, state, data) {
         ${nearby.map((option) => gaugeOption(option, option === shown))}
       </select>
     </p>
+    <p class="how">
+      These are the nearest gauges in a straight line. They may be on a different river system from
+      the one closest to you.
+    </p>
+    <h4>Change from 1981–2010 to ${RIVER_WINDOW[state.year]} (about ${state.year})</h4>
     ${rangeRows([
       { label: "River flow in dry spells", ...flow.q95 },
       { label: "River flow in summer", ...flow.summer },
@@ -100,13 +106,20 @@ export function riverSection({ nearby, shown }, nation, state, data) {
       { label: "Winter rainfall", ...rain.winter },
     ])}
     <p class="how">
-      Change from 1981–2010 to ${RIVER_WINDOW[state.year]}. The bar covers the middle 80% of model
-      runs, which are possible outcomes and not odds. All use one high-emissions pathway, and show
-      natural flow without abstraction or reservoirs.
+      The bar covers the middle 80% of model runs, which are possible outcomes and not odds. All use
+      one high-emissions pathway, and show natural flow without abstraction or reservoirs.
       ${km > FAR_GAUGE_KM && `It is ${Math.round(km)} km away, so treat it as a regional guide.`}
     </p>
-    ${isDetailed && riverModels(gauge, yearKey)}
+    ${terms(RIVER_TERMS)} ${isDetailed && riverModels(gauge, yearKey)}
     ${isDetailed && (hasClimateSquares ? climatePlaceholder() : noClimateSquares())}
+    ${
+      isDetailed &&
+      html`<p class="actions">
+        <button type="button" data-act="csv" data-value="environment">
+          Download rivers, groundwater and climate here (CSV)
+        </button>
+      </p>`
+    }
     ${sourceLine(sources, data.sources)}
   </section>`;
 }
@@ -115,7 +128,7 @@ export function riverSection({ nearby, shown }, nation, state, data) {
 function irelandSection({ regions, sources }) {
   const { text, sources: ids } = regions.ireland_climate;
   return html`<section>
-    <h3>What is happening to rivers and the climate?</h3>
+    <h3 id="rivers" tabindex="-1">What is happening to rivers and the climate?</h3>
     <p>${text}</p>
     ${sourceLine(ids, sources)}
   </section>`;
@@ -138,7 +151,8 @@ function gaugeOption({ gauge, km }, isShown) {
  */
 function riverModels({ id, area, models, pet }, yearKey) {
   const evaporation = pet[yearKey].summer;
-  return html`<h4>Middle projection from each river model</h4>
+  return html`<details id="table-rivers">
+    <summary>Middle projection from each river model</summary>
     <div class="scroll">
       <table class="wf-grid">
         <thead>
@@ -167,13 +181,16 @@ function riverModels({ id, area, models, pet }, yearKey) {
       Each model has 12 climate runs. Catchment area ${formatWhole(area)} km², NRFA station ${id}.
       Potential evaporation in summer changes by ${percent(evaporation.mid)}
       (${percent(evaporation.lo)} to ${percent(evaporation.hi)}).
-    </p>`;
+    </p>
+  </details>`;
 }
 
 /** The climate file is large, so its table is filled in after the rest of the page. */
 function climatePlaceholder() {
-  return html`<h4>Climate under four emissions pathways, 20 km square around this place</h4>
-    <div id="climate-table" class="scroll"><p class="how">Loading…</p></div>`;
+  return html`<details id="table-climate">
+    <summary>Climate under four emissions pathways, 20 km square around this place</summary>
+    <div id="climate-table" class="scroll"><p class="how">Loading…</p></div>
+  </details>`;
 }
 
 function noClimateSquares() {

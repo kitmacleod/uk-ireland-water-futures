@@ -3,15 +3,16 @@
 import { formatWhole } from "../format.js";
 import { html } from "../html.js";
 import { isUnnamed, sourceLine } from "./shared.js";
+import { SUPPLY_TERMS, terms } from "./terms.js";
 
 /**
  * @import {
- *   IrishZone, SiteData, State, StudyArea, SummarySupply, SummaryTable, Year,
+ *   IrishZone, RegionSummary, SiteData, State, StudyArea, SummarySupply, SummaryTable, Year,
  * } from "../types.js"
  */
 
 /** Irish counties that have figures for single zones, from the Study Area M report. */
-const COUNTIES_WITH_ZONES = new Set(["Wexford", "Wicklow"]);
+export const COUNTIES_WITH_ZONES = new Set(["Wexford", "Wicklow"]);
 /** Zones with fewer people than this appear only in the detailed view. */
 const SMALL_ZONE_PEOPLE = 1500;
 
@@ -65,23 +66,43 @@ function findTownZone(county, placeName, { zones }) {
 }
 
 /**
+ * A headline for the place's own zone. It comes before the wider figures, so that nobody has to
+ * find their area in a table first.
+ *
+ * @param {SummarySupply} supply
+ * @param {string} placeName
+ * @returns {string | null} `null` where the zone is not known.
+ */
+function ownHeadline({ regions: [{ own }], zoneId, boundary }, placeName) {
+  const match = own?.find(
+    ({ zones, towns }) => zones?.includes(zoneId ?? "") || towns?.includes(placeName),
+  );
+  if (match) return match.headline;
+  return own && boundary
+    ? `No forecast was found for the ${boundary.name} supply zone itself.`
+    : null;
+}
+
+/**
  * @param {SummarySupply} supply
  * @param {State} state
  * @param {SiteData} data
  */
-export function summarySection({ nation, county, regions }, state, data) {
+export function summarySection(supply, state, data) {
+  const { nation, county, regions } = supply;
   const [main, ...others] = regions;
   const studyArea = data.regions.wexford_wicklow;
   const placeName = state.place?.name ?? "";
   const townZone = findTownZone(county, placeName, studyArea);
+  const own = townZone ? townHeadline(townZone, studyArea) : ownHeadline(supply, placeName);
   const article = / (region|zone)$/.test(main.name) ? "the " : "";
 
   return html`<section>
-    <h3>Will there be enough water for homes and businesses?</h3>
-    ${townZone && townHeadline(townZone, studyArea)}
-    <p class="${!townZone && "headline"}" data-headline="summary">${main.headline}</p>
+    <h3 id="supply" tabindex="-1">Will there be enough water for homes and businesses?</h3>
+    ${own && html`<p class="headline" data-headline="own">${own}</p>`}
+    <p class="${!own && "headline"}" data-headline="summary">${main.headline}</p>
     <p class="how">
-      The ${townZone ? "second figure" : "figure"} describes ${article}${main.name}, not
+      The ${own ? "second statement" : "statement above"} describes ${article}${main.name}, not
       ${isUnnamed(state.place) ? "this point" : placeName} alone. ${yearNote(nation, state.year)}
     </p>
     ${COUNTIES_WITH_ZONES.has(county) && studyAreaTable(studyArea, townZone, state, data)}
@@ -90,16 +111,21 @@ export function summarySection({ nation, county, regions }, state, data) {
       html`<h4>${main.name}</h4>
         ${summaryTable(main.table)}`
     }
-    ${main.note && html`<p class="how">${main.note}</p>`}
-    ${
-      others.length > 0 &&
-      html`<p class="how">
-        Some parts of County ${county} are planned in the
-        ${others.map(({ name }) => name).join(" and the ")}.
-      </p>`
-    }
-    ${sourceLine(main.sources, data.sources)}
+    ${main.note && html`<p class="how">${main.note}</p>`} ${otherRegions(county, others)}
+    ${terms(SUPPLY_TERMS)} ${sourceLine(main.sources, data.sources)}
   </section>`;
+}
+
+/**
+ * @param {string} county
+ * @param {RegionSummary[]} regions Other planning regions that cover part of the county.
+ */
+function otherRegions(county, regions) {
+  if (!regions.length) return null;
+  return html`<p class="how">
+    Some parts of County ${county} are planned in the
+    ${regions.map(({ name }) => name).join(" and the ")}.
+  </p>`;
 }
 
 /**
@@ -112,9 +138,7 @@ function townHeadline(zone, studyArea) {
   const result = in2035
     ? `would be ${formatShortfall(in2035)} million litres a day short in 2035 and ${formatShortfall(in2044)} in 2044`
     : "has no shortfall forecast in 2035 or 2044";
-  return html`<p class="headline" data-headline="own">
-    The ${zone.name} supply zone ${result}, in a peak period of a dry year, if nothing more is done.
-  </p>`;
+  return `The ${zone.name} supply zone ${result}, in a peak period of a dry year, if nothing more is done.`;
 }
 
 /** @param {SummaryTable} table */
@@ -166,8 +190,8 @@ function studyAreaTable(studyArea, townZone, { view }, data) {
           <tr>
             <th scope="col">Zone</th>
             <th scope="col" class="num">People</th>
-            <th scope="col" class="num">Short in 2035 (Ml/d)</th>
-            <th scope="col" class="num">Short in 2044 (Ml/d)</th>
+            <th scope="col" class="num">Short in 2035 (million litres a day)</th>
+            <th scope="col" class="num">Short in 2044 (million litres a day)</th>
           </tr>
         </thead>
         <tbody>

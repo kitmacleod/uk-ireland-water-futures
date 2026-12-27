@@ -37,6 +37,8 @@ STUDY_AREA_M = ("https://www.water.ie/sites/default/files/docs/projects/strategi
 # Copies of Natural Earth 1:10m and GeoNames (places over 1,000 people) with fixed version numbers.
 NATURAL_EARTH = "https://registry.npmjs.org/@fuzzysaj/nat-earth-geojson-cache/-/nat-earth-geojson-cache-1.0.5.tgz"
 GEONAMES = "all-the-cities@3.1.0"
+# Always the current edition, which Ordnance Survey replaces every three months.
+OS_OPEN_NAMES = "https://api.os.uk/downloads/v1/products/OpenNames/downloads?area=GB&format=CSV&redirect"
 CHECKSUMS = ROOT / "pipeline" / "checksums.json"
 
 
@@ -126,6 +128,7 @@ def outlines(cfg):
 
 
 def places(cfg):
+    save(OS_OPEN_NAMES, cfg["os_open_names"])
     path = Path(cfg["places"])
     if path.exists():
         return

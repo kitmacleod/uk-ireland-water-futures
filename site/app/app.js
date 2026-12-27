@@ -6,18 +6,17 @@
 import { drawBalanceLines } from "./charts/balance-lines.js";
 import { loadClimate, loadSiteData } from "./data.js";
 import { requireElement, setHtml } from "./dom.js";
+import { downloadEnvironment, downloadZones } from "./downloads.js";
 import { ZoneMap } from "./map.js";
 import { YEAR_INDEX } from "./model/balance.js";
-import { zoneCsv } from "./model/csv.js";
 import { findSupply } from "./model/supply.js";
 import { PlaceSearch } from "./search.js";
-import { CHOSEN_POINT, formatHash, initialState, parseHash } from "./state.js";
+import { CHOSEN_POINT, MOST_COMPARED, formatHash, initialState, parseHash } from "./state.js";
 import { notice, resultsView } from "./views/results.js";
 import { chooseGauges, climateTable } from "./views/rivers.js";
 
 /** @import { Case, Place, Point, SiteData, Supply, View, Year } from "./types.js" */
 
-const MOST_COMPARED = 4;
 /** Below this width the results sit under the map, so moving to them needs a scroll. */
 const SIDE_BY_SIDE_WIDTH = 900;
 const AT_SEA = "That point is at sea. Click on land.";
@@ -35,30 +34,47 @@ class Explorer {
 
     this.readLink();
     this.map = new ZoneMap(data, this.state, (point) => this.pickPoint(point));
-    this.search = new PlaceSearch(data.places, (place) => this.showPlace(place));
+    const zoneNames = Object.fromEntries(
+      data.zones.features.map(({ properties: { id, name } }) => [id, name]),
+    );
+    this.search = new PlaceSearch(data.places, zoneNames, (place) => this.showPlace(place));
 
     this.root.addEventListener("click", (event) => this.onClick(event));
     this.root.addEventListener("change", (event) => this.onChange(event));
     window.addEventListener("hashchange", () => {
       if (location.hash === this.writtenHash) return;
       this.readLink();
-      this.render({ hasNewPlace: true });
+      this.search.setText(this.placeText());
+      this.render({ hasNewPlace: true, isFromLink: true });
     });
+    this.search.setText(this.placeText());
     this.render();
   }
 
   // ---------- state ----------
 
   readLink() {
-    Object.assign(this.state, parseHash(location.hash, this.data.places), {
+    Object.assign(this.state, parseHash(location.hash, this.data.places, this.data.england.zones), {
       gaugeId: null,
       boreholeName: null,
     });
   }
 
-  writeLink() {
+  /** What the search box should say for the current place. A point on the map has no name. */
+  placeText() {
+    const { place } = this.state;
+    return place && place.name !== CHOSEN_POINT ? place.name : "";
+  }
+
+  /**
+   * @param {boolean} isStep Whether the back button should return to what was shown before. True
+   *   for a new place, and false for changes of year, view or comparison.
+   */
+  writeLink(isStep) {
     this.writtenHash = formatHash(this.state);
-    history.replaceState(null, "", this.writtenHash);
+    if (this.writtenHash === location.hash) return;
+    if (isStep) history.pushState(null, "", this.writtenHash);
+    else history.replaceState(null, "", this.writtenHash);
   }
 
   /** Supply figures for the current place, or `null` if there is no place or it is at sea. */
@@ -113,7 +129,10 @@ class Explorer {
         this.showExample(value, nation);
         break;
       case "csv":
-        this.downloadCsv();
+        this.downloadCsv(value);
+        break;
+      case "jump":
+        this.jumpTo(value);
         break;
       case "compare":
         this.addToComparison();
@@ -162,40 +181,65 @@ class Explorer {
     element?.focus();
   }
 
-  downloadCsv() {
+  /** @param {string} id Of a heading in the results, or "map". */
+  jumpTo(id) {
+    const target = requireElement(`#${id}`);
+    target.scrollIntoView();
+    target.focus({ preventScroll: true });
+  }
+
+  /** @param {string} content "zone", "all" or "environment". */
+  async downloadCsv(content) {
+    const { zones } = this.data.england;
+    const { place } = this.state;
     const supply = this.currentSupply();
-    if (supply?.kind !== "zone") return;
-    const csv = zoneCsv(supply.zoneId, supply.zone, this.data.england.years);
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${supply.zoneId}-supply-demand.csv`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000); // Gives the download time to start.
+    if (!place || !supply) return;
+    if (content === "all") downloadZones("all-zones", zones, this.data);
+    else if (content === "zone" && supply.kind === "zone") {
+      downloadZones(supply.zoneId, { [supply.zoneId]: supply.zone }, this.data);
+    } else if (content === "environment") {
+      try {
+        await downloadEnvironment(supply.nation, { ...this.state, place }, this.data);
+      } catch (error) {
+        console.error(error);
+        this.search.setMessage("The climate file did not load, so nothing was saved. Try again.");
+      }
+    }
   }
 
   // ---------- drawing ----------
 
   /**
    * Redraw everything from the state.
-   * @param {{ hasNewPlace?: boolean }} [options] A new place moves the map and the focus.
+   * @param {{ hasNewPlace?: boolean, isFromLink?: boolean }} [options] A new place moves the map
+   *   and the focus. It also adds a step for the back button, unless it came from a link.
    */
-  render({ hasNewPlace = false } = {}) {
-    this.writeLink();
+  render({ hasNewPlace = false, isFromLink = false } = {}) {
+    this.writeLink(hasNewPlace && !isFromLink);
     this.updateButtons();
     const { place } = this.state;
     const supply = this.currentSupply();
     this.map.updateZones(supply?.zoneId ?? null);
-    if (place && supply) {
-      this.renderResults(place, supply);
-      if (hasNewPlace || !this.hasCentredMap) this.map.centreOn(place);
-      this.hasCentredMap = true;
-      if (hasNewPlace) this.focusResults();
+    if (!place || !supply) {
+      this.showNoPlace();
       return;
     }
+    this.renderResults(place, supply);
+    if (hasNewPlace) this.focusResults();
+    if (hasNewPlace || !this.hasCentredMap) this.centreMap(place);
+  }
+
+  /** The welcome text, or a message if a link points out to sea. */
+  showNoPlace() {
     this.map.clearPlace();
-    if (place) setHtml(this.results, notice("That point is at sea. Choose a place on land."));
-    else this.showWelcome();
+    if (!this.state.place) this.showWelcome();
+    else setHtml(this.results, notice("That point is at sea. Choose a place on land."));
+  }
+
+  /** @param {Place} place */
+  centreMap(place) {
+    this.map.centreOn(place);
+    this.hasCentredMap = true;
   }
 
   /**
@@ -206,7 +250,9 @@ class Explorer {
     const { year, view, gaugeId } = this.state;
     const gauges = chooseGauges(place, supply.nation, gaugeId, this.data.gauges);
     this.map.showPlace(place, gauges);
+    const openIds = [...this.results.querySelectorAll("details[open]")].map(({ id }) => id);
     setHtml(this.results, resultsView(supply, gauges, { ...this.state, place }, this.data));
+    for (const id of openIds) this.results.querySelector(`#${id}`)?.setAttribute("open", "");
     if (view !== "detailed") return;
 
     if (supply.kind === "zone") {

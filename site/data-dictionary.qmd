@@ -1,0 +1,61 @@
+---
+title: "Data dictionary"
+description: "What each column and component means in the spreadsheets you can download from the UK and Ireland water futures site."
+---
+
+You can download two kinds of file from the detailed view of a place. Both are CSV files, which open in Excel, R, Python and most other tools. The accents are in UTF-8.
+
+Every row names its source and licence. A blank cell means that the publisher gave no figure. It does not mean zero.
+
+## Supply and demand {#supply}
+
+**This zone** gives one supply zone in England. **All zones** gives all 99, in the same layout. Each row is one component in one case, with a column for each plan year.
+
+| Column | Meaning |
+|---|---|
+| `zone_id` | The Environment Agency's code for the supply zone, such as `TWSLND` |
+| `zone`, `company` | Names used in the source workbook |
+| `case` | `nothing more is done` is the baseline forecast. `plan delivered` is the final plan |
+| `component` | The part of the balance: see the next table |
+| `unit` | Million litres per day, unless stated |
+| `source`, `licence` | Publisher, dataset, edition, link and terms |
+| `2025-26` to `2049-50` | Plan years, which run from April to March. This site uses `2035-36` for 2035 and `2049-50` for 2050 |
+
+All figures are for the average day in a dry year.
+
+| Component | Meaning | Workbook component |
+|---|---|---|
+| `supply` | Water available for use | 11 |
+| `demand` | All water put into supply, including leaks | 45 |
+| `headroom` | Safety margin (target headroom) | 48 |
+| `balance` | Supply minus demand minus safety margin. Below zero is a shortfall | 50 |
+| `leakage` | Water lost from company and customer pipes | 29 |
+| `household` | Water used at home, without leaks from customers' pipes | 14 + 15 − 25 − 26 |
+| `nonhousehold` | Water used by businesses and services, without leaks from their pipes | 12 + 13 − 23 − 24 |
+| `pcc` | Average use per person, in litres a day | 20 |
+| `population` | Thousands of people | 41 |
+| `climate` | Change in supply that the company expects from climate change | 7.1 |
+| `environment` | Change in supply from leaving more water in rivers and groundwater | 7.2 and 7.3 |
+
+## Rivers, groundwater and climate {#environment}
+
+This file holds the figures shown for one place: the chosen river gauge and borehole, the nearest groundwater area, and the nearest climate square. Each row is one change from the baseline.
+
+| Column | Meaning |
+|---|---|
+| `dataset` | River flow, catchment rainfall, groundwater level, groundwater recharge or climate |
+| `site` | The gauge with its National River Flow Archive number, the borehole, the groundwater area or the climate square |
+| `pathway` | Emissions pathway, from RCP2.6 (low) to RCP8.5 (high) |
+| `measure` | What is measured, such as `Q95 low flow` (the flow exceeded 95% of the time) or `L90 low level` (the level exceeded 90% of the time) |
+| `about_year` | The year button it belongs to |
+| `baseline_period`, `future_period` | The years averaged at each end of the change |
+| `unit_of_change` | Percent, metres or degrees C |
+| `low`, `middle`, `high` | The range across model runs, and the middle |
+| `range_meaning` | How that range was worked out. It differs between datasets, so read it before you compare them |
+| `source`, `licence` | Publisher, dataset, edition, link and terms |
+
+The [methodology](methodology.qmd) explains how the figures were made.
+
+## Everything else
+
+The files behind the whole site are in [`site/data/`](https://github.com/kitmacleod/uk-ireland-water-futures/tree/main/site/data), and [`types.d.ts`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/types.d.ts) describes their fields.

@@ -6,6 +6,7 @@ A website that shows how water supply and demand are projected to change for a c
 - **Data:** Python pipeline in `pipeline/`, results in `site/data/`
 - **Sources:** every dataset is listed in `data/sources.yaml`
 - **Decisions:** `site/decisions/`
+- **Ideas not done yet:** [parked suggestions](docs/parked-suggestions.md), with the reason for each
 
 ## Preview and test
 

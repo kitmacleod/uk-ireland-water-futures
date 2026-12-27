@@ -4,6 +4,7 @@ import { formatSigned } from "../format.js";
 import { html } from "../html.js";
 
 /** @import { Driver } from "../types.js" */
+/** @typedef {{ label: string, value: number }} Figure */
 
 /** Longest bar, as a percentage of the cell. Bars start in the middle, so 50 would touch the edge. */
 const LONGEST_BAR = 46;
@@ -26,32 +27,42 @@ function driverRow({ label, value }, largest) {
 }
 
 /**
- * @param {Driver[]} items
- * @param {number} total
+ * A row with a figure and no bar.
+ * @param {string} label
+ * @param {number} value
  */
-export function driverBars(items, total) {
+function figureRow(label, value) {
+  return html`<tr>
+    <th scope="row">${label}</th>
+    <td></td>
+    <td class="num">${formatSigned(value)}</td>
+  </tr>`;
+}
+
+/**
+ * @param {Driver[]} items They add up to `end.value - start.value`.
+ * @param {{ caption: string, start: Figure, end: Figure }} options The figures that the bars run
+ *   between, shown above and below them.
+ */
+export function driverBars(items, { caption, start, end }) {
   // The floor stops tiny changes from filling the chart, and avoids dividing by zero.
   const largest = Math.max(...items.map(({ value }) => Math.abs(value ?? 0)), 0.1);
   return html`<table class="drivers">
     <caption class="sr-only">
-      Effect of each change on spare water, in million litres a day
+      ${caption}, in million litres a day
     </caption>
     <thead>
       <tr>
         <th scope="col">What changes</th>
         <th scope="col" class="bar-head"><span>less spare</span><span>more spare</span></th>
-        <th scope="col" class="num">Ml/d</th>
+        <th scope="col" class="num">Million litres a day</th>
       </tr>
     </thead>
     <tbody>
-      ${items.map((item) => driverRow(item, largest))}
+      ${figureRow(start.label, start.value)} ${items.map((item) => driverRow(item, largest))}
     </tbody>
     <tfoot>
-      <tr>
-        <th scope="row">All together</th>
-        <td></td>
-        <td class="num">${formatSigned(total)}</td>
-      </tr>
+      ${figureRow(end.label, end.value)}
     </tfoot>
   </table>`;
 }

@@ -117,6 +117,16 @@ main table td, main table th { vertical-align: top; }
   text { fill: var(--ink); font-size: 14px; }
   .g-level { font-weight: 700; }
 }
+.in-short { font-size: 1.12rem; max-width: 60ch; margin: .8rem 0 .5rem !important; }
+.jump { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem;
+  #explorer & button { font-size: .88rem; padding: .3rem .6rem; border-color: var(--rule); }
+}
+#results details { margin: .8rem 0; }
+#results summary { cursor: pointer; padding: .55rem 0; font-weight: 650; }
+.terms dt { font-weight: 650; }
+.terms dd { margin: 0 0 .5rem; max-width: 68ch; }
+.report { font-size: .9rem; color: var(--soft); margin-top: 1.5rem; }
+.narrow-only { display: none; }
 .facts { padding-left: 1.1rem; }
 .drivers, .ranges { width: 100%; font-size: .95rem; border-collapse: collapse;
   th { font-weight: 400; padding: .4rem .5rem .4rem 0; }
@@ -155,6 +165,7 @@ main table td, main table th { vertical-align: top; }
 @media (max-width: 1100px) { .cases { gap: 1rem; } .gauge { width: 180px; } }
 @media (max-width: 860px) {
   .wf-columns { grid-template-columns: minmax(0, 1fr); }
+  .narrow-only, #explorer .jump .narrow-only { display: inline-block; }
   .map-side { position: static; order: 2; } #map { height: 380px; }
 }
 @media (max-width: 480px) {

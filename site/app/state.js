@@ -1,7 +1,7 @@
 /**
  * What the page remembers, and how it is written in the link.
  *
- * The place, year and view are kept after the `#`, which browsers never send to a server.
+ * The place, year, view and compared zones are kept after the `#`, which browsers never send to a server.
  */
 
 /** @import { Place, State } from "./types.js" */
@@ -12,6 +12,8 @@ export const CHOSEN_POINT = "Chosen point";
 const DETAILED_VIEW_NAMES = ["detailed", "expert"];
 /** Links hold four decimal places, about 10 metres. */
 const SAME_PLACE_DEGREES = 0.001;
+/** The comparison table holds this many zones. */
+export const MOST_COMPARED = 4;
 
 /** @returns {State} */
 export function initialState() {
@@ -30,14 +32,18 @@ export function initialState() {
  * Read a link. Anything missing or malformed falls back to its default.
  * @param {string} hash
  * @param {Place[]} places The index, so that a known place keeps its zone and county.
- * @returns {Pick<State, "place" | "year" | "view">}
+ * @param {Record<string, unknown>} zones Zones that can be compared, by id. Others are dropped.
+ * @returns {Pick<State, "place" | "year" | "view" | "compare">}
  */
-export function parseHash(hash, places) {
+export function parseHash(hash, places, zones) {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   return {
     year: params.get("year") === "2050" ? 2050 : 2035,
     view: DETAILED_VIEW_NAMES.includes(params.get("view") ?? "") ? "detailed" : "simple",
     place: parsePlace(params, places),
+    compare: [...new Set(params.get("compare")?.split(","))]
+      .filter((id) => Object.hasOwn(zones, id))
+      .slice(0, MOST_COMPARED),
   };
 }
 
@@ -64,9 +70,9 @@ function parsePlace(params, places) {
 
 /**
  * The link for the current state. `parseHash` reads it back.
- * @param {Pick<State, "place" | "year" | "view">} state
+ * @param {Pick<State, "place" | "year" | "view" | "compare">} state
  */
-export function formatHash({ place, year, view }) {
+export function formatHash({ place, year, view, compare }) {
   const params = new URLSearchParams();
   if (place) {
     params.set("place", place.name);
@@ -74,5 +80,6 @@ export function formatHash({ place, year, view }) {
   }
   params.set("year", String(year));
   params.set("view", view);
+  if (compare.length) params.set("compare", compare.join(","));
   return `#${params}`;
 }

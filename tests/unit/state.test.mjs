@@ -3,10 +3,15 @@ import test from "node:test";
 import { CHOSEN_POINT, formatHash, parseHash } from "../../site/app/state.js";
 import { findPlace, siteData } from "../helpers.mjs";
 
-const parse = (hash) => parseHash(hash, siteData.places);
+const parse = (hash) => parseHash(hash, siteData.places, siteData.england.zones);
 
 test("a link reads back to the same place, year and view", () => {
-  const state = { place: findPlace("Leeds", "England"), year: 2050, view: "detailed" };
+  const state = {
+    place: findPlace("Leeds", "England"),
+    year: 2050,
+    view: "detailed",
+    compare: ["TWSLND"],
+  };
   assert.deepEqual(parse(formatHash(state)), state);
 });
 
@@ -20,8 +25,17 @@ test("links made when the detailed view was called expert still work", () => {
 });
 
 test("a malformed link falls back to the defaults", () => {
-  const defaults = { place: null, year: 2035, view: "simple" };
-  for (const hash of ["", "#", "#year=1999&view=x", "#at=1", "#at=,", "#at=a,b", "#at=999,0"]) {
+  const defaults = { place: null, year: 2035, view: "simple", compare: [] };
+  for (const hash of [
+    "",
+    "#",
+    "#year=1999&view=x",
+    "#at=1",
+    "#at=,",
+    "#at=a,b",
+    "#at=999,0",
+    "#compare=x,,__proto__",
+  ]) {
     assert.deepEqual(parse(hash), defaults, hash);
   }
 });

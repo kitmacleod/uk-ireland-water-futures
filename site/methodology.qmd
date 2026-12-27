@@ -7,8 +7,9 @@ description: "How the site turns published water plans, river flow projections a
 **Draft, version {{< var version >}}.** Created by Kit Macleod, assisted by Claude Opus. The method has not yet had an independent review. The [change log](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/CHANGELOG.md) lists what changed in each version. To report a mistake or suggest a change, [open an issue](https://github.com/kitmacleod/uk-ireland-water-futures/issues).
 :::
 
-This page explains where every number comes from, how it is calculated and how to repeat it. Three other pages go with it:
+This page explains where every number comes from, how it is calculated and how to repeat it. Four other pages go with it:
 
+- [Data dictionary](data-dictionary.qmd) explains the columns in the downloads.
 - [Data sources](sources.qmd) lists each dataset, its edition, its licence and a link.
 - [Countries compared](countries.qmd) says what each country publishes, and what is missing.
 - [Design decisions](decisions.qmd) records why the site works this way, and what else was considered.
@@ -21,6 +22,7 @@ This site presents published projections. It does not run a new water model ([de
 |---|---|---|
 | Enough water, short or spare | Water company plans | [`pipeline/england.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/england.py), then [`site/app/model/balance.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/model/balance.js) |
 | What is driving the change | Water company plans | [`site/app/model/balance.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/model/balance.js) |
+| How the plan depends on people using less | Water company plans | [`site/app/model/reliance.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/model/reliance.js) |
 | Rivers, and rainfall at river gauges | eFLaG | [`pipeline/rivers.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/rivers.py) |
 | Groundwater levels and recharge | eFLaG | [`pipeline/groundwater.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/groundwater.py), then [`site/app/views/groundwater.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/views/groundwater.js) |
 | Climate under four emissions pathways | CHESS-SCAPE | [`pipeline/climate.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/climate.py) |
@@ -33,6 +35,7 @@ The pipeline runs in advance and saves its results in [`site/data/`](https://git
 ## From a place to its water
 
 1. **Find the place.** Place names are looked up in your browser. For a UK postcode, only the first half (such as TR18) is sent to postcodes.io, which returns the centre of that district ([decision 9](decisions/09-keep-place-searches-private.qmd)).
+   If several places share a name, the list shows the county, council area or supply zone of each, and the site asks which one you meant. It does not ask if one is a city or large town and at least 20 times the size of the others.
 2. **Find the supply zone.** In England, the site uses the zone boundary that contains the place. A supply zone is an area where the water company can move water around, so everyone in it faces much the same risk of shortage. Elsewhere, the site uses the country, the company's area or, in Ireland, the planning region.
 3. **Find rivers.** The site lists the five nearest river gauges with projections, in a straight line. The nearest gauge may be on a different river from the one closest to you.
 
@@ -86,13 +89,34 @@ Leakage from customers' own pipes (components 23 to 26) is already part of leaka
 
 ### How the drivers are worked out
 
-Each bar is the change in one component between 2025–26 and the chosen year, in the baseline case. A rise in demand counts as minus, and a rise in supply counts as plus. "Safety margin and other demand" holds what is left, so the bars add up to the change in the balance.
+Each bar is the change in one component between 2025–26 and the chosen year, in the baseline case. A rise in demand counts as minus, and a rise in supply counts as plus. "Safety margin and other demand" holds what is left, so the bars add up to the change in the balance. The rows above and below the bars show the balance at the start and end.
+
+The bar for climate change is the *extra* effect after 2025–26. The effect up to then is already in the starting supply.
 
 Where a company leaves early years blank until a reduction starts, a blank counts as zero. Where it gives no figures at all, the site says "not given".
 
+### How much the plan depends on people using less {#reliance}
+
+The section "What this means for you" compares the two cases in the same year. It splits the difference between them into less use at home, less use by businesses, fewer leaks, supplies, and what is left.
+
+It then takes the savings at home off the planned balance:
+
+> Balance without the extra savings at home = balance if the plan is delivered − (home use if nothing more is done − home use in the plan)
+
+If the zone has enough water in the plan but would be short without those savings, the page says that the plan works only if people use less water. On that test, **49 of the 99 zones** depend on savings at home in 2035, and **75 of the 99** in 2050. A balance within 0.05 million litres a day of zero counts as enough.
+
+This is a subtraction, not a forecast. It assumes that none of the extra savings happen and that nothing else changes, which is the extreme case. A real company would adjust its plan.
+
+The section uses these published findings:
+
+- In the revised draft plans, using water more efficiently and metering made up 48% of the water needed, and fixing leaks a further 17%. The Environment Agency warned that if the savings are not delivered, more frequent drought measures are a risk ([review of the plans](https://www.gov.uk/government/publications/a-review-of-englands-draft-regional-and-water-resources-management-plans/19b2f89b-e5ad-4387-afab-884c275437ee)).
+- In 2024–25, home use in England was 136.5 litres a person a day, "far above the starting points" in the plans ([performance review](https://www.gov.uk/government/publications/water-resources-2024-2025-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2024-to-2025-analysis-of-the-water-industrys-annual-water-resources-performance)).
+
+The other countries do not publish figures for this calculation, so the page says so.
+
 ### The "people" comparison
 
-The site divides the volume by the average use per person in that zone, year and case, then rounds to two significant figures.
+The site divides the volume by the average use per person in that zone, year and case, then rounds to two significant figures. If the answer is more than the number of people who live there, the page says that instead of giving a number.
 
 ## Public supply in the other countries {#other-countries}
 
@@ -183,6 +207,7 @@ These tests run on every change, and the site is published only if they pass:
 - The sum of all English zones matches the national totals in the source workbook.
 - In every zone, supply minus demand minus margin equals the published balance.
 - Driver bars add up to the change in balance.
+- The parts of "Where the plan finds the water" add up to the difference between the two cases, and the counts of 49 and 75 zones above match the data.
 - The Irish zone shortfalls add up to the total in the source report.
 - The London example above matches the data.
 - The simple and detailed views show the same headline.
@@ -211,11 +236,11 @@ The code is open under the [MIT licence](https://github.com/kitmacleod/uk-irelan
 3. Rebuild the data and run the checks:
 
    ```sh
-   for s in england rivers groundwater climate geography regions pages; do python pipeline/$s.py; done
+   for s in england rivers groundwater climate geography regions advice pages; do python pipeline/$s.py; done
    npm run check
    git diff --stat site/data
    ```
 
-If the sources have not changed, the last command prints nothing, because the rebuilt files are identical to the published ones. The rebuild was tested on 27 December 2026 and every file matched. That test used copies of the workbook, river, climate and Irish files downloaded a day earlier. The download script had fetched the zone boundaries, outlines and place names again. The groundwater file was built the same day, and its source files were checked against the publisher’s checksums. The automatic download of the Irish report is not yet tested. `python pipeline/download.py check` shows whether key source files have changed since then.
+If the sources have not changed, the last command prints nothing, because the rebuilt files are identical to the published ones. The rebuild was tested on 27 December 2026 and every file matched. That test used copies of the workbook, river, climate and Irish files downloaded a day earlier. The download script had fetched the zone boundaries, outlines and place names again. The groundwater file was built the same day, and its source files were checked against the publisher’s checksums. Ordnance Survey replaces its place names every three months, and only the current edition can be downloaded, so `places.json` may differ. The automatic download of the Irish report is not yet tested. `python pipeline/download.py check` shows whether key source files have changed since then.
 
 The [pipeline guide](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/README.md) describes each script and how to add a dataset. The [JavaScript guide](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/docs/javascript.md) describes the code that runs in your browser.

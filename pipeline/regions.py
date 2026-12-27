@@ -1,9 +1,12 @@
 """Turns the hand-checked YAML files into JSON for the site and reads the Study Area M table."""
+import json
 import re
 import subprocess
+from pathlib import Path
+
 import yaml
 
-from common import ROOT, load_config, write_json
+from common import OUT, ROOT, load_config, write_json
 
 ROW = re.compile(r"^\s*(?P<name>.*?)\s+(?P<code>3[34]00SC\d{4})\s+(?P<pop>[\d,]+)\s+(?P<rest>.*)$")
 
@@ -33,7 +36,12 @@ def study_area_m(pdf):
 
 def main():
     d = yaml.safe_load((ROOT / "data" / "regions.yaml").read_text())
-    d["wexford_wicklow"]["zones"] = study_area_m(load_config()["ireland_study_area_m"])
+    report = Path(load_config()["ireland_study_area_m"])
+    if report.exists():
+        d["wexford_wicklow"]["zones"] = study_area_m(str(report))
+    else:  # A change to the YAML alone does not need the report, so keep the zones already read from it.
+        print("no Study Area M report found, so its zones are kept as they are")
+        d["wexford_wicklow"]["zones"] = json.loads((OUT / "regions.json").read_text())["wexford_wicklow"]["zones"]
     sources = yaml.safe_load((ROOT / "data" / "sources.yaml").read_text())["sources"]
     write_json("regions.json", d)
     write_json("sources.json", sources)

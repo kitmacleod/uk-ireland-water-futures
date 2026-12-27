@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { drivers, equivalentPeople, headline } from "../../site/app/model/balance.js";
+import { drivers, equivalentPeople, headline, wholePercent } from "../../site/app/model/balance.js";
 import { siteData } from "../helpers.mjs";
 
 const { zones } = siteData.england;
@@ -24,4 +24,9 @@ test("a driver that was never published is blank, not zero", () => {
   assert.equal(value("SVTRTL", "climate"), null);
   assert.equal(value("SVTRTL", "rivers"), null);
   assert.equal(typeof value("TWSLND", "climate"), "number");
+});
+
+test("a shortfall never shows as having all the water needed", () => {
+  assert.equal(wholePercent({ value: -0.1, percentMet: 99.97 }), 99);
+  assert.equal(wholePercent({ value: 0.1, percentMet: 100.03 }), 100);
 });
