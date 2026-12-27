@@ -181,6 +181,10 @@ For each gauge, model and climate run, the pipeline:
 
 The two future periods overlap, so 2035 and 2050 can look similar. [Decision 4](decisions/04-show-2035-and-2050-as-30-year-averages-for-rivers.qmd) covers the choice of periods.
 
+::: {.callout-note appearance="simple" icon=false}
+**Changes here will not match the eFLaG portal.** The [UKCEH portal](https://hydroprojections.ceh.ac.uk/eflag/transient) uses the same data but measures change from 1989–2018. This site measures from 1981–2010, for rivers and groundwater alike. The portal's near future (2020–2049) is the same as 2035 here, but its far future (2050–2079) is later than 2050 here.
+:::
+
 Rivers are shown as natural flows. The models leave out abstraction, discharges and reservoirs.
 
 ## Groundwater {#groundwater}
@@ -201,6 +205,7 @@ Groundwater figures also come from [eFLaG](https://doi.org/10.5285/1bb90673-ad37
 - **Pumping is left out.** The boreholes were chosen because pumping has little effect on them.
 - **Coverage.** The data has no groundwater sites in Northern Ireland or Ireland, so none are shown there.
 - **One borehole is left out.** eFLaG has 54. For Castle Farm, the position in the station list does not agree with its archive number, so it is not shown until that is confirmed.
+- **Repeat test.** On 27 December 2026, `python pipeline/download.py groundwater` fetched all 612 files from the publisher into an empty folder. The groundwater file rebuilt from them was identical to the published one.
 
 ## Climate
 

@@ -150,6 +150,7 @@ function modelDetails(shown, body) {
     }
     Recharge comes from the ZOODRM model, as a mean over ${formatWhole(body.area)} km². It averages
     about ${formatWhole(body.mm)} mm a year in the baseline. Autumn is September to November and
-    winter is December to February.
+    winter is December to February. The eFLaG portal measures change from 1989–2018, so its figures
+    differ: see the <a href="methodology.html#groundwater">methodology</a>.
   </p>`;
 }
