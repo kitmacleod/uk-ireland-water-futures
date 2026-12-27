@@ -1,5 +1,6 @@
 {
   "name": "uk-ireland-water-futures",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {
