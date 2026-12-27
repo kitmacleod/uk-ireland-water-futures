@@ -25,11 +25,3 @@ export function requireElement(selector, root = document) {
 export function setHtml(element, content) {
   element.innerHTML = content.markup;
 }
-
-/**
- * The value of a colour in `theme.scss`, for Leaflet, which cannot read CSS variables.
- * @param {string} name
- */
-export function cssColour(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}

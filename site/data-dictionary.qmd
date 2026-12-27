@@ -3,9 +3,7 @@ title: "Data dictionary"
 description: "What each column and component means in the spreadsheets you can download from the UK and Ireland water futures site."
 ---
 
-You can download two kinds of file from the detailed view of a place. Both are CSV files, which open in Excel, R, Python and most other tools. The accents are in UTF-8.
-
-Every row names its source and licence. A blank cell means that the publisher gave no figure. It does not mean zero.
+The detailed view offers two kinds of CSV file (UTF-8). Every row names its source and licence. A blank cell means that the publisher gave no figure, not zero.
 
 ## Supply and demand {#supply}
 

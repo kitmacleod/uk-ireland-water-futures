@@ -364,3 +364,54 @@ test("the newer river projections come first and are compared with the earlier o
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test("on a phone the map comes after the options and before the results", async () => {
+  const { page } = await open(390, 844);
+  const top = async (selector) => (await page.locator(selector).boundingBox()).y;
+  const mapTop = await top("#map");
+  assert.ok((await top(".switches")) < mapTop && mapTop < (await top("#results")));
+  assert.ok(mapTop < 700, "the map starts on the first screen");
+  await search(page, "Leeds");
+  await page.waitForTimeout(200);
+  assert.ok((await top("#map")) < 100, "a new place brings the map into view");
+  assert.ok((await top("#place-name")) < 844, "with the start of the results below it");
+  await page.close();
+});
+
+test("dark mode follows the device, and the menu changes it for the map too", async () => {
+  const context = await browser.newContext({ colorScheme: "dark" });
+  const page = await context.newPage();
+  await page.route(
+    (url) => !url.href.startsWith(base),
+    (route) => route.abort(),
+  );
+  await page.goto(`${base}index.html`);
+  await page.waitForSelector("#results h2");
+  const colours = () =>
+    page.evaluate(() => [
+      getComputedStyle(document.body).backgroundColor,
+      getComputedStyle(document.querySelector(".leaflet-land-pane path")).fill,
+    ]);
+  const dark = await colours();
+  assert.equal(dark[0], "rgb(15, 29, 36)");
+  await page.click(".quarto-color-scheme-toggle");
+  await page.waitForFunction(
+    () => getComputedStyle(document.body).backgroundColor === "rgb(255, 255, 255)",
+  );
+  assert.notEqual((await colours())[1], dark[1]);
+  await context.close();
+});
+
+test("no page scrolls sideways on a phone", async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await page.route(
+    (url) => !url.href.startsWith(base),
+    (route) => route.abort(),
+  );
+  for (const name of ["added-value", "countries", "methodology", "sources", "data-dictionary"]) {
+    await page.goto(`${base}${name}.html`);
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.ok(extra <= 1, `${name}: ${extra}`);
+  }
+  await page.close();
+});

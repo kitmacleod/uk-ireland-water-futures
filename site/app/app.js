@@ -17,8 +17,8 @@ import { chooseGauges, climateTable } from "./views/rivers.js";
 
 /** @import { Case, Place, Point, SiteData, Supply, View, Year } from "./types.js" */
 
-/** Below this width the results sit under the map, so moving to them needs a scroll. */
-const SIDE_BY_SIDE_WIDTH = 900;
+/** Below this width the results sit under the map, so a new place needs a scroll. */
+const SIDE_BY_SIDE_WIDTH = 860;
 const AT_SEA = "That point is at sea. Click on land.";
 
 class Explorer {
@@ -181,7 +181,7 @@ class Explorer {
     element?.focus();
   }
 
-  /** @param {string} id Of a heading in the results, or "map". */
+  /** @param {string} id Of a heading in the results. */
   jumpTo(id) {
     const target = requireElement(`#${id}`);
     target.scrollIntoView();
@@ -262,9 +262,10 @@ class Explorer {
     this.fillClimateTable(place, year);
   }
 
+  /** Where the results are under the map, bring both into view. */
   focusResults() {
-    const isBeside = window.innerWidth > SIDE_BY_SIDE_WIDTH;
-    requireElement("#place-name").focus({ preventScroll: isBeside });
+    requireElement("#place-name").focus({ preventScroll: true });
+    if (window.innerWidth <= SIDE_BY_SIDE_WIDTH) requireElement("#map").scrollIntoView();
   }
 
   /** Copy the welcome text and example buttons, which are written in `index.qmd`. */

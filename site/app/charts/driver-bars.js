@@ -54,7 +54,7 @@ export function driverBars(items, { caption, start, end }) {
     <thead>
       <tr>
         <th scope="col">What changes</th>
-        <th scope="col" class="bar-head"><span>less spare</span><span>more spare</span></th>
+        <td class="bar-head" aria-hidden="true"><span>less spare</span><span>more spare</span></td>
         <th scope="col" class="num">Million litres a day</th>
       </tr>
     </thead>

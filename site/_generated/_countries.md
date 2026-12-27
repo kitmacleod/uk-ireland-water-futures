@@ -25,7 +25,7 @@
 
 **Limits**
 
-- Welsh Water publishes its zone tables, but they could not be downloaded automatically. Only three zone shortfalls are shown until they are added.
+- Only three Welsh Water zone shortfalls are shown, until its full tables are added.
 - Hafren Dyfrdwy figures come from a draft plan that does not label its case.
 - The open boundary file covers only zones near the border with England.
 
@@ -72,6 +72,6 @@
 **Limits**
 
 - Plans stop at 2044, so there is no 2050 figure.
-- Forecasts for 2035 are in separate technical reports for each study area. Only one could be opened so far.
-- Figures describe “nothing more is done” only, and use different dry-year rules from England.
-- No openly downloadable river, groundwater or climate projections have been added yet.
+- Forecasts for 2035 are in separate reports for each study area. Only one has been added.
+- Figures are for “nothing more is done” only, with different dry-year rules from England.
+- No river, groundwater or local climate projections have been added yet.
