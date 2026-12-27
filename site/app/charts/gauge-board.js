@@ -1,6 +1,7 @@
 /** A river gauge board: the line is what the zone needs, the water level is what it has. */
 
 import { html } from "../html.js";
+import { wholePercent } from "../model/balance.js";
 
 /** @import { Balance } from "../types.js" */
 
@@ -43,7 +44,7 @@ function ticks() {
  */
 export function gaugeBoard({ value, percentMet }, label) {
   const isShort = value < 0;
-  const percent = Math.round(percentMet);
+  const percent = wholePercent({ value, percentMet });
   const need = yOf(100);
   const level = yOf(percentMet);
   const gapTop = Math.min(need, level);

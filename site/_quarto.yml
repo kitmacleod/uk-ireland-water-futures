@@ -30,6 +30,8 @@ website:
         href: countries.qmd
       - text: Data sources
         href: sources.qmd
+      - text: Data dictionary
+        href: data-dictionary.qmd
       - text: Design decisions
         href: decisions.qmd
   page-footer:

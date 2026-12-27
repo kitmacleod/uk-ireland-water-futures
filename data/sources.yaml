@@ -182,6 +182,17 @@ sources:
     credit: Place names from GeoNames.
     url: https://www.geonames.org/
     status: used
+  - id: os_open_names
+    name: OS Open Names
+    publisher: Ordnance Survey
+    covers: England, Scotland and Wales
+    topic: Place search
+    used_for: Cities, towns and villages that GeoNames lacks, council areas, and Welsh and Gaelic names
+    edition: October 2026
+    licence: Open Government Licence v3.0
+    credit: Contains OS data © Crown copyright and database right 2026.
+    url: https://www.ordnancesurvey.co.uk/products/os-open-names
+    status: used
   - id: postcodes_io
     name: postcodes.io
     publisher: Ideal Postcodes, from ONS and Ordnance Survey data

@@ -10,6 +10,7 @@ export const siteData = {
   zones: readData("zones.geojson"),
   land: readData("land.geojson"),
   regions: readData("regions.json"),
+  advice: readData("advice.json"),
   gauges: readData("rivers.json").stations,
   groundwater: readData("groundwater.json"),
   places: unpackPlaces(readData("places.json")),

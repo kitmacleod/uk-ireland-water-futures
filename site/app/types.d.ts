@@ -18,6 +18,8 @@ export interface Place extends Point {
   nation?: Nation;
   /** County in Ireland; empty elsewhere. */
   county?: string;
+  /** County or council area in Great Britain, where the place list gives one. */
+  area?: string;
   population?: number;
   /** Supply zone id, or empty where there is no open zone boundary. */
   zone?: string;
@@ -124,6 +126,10 @@ export interface RegionSummary {
   name: string;
   provider: string;
   headline: string;
+  /** The years its figures describe, in words, such as "2019 and 2044". */
+  figure_years?: string;
+  /** Headlines for single zones, matched by zone id or by town. */
+  own?: { zones?: string[]; towns?: string[]; headline: string }[];
   note?: string;
   table?: SummaryTable;
   sources: string[];
@@ -152,6 +158,8 @@ export interface Source {
   name: string;
   publisher: string;
   url: string;
+  edition: string;
+  licence: string;
 }
 
 export type Polygon = { type: "Polygon"; coordinates: number[][][] };
@@ -180,6 +188,7 @@ export interface SiteData {
   zones: AreaCollection<ZoneArea>;
   land: AreaCollection<LandArea>;
   regions: RegionData;
+  advice: Advice;
   gauges: Gauge[];
   groundwater: GroundwaterData;
   places: IndexedPlace[];
@@ -225,6 +234,35 @@ export interface Driver {
   label: string;
   /** Effect on spare water in million litres a day, or `null` where no figure was published. */
   value: number | null;
+}
+
+/** What a plan adds in one year, and how much of it rests on people using less at home. */
+export interface Reliance {
+  items: Driver[];
+  total: number;
+  /** Extra saving at home, compared with nothing more being done. */
+  home: number;
+  /** Balance with the whole plan delivered. */
+  planned: number;
+  /** Balance with the plan delivered, apart from the extra savings at home. */
+  withoutHome: number;
+  /** Whether the zone has enough water with those savings but not without them. */
+  dependsOnHome: boolean;
+  /** Average litres a person a day in the plan, in its first year and in the chosen year. */
+  litresNow: number;
+  litresThen: number;
+}
+
+export interface Link {
+  text: string;
+  url: string;
+}
+/** Where to find a company's plan and advice on using less water, from `data/advice.yaml`. */
+export interface Advice {
+  companies: Record<string, { plan: Link }>;
+  nations: Record<Nation, { save: Link[] }>;
+  /** Extra explanation for single zones, by zone id. */
+  zone_notes: Record<string, { text: string; link: Link }>;
 }
 
 export interface NearbyGauge {

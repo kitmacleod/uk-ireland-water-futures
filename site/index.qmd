@@ -41,12 +41,13 @@ css: vendor/leaflet.css
   </div>
   <div class="wf-columns">
     <div class="map-side">
-      <div id="map" role="application" aria-label="Map of supply zones. Click a place to see its results. You can also search by name above."></div>
+      <div id="map" tabindex="-1" role="application" aria-label="Map of supply zones. Click a place to see its results. You can also search by name above."></div>
       <div class="map-key">
         <p id="mapcase-heading" class="step">Colour the map as if</p>
         <div role="group" aria-labelledby="mapcase-heading" class="mini"><button type="button" data-act="mapcase" data-value="baseline">Nothing more is done</button><button type="button" data-act="mapcase" data-value="plan">Plan is delivered</button></div>
         <p>Water balance in <span id="map-year">2035</span>, as a share of water needed</p>
         <ul id="map-legend"></ul>
+        <p class="narrow-only"><button type="button" data-act="jump" data-value="place-name">Back to the results</button></p>
       </div>
     </div>
     <div id="results" aria-live="off"><p>Loading the data…</p></div>

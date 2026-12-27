@@ -36,6 +36,7 @@
 | Dataset | Covers | Used for | Edition | Licence |
 |---|---|---|---|---|
 | [GeoNames places with more than 1,000 people](https://www.geonames.org/)<br>GeoNames | UK and Ireland | Finding a place by name | all-the-cities 3.1.0 | Creative Commons Attribution 4.0 |
+| [OS Open Names](https://www.ordnancesurvey.co.uk/products/os-open-names)<br>Ordnance Survey | England, Scotland and Wales | Cities, towns and villages that GeoNames lacks, council areas, and Welsh and Gaelic names | October 2026 | Open Government Licence v3.0 |
 | [postcodes.io](https://postcodes.io/)<br>Ideal Postcodes, from ONS and Ordnance Survey data | UK | Finding the centre of a postcode district. Only the first half of a postcode is sent | Live service | Open Government Licence v3.0 |
 
 ## Waiting to be added
@@ -53,4 +54,5 @@
 - Contains data supplied by UK Centre for Ecology & Hydrology. Hannaford and others (2022).
 - Contains data supplied by UK Centre for Ecology & Hydrology.
 - Place names from GeoNames.
+- Contains OS data © Crown copyright and database right 2026.
 - Contains OS data, Royal Mail data and National Statistics data © Crown copyright and database right.

@@ -11,15 +11,16 @@ One file has to be downloaded by hand: the Environment Agency workbook, from [it
 | `rivers.py` | eFLaG station files (`{model}_simrcm_{station}.csv`, `ukcp18_simrcm_{station}.csv`) | `rivers.json` |
 | `groundwater.py` | eFLaG borehole and groundwater body files (`AquiMod_simrcm_{borehole}.csv`, `zoodrm_simrcm_{body}.csv`) | `groundwater.json` |
 | `climate.py` | CHESS-SCAPE bias-corrected 20-year `pr` and `tas` files | `climate.json` |
-| `geography.py` | Zone boundaries, Natural Earth, GeoNames | `zones.geojson`, `land.geojson`, `places.json` |
+| `geography.py` | Zone boundaries, Natural Earth, GeoNames, OS Open Names | `zones.geojson`, `land.geojson`, `places.json` |
 | `regions.py` | `data/regions.yaml`, `data/sources.yaml`, Study Area M report | `regions.json`, `sources.json` |
+| `advice.py` | `data/advice.yaml` (company plans, advice on saving water, notes for single zones) | `advice.json` |
 | `pages.py` | `data/*.yaml` | `site/_generated/` |
 
 ```sh
 pip install -r pipeline/requirements.txt    # also needs pdftotext (poppler) and "npm install"
 cd <repository>
 python pipeline/download.py
-for s in england rivers groundwater climate geography regions pages; do python pipeline/$s.py; done
+for s in england rivers groundwater climate geography regions advice pages; do python pipeline/$s.py; done
 npm test
 ```
 

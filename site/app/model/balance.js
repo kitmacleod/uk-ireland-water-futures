@@ -43,6 +43,15 @@ export function balance(zone, year, whichCase) {
 }
 
 /**
+ * How much of the water needed is there, as a whole percentage. A shortfall is rounded down, so
+ * that it never shows as 100%.
+ * @param {Pick<Balance, "value" | "percentMet">} result
+ */
+export function wholePercent({ value, percentMet }) {
+  return value < 0 ? Math.floor(percentMet) : Math.round(percentMet);
+}
+
+/**
  * The one-line result. Both views use it, so they can never disagree.
  * @param {Pick<Balance, "value">} result
  * @returns {{ state: "even" | "short" | "spare", text: string }}
@@ -112,7 +121,7 @@ export function drivers(zone, year, whichCase = "baseline") {
       ? [
           {
             id: "climate",
-            label: "Climate change reducing supplies",
+            label: "Climate change effect on supplies",
             value: isPublished("climate") ? climate : null,
           },
           {

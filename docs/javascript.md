@@ -13,7 +13,8 @@ The explorer is plain JavaScript in `site/app/`. Browsers load the modules as th
 | `data.js` | Loads the files in `site/data/` | No |
 | `postcodes.js` | Asks postcodes.io for the centre of a district | No |
 | `state.js` | Default state, and reading and writing the link | No |
-| `model/` | Calculations: balance, matching a place to its figures, place search, CSV | No |
+| `downloads.js` | Collects the figures for the spreadsheets and saves them | Only to start a download |
+| `model/` | Calculations: balance, how far a plan depends on people using less, matching a place to its figures, place search, CSV | No |
 | `views/` | Turn figures into markup, one file for each section of the results | No |
 | `charts/` | The four charts | Only `balance-lines.js` |
 | `html.js`, `format.js` | Escaped templates, and number wording | No |

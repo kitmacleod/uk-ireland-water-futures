@@ -3,7 +3,15 @@
 import { CHOSEN_POINT } from "../state.js";
 import { html } from "../html.js";
 
-/** @import { Place, Source } from "../types.js" */
+/** @import { Link, Place, Source } from "../types.js" */
+
+/** The collated English plans, in `data/sources.yaml`. */
+export const WRMP24_SOURCE = "ea_wrmp24";
+
+/** @param {Link} link */
+export function link({ text, url }) {
+  return html`<a href="${url}">${text}</a>`;
+}
 
 /**
  * The "Source: …" line under a set of figures.

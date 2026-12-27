@@ -49,7 +49,7 @@ export function chooseGroundwater(place, nation, boreholeName, { boreholes, bodi
  */
 export function groundwaterSection(nation, state, data) {
   const choice = chooseGroundwater(state.place, nation, state.boreholeName, data.groundwater);
-  const intro = html`<h3>What is happening to groundwater?</h3>
+  const intro = html`<h3 id="groundwater" tabindex="-1">What is happening to groundwater?</h3>
     <p>
       Groundwater is water held in rock below the ground. It feeds springs and rivers in dry
       weather, and some public water supplies.
@@ -67,7 +67,9 @@ export function groundwaterSection(nation, state, data) {
   const recharge = body.recharge[yearKey];
   return html`<section>
     ${intro} ${shown ? levels(nearby, shown, yearKey) : noBorehole()}
-    <h4>Rain and snowmelt reaching groundwater</h4>
+    <h4>
+      Rain and snowmelt reaching groundwater, change from 1981–2010 to ${RIVER_WINDOW[state.year]}
+    </h4>
     <p>This is called recharge. The nearest mapped groundwater area is ${body.name}.</p>
     ${rangeRows([
       { label: "Autumn recharge", ...recharge.autumn },
@@ -75,10 +77,9 @@ export function groundwaterSection(nation, state, data) {
       { label: "Recharge over the whole year", ...recharge.annual },
     ])}
     <p class="how">
-      Change from 1981–2010 to ${RIVER_WINDOW[state.year]}. The bar covers the middle 80% of 12
-      model runs, which are possible outcomes and not odds. All use one high-emissions pathway, and
-      leave out pumping. The nearest area is judged by its centre, so this place may sit on
-      different rock.
+      The bar covers the middle 80% of 12 model runs, which are possible outcomes and not odds. All
+      use one high-emissions pathway, and leave out pumping. The nearest area is judged by its
+      centre, so this place may sit on different rock.
     </p>
     ${isDetailed && modelDetails(shown, body)} ${sourceLine(["eflag_groundwater"], data.sources)}
   </section>`;
@@ -102,6 +103,7 @@ function levels(nearby, shown, yearKey) {
         ${nearby.map((option) => boreholeOption(option, option === shown))}
       </select>
     </p>
+    <h4>Level, change from 1981–2010 to ${RIVER_WINDOW[yearKey]}</h4>
     ${rangeRows(
       [
         { label: "Low groundwater level", ...low },
