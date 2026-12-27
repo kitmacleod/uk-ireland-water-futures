@@ -22,6 +22,7 @@ This site presents published projections. It does not run a new water model ([de
 | Enough water, short or spare | Water company plans | [`pipeline/england.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/england.py), then [`site/app/model/balance.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/model/balance.js) |
 | What is driving the change | Water company plans | [`site/app/model/balance.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/model/balance.js) |
 | Rivers, and rainfall at river gauges | eFLaG | [`pipeline/rivers.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/rivers.py) |
+| Groundwater levels and recharge | eFLaG | [`pipeline/groundwater.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/groundwater.py), then [`site/app/views/groundwater.js`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/views/groundwater.js) |
 | Climate under four emissions pathways | CHESS-SCAPE | [`pipeline/climate.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/climate.py) |
 | Figures for Wales, Scotland, Northern Ireland and Ireland | Published plans and reports, copied by hand | [`data/regions.yaml`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/data/regions.yaml) |
 | Zones in Wexford and Wicklow | Uisce Éireann technical report | [`pipeline/regions.py`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/regions.py) |
@@ -126,6 +127,25 @@ The two future periods overlap, so 2035 and 2050 can look similar. [Decision 4](
 
 Rivers are shown as natural flows. The models leave out abstraction, discharges and reservoirs.
 
+## Groundwater {#groundwater}
+
+Groundwater figures also come from [eFLaG](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9), with the same periods, the same 12 climate runs and the same high-emissions pathway as rivers. The middle projection and range are worked out in the same way. They differ from the river figures in these ways:
+
+| | Levels | Recharge |
+|---|---|---|
+| What it is | Height of the water in a borehole | Rain and snowmelt that soaks down to groundwater |
+| Where | 53 boreholes | 558 groundwater areas, from the maps used for water regulation |
+| Model | AquiMod | ZOODRM |
+| Shown as | Change in metres | Percentage change |
+| Measures | Low level (L90, exceeded 90% of the time) and average level | Autumn (September to November), winter (December to February) and the whole year |
+
+- **Why metres.** Levels are heights above sea level, so a percentage would mean nothing. A fall of half a metre matters more at some boreholes than others, so the site also shows how much the level usually varies. That is the gap between the levels exceeded 10% and 90% of the time in the baseline.
+- **One model for each.** Rivers have up to four models. The groundwater range covers only 12 climate runs, so it leaves out the uncertainty between groundwater models.
+- **Matching a place.** The site offers the five nearest boreholes, up to 100 km away. Recharge comes from the area whose centre is nearest, which may not be the one below the place. Neither is matched to the rock below the place.
+- **Pumping is left out.** The boreholes were chosen because pumping has little effect on them.
+- **Coverage.** The data has no groundwater sites in Northern Ireland or Ireland, so none are shown there.
+- **One borehole is left out.** eFLaG has 54. For Castle Farm, the position in the station list does not agree with its archive number, so it is not shown until that is confirmed.
+
 ## Climate
 
 Rainfall at river gauges comes from eFLaG and uses one high-emissions pathway (RCP8.5). It is worked out in the same way as the flows.
@@ -171,7 +191,7 @@ The tests are in [`tests/`](https://github.com/kitmacleod/uk-ireland-water-futur
 
 ## Repeat it yourself {#repeat}
 
-The code is open under the [MIT licence](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/LICENSE). You need Python 3.13, Node.js 22 and `pdftotext`, and about 160 climate files and 990 river files are downloaded.
+The code is open under the [MIT licence](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/LICENSE). You need Python 3.13, Node.js 22 and `pdftotext`, and about 160 climate files, 990 river files and 612 groundwater files (3.5 GB) are downloaded.
 
 1. Copy the repository and install the tools:
 
@@ -191,11 +211,11 @@ The code is open under the [MIT licence](https://github.com/kitmacleod/uk-irelan
 3. Rebuild the data and run the checks:
 
    ```sh
-   for s in england rivers climate geography regions pages; do python pipeline/$s.py; done
+   for s in england rivers groundwater climate geography regions pages; do python pipeline/$s.py; done
    npm run check
    git diff --stat site/data
    ```
 
-If the sources have not changed, the last command prints nothing, because the rebuilt files are identical to the published ones. The rebuild was tested on 27 December 2026 and every file matched. That test used copies of the workbook, river, climate and Irish files downloaded a day earlier. The download script had fetched the zone boundaries, outlines and place names again. The automatic download of the Irish report is not yet tested. `python pipeline/download.py check` shows whether key source files have changed since then.
+If the sources have not changed, the last command prints nothing, because the rebuilt files are identical to the published ones. The rebuild was tested on 27 December 2026 and every file matched. That test used copies of the workbook, river, climate and Irish files downloaded a day earlier. The download script had fetched the zone boundaries, outlines and place names again. The groundwater file was built the same day, and its source files were checked against the publisher’s checksums. The automatic download of the Irish report is not yet tested. `python pipeline/download.py check` shows whether key source files have changed since then.
 
 The [pipeline guide](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/pipeline/README.md) describes each script and how to add a dataset. The [JavaScript guide](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/docs/javascript.md) describes the code that runs in your browser.

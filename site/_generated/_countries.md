@@ -54,6 +54,7 @@
 
 **Limits**
 
+- The groundwater projections used here have no sites in Northern Ireland.
 - The plan is from 2020 and stops in 2042. A newer plan is only in an online viewer.
 - No open zone boundaries were found.
 - The four-pathway climate data covers Great Britain only.
@@ -73,4 +74,4 @@
 - Plans stop at 2044, so there is no 2050 figure.
 - Forecasts for 2035 are in separate technical reports for each study area. Only one could be opened so far.
 - Figures describe “nothing more is done” only, and use different dry-year rules from England.
-- No openly downloadable river or climate projections have been added yet.
+- No openly downloadable river, groundwater or climate projections have been added yet.

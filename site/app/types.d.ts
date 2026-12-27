@@ -80,6 +80,32 @@ export interface Gauge extends Point {
   models: Record<string, Record<YearKey, Record<FlowMeasure, number>>>;
 }
 
+export interface Borehole extends Point {
+  /** Unique, and used to tell boreholes apart: the archive numbers in the source repeat. */
+  name: string;
+  aquifer: string;
+  /** Nash-Sutcliffe efficiency of the level model against observations: 1 is a perfect match. */
+  nse: number;
+  /** Baseline difference between levels exceeded 10% and 90% of the time, in metres. */
+  swing: number;
+  /** Change in metres. "low" is the level exceeded 90% of the time. */
+  level: Record<YearKey, Record<"low" | "average", Range>>;
+}
+export type RechargeMeasure = "autumn" | "winter" | "annual";
+/** An area of rock that holds groundwater, placed at its centre. */
+export interface GroundwaterBody extends Point {
+  name: string;
+  /** Area in square kilometres. */
+  area: number;
+  /** Baseline recharge in millimetres a year. */
+  mm: number;
+  recharge: Record<YearKey, Record<RechargeMeasure, Range>>;
+}
+export interface GroundwaterData {
+  boreholes: Borehole[];
+  bodies: GroundwaterBody[];
+}
+
 /** Lowest, mean and highest model run. */
 export type Spread = [number, number, number];
 export type ClimateMeasure = "rain_summer" | "rain_winter" | "temp_summer" | "temp_winter";
@@ -155,6 +181,7 @@ export interface SiteData {
   land: AreaCollection<LandArea>;
   regions: RegionData;
   gauges: Gauge[];
+  groundwater: GroundwaterData;
   places: IndexedPlace[];
   sources: Record<string, Source>;
 }
@@ -213,6 +240,8 @@ export interface State {
   mapCase: Case;
   /** Station number picked from the list, or `null` for the nearest. */
   gaugeId: number | null;
+  /** Borehole picked from the list, or `null` for the nearest. */
+  boreholeName: string | null;
   /** Zone ids in the comparison table. */
   compare: string[];
 }

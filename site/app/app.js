@@ -50,7 +50,10 @@ class Explorer {
   // ---------- state ----------
 
   readLink() {
-    Object.assign(this.state, parseHash(location.hash, this.data.places), { gaugeId: null });
+    Object.assign(this.state, parseHash(location.hash, this.data.places), {
+      gaugeId: null,
+      boreholeName: null,
+    });
   }
 
   writeLink() {
@@ -67,6 +70,7 @@ class Explorer {
   showPlace(place) {
     this.state.place = place;
     this.state.gaugeId = null;
+    this.state.boreholeName = null;
     this.render({ hasNewPlace: true });
   }
 
@@ -123,10 +127,11 @@ class Explorer {
   /** @param {Event} event */
   onChange(event) {
     const target = /** @type {HTMLSelectElement} */ (event.target);
-    if (target.id !== "gauge-pick") return;
-    this.state.gaugeId = Number(target.value);
+    if (target.id === "gauge-pick") this.state.gaugeId = Number(target.value);
+    else if (target.id === "borehole-pick") this.state.boreholeName = target.value;
+    else return;
     this.render();
-    requireElement("#gauge-pick").focus(); // Drawing the results replaced the list.
+    requireElement(`#${target.id}`).focus(); // Drawing the results replaced the list.
   }
 
   /**

@@ -5,7 +5,7 @@ import test from "node:test";
 import { balance, drivers } from "../../site/app/model/balance.js";
 import { siteData } from "../helpers.mjs";
 
-const { gauges, regions, sources } = siteData;
+const { gauges, groundwater, regions, sources } = siteData;
 const zones = Object.values(siteData.england.zones);
 const CASES = ["baseline", "plan"];
 const YEARS = [2035, 2050];
@@ -66,6 +66,20 @@ test("every gauge has flows and rainfall for both windows, with ordered ranges",
         for (const { lo, mid, hi, n } of Object.values(group[year])) {
           assert.ok(lo <= mid && mid <= hi && n >= 12, `${id} ${year}`);
         }
+      }
+    }
+  }
+});
+
+test("every borehole and groundwater area has ordered ranges for both windows", () => {
+  const { boreholes, bodies } = groundwater;
+  assert.equal(boreholes.length, 53); // The source has 54, and one has a doubtful position.
+  assert.equal(new Set(boreholes.map(({ name }) => name)).size, 53, "names pick a borehole");
+  assert.equal(bodies.length, 558);
+  for (const { name, level, recharge } of [...boreholes, ...bodies]) {
+    for (const year of YEARS) {
+      for (const { lo, mid, hi, n } of Object.values((level ?? recharge)[year])) {
+        assert.ok(lo <= mid && mid <= hi && n === 12, `${name} ${year}`);
       }
     }
   }

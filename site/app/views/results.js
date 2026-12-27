@@ -1,6 +1,7 @@
 /** Puts together the results for a place. */
 
 import { html } from "../html.js";
+import { groundwaterSection } from "./groundwater.js";
 import { riverSection } from "./rivers.js";
 import { isUnnamed } from "./shared.js";
 import { summarySection } from "./summary.js";
@@ -28,7 +29,7 @@ export function resultsView(supply, gauges, state, data) {
         : summarySection(supply, state, data)
     }
     ${riverSection(gauges, supply.nation, state, data)}
-    ${limitsSection(supply.nation, data.regions)}`;
+    ${groundwaterSection(supply.nation, state, data)} ${limitsSection(supply.nation, data.regions)}`;
 }
 
 /** @param {string} text */

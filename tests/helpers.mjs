@@ -11,6 +11,7 @@ export const siteData = {
   land: readData("land.geojson"),
   regions: readData("regions.json"),
   gauges: readData("rivers.json").stations,
+  groundwater: readData("groundwater.json"),
   places: unpackPlaces(readData("places.json")),
   sources: Object.fromEntries(readData("sources.json").map((source) => [source.id, source])),
 };

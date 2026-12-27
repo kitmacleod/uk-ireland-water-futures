@@ -72,17 +72,30 @@ def ireland(cfg):
     save(STUDY_AREA_M, cfg["ireland_study_area_m"])
 
 
-def eflag(cfg):
+def eflag_documents(cfg):
     metadata = Path(cfg["eflag_metadata"])
     if not metadata.exists():
         zipfile.ZipFile(io.BytesIO(fetch(EFLAG_DOCUMENTS))).extractall(metadata.parent.parent)
+
+
+def eflag_files(folder, target):
+    """Address and local path of every CSV file in one eFLaG folder."""
+    listing = fetch(f"{EFLAG}/{folder}/").decode()
+    names = sorted(set(re.findall(r'"([^"/]+\.csv)"', listing)))
+    return [(f"{EFLAG}/{folder}/{name}", Path(target) / name) for name in names]
+
+
+def eflag(cfg):
+    eflag_documents(cfg)
     folders = [f"River_Flow/{m}/simrcm" for m in MODELS] + ["Meteorology/River_Flow_Sites/simrcm"]
-    files = []
-    for folder in folders:
-        listing = fetch(f"{EFLAG}/{folder}/").decode()
-        for name in sorted(set(re.findall(r'"([^"/]+\.csv)"', listing))):
-            files.append((f"{EFLAG}/{folder}/{name}", Path(cfg["eflag_dir"]) / name))
-    save_all(files)
+    save_all([pair for folder in folders for pair in eflag_files(folder, cfg["eflag_dir"])])
+
+
+def groundwater(cfg):
+    """About 3.5 GB in 612 files."""
+    eflag_documents(cfg)
+    save_all(eflag_files("Groundwater/AquiMod/simrcm", cfg["eflag_levels_dir"])
+             + eflag_files("Groundwater/ZOODRM/simrcm", cfg["eflag_recharge_dir"]))
 
 
 def chess(cfg):
@@ -146,7 +159,7 @@ def check(cfg):
         print("same     " if same else "different", key, path)
 
 
-PARTS = {f.__name__: f for f in (zones, ireland, outlines, places, eflag, chess, check)}
+PARTS = {f.__name__: f for f in (zones, ireland, outlines, places, eflag, groundwater, chess, check)}
 
 
 def main():

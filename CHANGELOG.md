@@ -8,6 +8,12 @@ This project uses [semantic versioning](https://semver.org). Versions that start
 
 To make a release, change the version in `package.json` and `site/_variables.yml`, then add a section here. A test checks that they agree.
 
+## [Unreleased]
+
+### Added
+
+- Groundwater level change at 53 boreholes, and recharge change for 558 groundwater areas in Great Britain, from eFLaG.
+
 ## [0.1.0] - 2026-12-27
 
 First numbered draft.

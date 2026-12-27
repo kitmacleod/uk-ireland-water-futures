@@ -239,3 +239,23 @@ test("every page describes itself to search engines and link previews", async ()
   assert.equal(structured["@type"], "WebApplication");
   await page.close();
 });
+
+test("groundwater shows where there is data, and picking a borehole keeps the focus", async () => {
+  const { page, errors } = await open(1280, 800, LONDON);
+  const headline = () => page.textContent('[data-headline="groundwater"]');
+  const first = await headline();
+  await page.selectOption("#borehole-pick", { index: 1 });
+  assert.notEqual(await headline(), first);
+  assert.equal(await page.evaluate(() => document.activeElement.id), "borehole-pick");
+  await page.fill("#place-input", "Belfast");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() =>
+    /Belfast/.test(document.querySelector("#place-name")?.textContent),
+  );
+  assert.match(
+    await page.textContent("#results"),
+    /No groundwater projections for Northern Ireland/,
+  );
+  assert.equal(await page.locator("#borehole-pick").count(), 0);
+  assert.deepEqual(errors, []);
+});

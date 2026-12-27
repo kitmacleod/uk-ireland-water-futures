@@ -15,7 +15,7 @@ css: vendor/leaflet.css
 ```{=html}
 <div id="explorer" data-view="simple">
   <p class="lede">See how water supply and demand are projected to change where you live or work, in about 2035 and 2050.</p>
-  <p class="start">To start, type a town or postcode, or click the map. You will see whether the area is likely to have enough water, what is driving the change, and how nearby rivers may alter.</p>
+  <p class="start">To start, type a town or postcode, or click the map. You will see whether the area is likely to have enough water, what is driving the change, and how nearby rivers and groundwater may alter.</p>
   <h2 class="step">1. Choose a place</h2>
   <form id="place-form" class="search" autocomplete="off">
     <label for="place-input">Town, village or UK postcode</label>

@@ -9,6 +9,7 @@ One file has to be downloaded by hand: the Environment Agency workbook, from [it
 | `download.py` | The publishers' websites | `raw/` |
 | `england.py` | Environment Agency workbook | `england.json` |
 | `rivers.py` | eFLaG station files (`{model}_simrcm_{station}.csv`, `ukcp18_simrcm_{station}.csv`) | `rivers.json` |
+| `groundwater.py` | eFLaG borehole and groundwater body files (`AquiMod_simrcm_{borehole}.csv`, `zoodrm_simrcm_{body}.csv`) | `groundwater.json` |
 | `climate.py` | CHESS-SCAPE bias-corrected 20-year `pr` and `tas` files | `climate.json` |
 | `geography.py` | Zone boundaries, Natural Earth, GeoNames | `zones.geojson`, `land.geojson`, `places.json` |
 | `regions.py` | `data/regions.yaml`, `data/sources.yaml`, Study Area M report | `regions.json`, `sources.json` |
@@ -18,7 +19,7 @@ One file has to be downloaded by hand: the Environment Agency workbook, from [it
 pip install -r pipeline/requirements.txt    # also needs pdftotext (poppler) and "npm install"
 cd <repository>
 python pipeline/download.py
-for s in england rivers climate geography regions pages; do python pipeline/$s.py; done
+for s in england rivers groundwater climate geography regions pages; do python pipeline/$s.py; done
 npm test
 ```
 

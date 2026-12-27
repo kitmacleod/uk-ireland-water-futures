@@ -52,6 +52,7 @@ main table td, main table th { vertical-align: top; }
   .how, .source { color: var(--soft); font-size: .9rem; max-width: 68ch; }
   .source { margin-top: 1rem; }
   .sub { color: var(--soft); font-size: .88em; }
+  select { max-width: 100%; }
   .notice { background: var(--sheet); padding: 1rem; }
 }
 .search { max-width: 40rem; margin-bottom: 1rem;

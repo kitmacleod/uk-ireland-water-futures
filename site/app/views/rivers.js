@@ -18,7 +18,7 @@ const GAUGES_OFFERED = 5;
 const FAR_GAUGE_KM = 40;
 
 /** The 30-year window that stands for each year, in the river and the climate data. */
-const RIVER_WINDOW = { 2035: "2020–2049", 2050: "2035–2064" };
+export const RIVER_WINDOW = { 2035: "2020–2049", 2050: "2035–2064" };
 const CLIMATE_WINDOW = { 2035: "2020–2050", 2050: "2040–2060" };
 
 /** @type {FlowMeasure[]} */
@@ -57,7 +57,7 @@ export function chooseGauges(place, nation, gaugeId, gauges) {
  * Whether the model runs agree on a direction.
  * @param {Range} range
  */
-function describeDirection({ lo, hi }) {
+export function describeDirection({ lo, hi }) {
   if (hi < 0) return "lower in at least nine in ten model runs";
   if (lo > 0) return "higher in at least nine in ten model runs";
   return "uncertain: model runs disagree on whether they rise or fall";

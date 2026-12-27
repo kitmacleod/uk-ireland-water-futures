@@ -34,10 +34,11 @@ export function unpackPlaces({ fields, places }) {
  * @returns {Promise<SiteData>}
  */
 export async function loadSiteData() {
-  const [england, rivers, zones, land, regions, places, sources] = await Promise.all(
+  const [england, rivers, groundwater, zones, land, regions, places, sources] = await Promise.all(
     [
       "england.json",
       "rivers.json",
+      "groundwater.json",
       "zones.geojson",
       "land.geojson",
       "regions.json",
@@ -51,6 +52,7 @@ export async function loadSiteData() {
     land,
     regions,
     gauges: rivers.stations,
+    groundwater,
     places: unpackPlaces(places),
     sources: Object.fromEntries(sources.map((/** @type {Source} */ source) => [source.id, source])),
   };

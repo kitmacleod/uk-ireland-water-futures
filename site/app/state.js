@@ -21,6 +21,7 @@ export function initialState() {
     view: "simple",
     mapCase: "baseline",
     gaugeId: null,
+    boreholeName: null,
     compare: [],
   };
 }

@@ -179,6 +179,7 @@ nations:
       - Nine modelled river gauges, with rainfall and evaporation for each.
       - A published plan with seven zones.
     limits:
+      - The groundwater projections used here have no sites in Northern Ireland.
       - The plan is from 2020 and stops in 2042. A newer plan is only in an online viewer.
       - No open zone boundaries were found.
       - The four-pathway climate data covers Great Britain only.
@@ -192,7 +193,7 @@ nations:
       - Plans stop at 2044, so there is no 2050 figure.
       - Forecasts for 2035 are in separate technical reports for each study area. Only one could be opened so far.
       - Figures describe “nothing more is done” only, and use different dry-year rules from England.
-      - No openly downloadable river or climate projections have been added yet.
+      - No openly downloadable river, groundwater or climate projections have been added yet.
 
 ireland_climate:
   text: "Uisce Éireann’s plans assume that, by 2044, the water a river source can give in a dry year falls by 12%, lake, reservoir and spring sources by 4%, and groundwater by 1%. A national climate study projects 1 to 1.6 °C of warming by 2041–2060 compared with 1981–2000, with the most in the east."
