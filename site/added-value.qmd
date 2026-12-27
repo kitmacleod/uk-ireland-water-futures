@@ -11,7 +11,7 @@ Good tools already show parts of the UK's water future. None that we found start
 | Starts from | A town, postcode or point | A river catchment | A river gauge or borehole | A region or company |
 | Public water supply and demand | Yes | No | No | Yes |
 | What the plan would change | Yes, beside "nothing more is done" | Abstraction scenarios | No | Yes, as scenarios |
-| River flows | Yes, at 200 gauges | Yes, in more detail | Yes, in more detail | Not its focus |
+| River flows | Yes, at 657 gauges | Yes, in more detail | Yes, in more detail | Not its focus |
 | Groundwater | Yes, changes at 53 boreholes and in recharge | No | Yes, in more detail | No |
 | Written for residents | Yes, simple view | No | No | No |
 | Detail for professionals | Yes, detailed view and CSV | Yes | Yes | Yes |

@@ -1,12 +1,12 @@
 ---
-title: "3. Use eFLaG for rivers, with CHESS-SCAPE for the spread between emissions pathways"
-description: "Take river flow from the nearest eFLaG gauges."
-status: "Proposed, changed 26 December 2026"
+title: "3. Show the newest river projections beside eFLaG, with CHESS-SCAPE for the spread between emissions pathways"
+description: "Lead with the CANARI-LE hydro-SMILE and compare it with eFLaG."
+status: "Proposed, changed 27 December 2026"
 order: 3
 toc: false
 ---
 
-**Status:** Proposed, changed 26 December 2026
+**Status:** Proposed, changed 27 December 2026
 
 ## Context
 
@@ -14,12 +14,14 @@ The plan first chose CS-N0W river flows because the eFLaG licence was unclear. T
 
 ## Decision
 
-Take river flow from the nearest eFLaG gauges. Take rainfall and temperature under four pathways from CHESS-SCAPE in Great Britain.
+Lead with the CANARI-LE hydro-SMILE, which is newer, has more gauges, more river models and more climate runs. Show eFLaG beside it, because water companies and others may already use it, and use eFLaG alone where the newer set has no gauge and for groundwater. Take rainfall and temperature under four pathways from CHESS-SCAPE in Great Britain.
 
 ## Rejected
+
+Replacing eFLaG completely would hide where the two sets disagree. Averaging them would mix different climate models and emissions pathways.
 
 CS-N0W covers more places, but in Great Britain only and from one river model. It is a large grid that needs matching to catchments. It is listed as the next river dataset to add.
 
 ## Consequences
 
-The nearest gauge may be on a different river. River results reflect high emissions only, and the page says so.
+The nearest gauge may be on a different river. River results reflect high emissions only, and the page says so. The newer set is preliminary, so it has to be read again when version 1 is published.

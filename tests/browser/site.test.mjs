@@ -344,3 +344,23 @@ test("the downloads give files with the zones and the figures for the place", as
   assert.match(place.text, /river flow/);
   await page.close();
 });
+
+test("the newer river projections come first and are compared with the earlier ones", async () => {
+  const { page, errors } = await open(
+    1280,
+    800,
+    "#place=Huntingdon&at=52.3305,-0.1865&year=2050&view=simple",
+  );
+  const rivers = page.locator("section:has(#rivers)");
+  assert.match(await rivers.locator(".preliminary").innerText(), /New and preliminary/);
+  const agreement = rivers.locator("[data-headline=agreement]");
+  assert.match(await agreement.innerText(), /do not cover this gauge.*Bedford Ouse at Offord/);
+  await rivers.locator("#gauge-pick").selectOption("33026");
+  assert.match(await rivers.locator("[data-headline=river]").innerText(), /Bedford Ouse/);
+  assert.match(await agreement.innerText(), /both point to/);
+  await rivers.locator("#compare-projections summary").click();
+  assert.equal(await rivers.locator("#compare-projections .earlier").count(), 3);
+  assert.match(await rivers.locator(".source").innerText(), /CANARI-LE.*eFLaG/s);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

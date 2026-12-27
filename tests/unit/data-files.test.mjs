@@ -59,12 +59,19 @@ test("Irish zone shortfalls match the total in the Study Area M report", () => {
 });
 
 test("every gauge has flows and rainfall for both windows, with ordered ranges", () => {
-  assert.equal(gauges.length, 200);
-  for (const { id, flow, rain, pet } of gauges) {
+  const covered = (id) => gauges.filter(({ projections }) => projections[id]);
+  assert.equal(covered("eflag").length, 200);
+  assert.equal(covered("canari").length, 645); // The source has 646, and one dries up in the baseline.
+  assert.equal(gauges.length, 657);
+  const all = gauges.flatMap(({ id, projections }) =>
+    Object.values(projections).map((projection) => ({ id, ...projection })),
+  );
+  for (const { id, flow, rain, pet } of all) {
     for (const year of YEARS) {
       for (const group of [flow, rain, pet]) {
         for (const { lo, mid, hi, n } of Object.values(group[year])) {
           assert.ok(lo <= mid && mid <= hi && n >= 12, `${id} ${year}`);
+          assert.ok(lo >= -100 && hi < 200, `${id} ${year} has a believable range`);
         }
       }
     }

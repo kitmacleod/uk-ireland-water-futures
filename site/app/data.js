@@ -1,6 +1,6 @@
 /** Loading the site's data files. */
 
-/** @import { ClimateData, IndexedPlace, SiteData, Source } from "./types.js" */
+/** @import { ClimateData, Gauge, GaugeRecord, IndexedPlace, ProjectionId, SiteData, Source } from "./types.js" */
 
 /**
  * The files are checked by `tests/unit/data-files.test.mjs`, not here, so the result is untyped.
@@ -30,14 +30,40 @@ export function unpackPlaces({ fields, places }) {
 }
 
 /**
+ * One list of gauges from the two sets of projections. Most gauges are in both.
+ *
+ * @param {Record<ProjectionId, GaugeRecord[]>} records
+ * @returns {Gauge[]}
+ */
+export function joinGauges({ canari, eflag }) {
+  /** @type {Map<number, Gauge>} */
+  const gauges = new Map();
+  /**
+   * @param {ProjectionId} projectionId
+   * @param {GaugeRecord[]} list
+   */
+  const add = (projectionId, list) => {
+    for (const { flow, rain, pet, models, ...about } of list) {
+      const gauge = gauges.get(about.id) ?? { ...about, projections: {} };
+      gauge.projections[projectionId] = { flow, rain, pet, models };
+      gauges.set(about.id, gauge);
+    }
+  };
+  add("canari", canari);
+  add("eflag", eflag);
+  return [...gauges.values()];
+}
+
+/**
  * Everything the page needs before it can show a result.
  * @returns {Promise<SiteData>}
  */
 export async function loadSiteData() {
-  const [england, rivers, groundwater, zones, land, regions, advice, places, sources] =
+  const [england, canari, eflag, groundwater, zones, land, regions, advice, places, sources] =
     await Promise.all(
       [
         "england.json",
+        "canari.json",
         "rivers.json",
         "groundwater.json",
         "zones.geojson",
@@ -54,7 +80,7 @@ export async function loadSiteData() {
     land,
     regions,
     advice,
-    gauges: rivers.stations,
+    gauges: joinGauges({ canari: canari.stations, eflag: eflag.stations }),
     groundwater,
     places: unpackPlaces(places),
     sources: Object.fromEntries(sources.map((/** @type {Source} */ source) => [source.id, source])),
