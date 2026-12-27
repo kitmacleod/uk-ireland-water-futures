@@ -1,6 +1,6 @@
 project:
   type: website
-  resources: [app/, data/, vendor/, fonts/]
+  resources: [app/, data/, vendor/, fonts/, images/]
 
 website:
   title: "Water futures"
@@ -8,6 +8,14 @@ website:
   site-url: https://kitmacleod.github.io/uk-ireland-water-futures/
   repo-url: https://github.com/kitmacleod/uk-ireland-water-futures
   search: false
+  favicon: images/icon.svg
+  open-graph:
+    locale: en_GB
+    site-name: "Water futures for the UK and Ireland"
+    image: images/social-card.png
+    image-alt: "Water futures for the UK and Ireland, with a map of supply zones coloured by whether they would have enough water in about 2035."
+  twitter-card:
+    card-style: summary_large_image
   sidebar:
     style: docked
     collapse-level: 2
@@ -26,12 +34,14 @@ website:
         href: decisions.qmd
   page-footer:
     left: |
-      Projections come from published plans and models. They are not predictions of supply cuts or hosepipe bans.
-    right: |
       Visits are counted with [GoatCounter](https://uk-ireland-water-futures.goatcounter.com/), without cookies. The place you look up is not recorded. [Code on GitHub](https://github.com/kitmacleod/uk-ireland-water-futures)
+
+lang: en-GB
+author-meta: "Kit Macleod"
 
 format:
   html:
+    canonical-url: true
     theme: [cosmo, theme.scss]
     toc: true
     toc-title: On this page

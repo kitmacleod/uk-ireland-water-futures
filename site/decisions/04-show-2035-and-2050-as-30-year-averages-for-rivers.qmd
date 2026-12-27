@@ -1,5 +1,6 @@
 ---
 title: "4. Show 2035 and 2050 as 30-year averages for rivers"
+description: "Use 2020–2049 for 2035 and 2035–2064 for 2050, against 1981–2010."
 status: "Proposed"
 order: 4
 toc: false

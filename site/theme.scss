@@ -42,13 +42,17 @@ main table td, main table th { vertical-align: top; }
   h2, h3, h4 { border: 0; padding: 0; color: var(--ink); opacity: 1; }
   h3 { margin: 0 0 .6rem; }
   h4 { margin: 1.4rem 0 .4rem; }
-  .lede { font-size: 1.15rem; max-width: 60ch; }
+  .lede { font-size: 1.15rem; max-width: 60ch; margin-bottom: .5rem; }
+  .start { max-width: 68ch; }
+  .step { font-size: 1.05rem; font-weight: 650; margin: 0 0 .4rem; }
+  .hint { color: var(--soft); font-size: .9rem; margin: .4rem 0 0; max-width: 44ch; }
   button { font: inherit; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); padding: .4rem .8rem; border-radius: 3px; min-height: 44px; }
   button:hover { background: var(--sheet); }
   button.primary, button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .how, .source { color: var(--soft); font-size: .9rem; max-width: 68ch; }
   .source { margin-top: 1rem; }
   .sub { color: var(--soft); font-size: .88em; }
+  select { max-width: 100%; }
   .notice { background: var(--sheet); padding: 1rem; }
 }
 .search { max-width: 40rem; margin-bottom: 1rem;
@@ -68,9 +72,25 @@ main table td, main table th { vertical-align: top; }
 .map-side { position: sticky; top: 1rem; }
 #map { height: min(62vh, 620px); background: #cfe3ea; border-radius: 3px; font: inherit; z-index: 0; }
 .leaflet-tooltip { font: .9rem/1.35 $font-family-sans-serif; color: var(--ink); white-space: normal; width: max-content; max-width: 240px; }
+.map-scale, .map-north { background: rgba(255, 255, 255, .88); color: var(--ink); border-radius: 3px; pointer-events: none; }
+.map-scale { padding: .2rem 1.9rem .3rem .5rem; font: .75rem/1.2 $font-family-sans-serif;
+  .labels { position: relative; height: 1.15em; }
+  .labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .labels span:first-child { transform: none; }
+  .bar { display: flex; height: 6px; border: 1px solid var(--ink); box-sizing: content-box; }
+  .bar i { flex: 1; } .bar i:nth-child(odd) { background: var(--ink); }
+}
+.map-north { padding: .2rem .35rem; line-height: 0;
+  svg { width: 20px; height: 34px; } path { fill: var(--ink); } text { fill: var(--ink); font: 700 12px $font-family-sans-serif; }
+}
+.leaflet-container .leaflet-control-attribution { font-size: .72rem; }
+.leaflet-bottom.leaflet-left { bottom: 1.6rem; } // Clear of the credit line, which can wrap on small phones.
+/* The description is for search engines and link previews. The page text already says it. */
+#title-block-header .description { display: none; }
 .map-key { font-size: .88rem; margin-top: .6rem;
   #explorer & .mini button { font-size: .88rem; padding: .3rem .6rem; }
   p { margin: .5rem 0 .3rem; }
+  #explorer & .step { font-size: .95rem; margin: .7rem 0 .35rem; }
   ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
   li { display: flex; align-items: center; gap: .4rem; }
   i { width: 16px; height: 16px; border: 1px solid var(--map-line); }

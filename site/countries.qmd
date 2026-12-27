@@ -1,5 +1,6 @@
 ---
 title: "Countries compared"
+description: "What England, Wales, Scotland, Northern Ireland and Ireland each publish about future water supply and demand, and what is missing."
 ---
 
 The five countries publish very different amounts about future water. This site shows what each one has and says what is missing. It does not estimate the gaps.

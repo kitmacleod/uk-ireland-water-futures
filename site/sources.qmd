@@ -1,5 +1,6 @@
 ---
 title: "Data sources"
+description: "Every dataset behind the UK and Ireland water futures site, with its publisher, edition, licence and link."
 ---
 
 Every figure on this site comes from a source listed here. The list is built from one file, [`data/sources.yaml`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/data/sources.yaml), which also explains how to add a new dataset.

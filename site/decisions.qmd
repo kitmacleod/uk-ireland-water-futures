@@ -1,5 +1,6 @@
 ---
 title: "Design decisions"
+description: "The main design choices behind the UK and Ireland water futures site, the alternatives considered and what each choice costs."
 listing:
   contents: decisions
   type: table

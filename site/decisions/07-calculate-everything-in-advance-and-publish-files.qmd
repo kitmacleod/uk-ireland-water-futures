@@ -1,5 +1,6 @@
 ---
 title: "7. Calculate everything in advance and publish files"
+description: "Run a Python pipeline that writes JSON files."
 status: "Proposed"
 order: 7
 toc: false

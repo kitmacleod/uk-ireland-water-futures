@@ -1,16 +1,32 @@
 {
   "name": "uk-ireland-water-futures",
+  "version": "0.1.0",
   "license": "MIT",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "node --test tests/data.test.mjs tests/model.test.mjs",
-    "test:site": "node --test tests/site.test.mjs"
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:site": "node --test \"tests/browser/*.test.mjs\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "types": "tsc",
+    "check": "npm run format:check && npm run lint && npm run types && npm test"
   },
   "devDependencies": {
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5",
-    "leaflet": "1.9.4",
-    "mapshaper": "^0.6",
-    "playwright": "^1.50"
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@types/leaflet": "^1.9.23",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsdoc": "^65.10.3",
+    "globals": "^17.15.1",
+    "leaflet": "^1.9.4",
+    "mapshaper": "^0.8.32",
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
   }
 }

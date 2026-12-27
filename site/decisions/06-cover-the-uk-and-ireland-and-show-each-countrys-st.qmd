@@ -1,5 +1,6 @@
 ---
 title: "6. Cover the UK and Ireland, and show each country's strengths and limits"
+description: "Launch in all five countries with two labels, 'Full forecast' and 'Limited figures'."
 status: "Accepted, 26 December 2026"
 order: 6
 toc: false
@@ -13,7 +14,7 @@ Open zone forecasts exist for England. Wales, Scotland, Northern Ireland and Ire
 
 ## Decision
 
-Launch in all five countries with two labels, Detailed and Summary. Give each country a page section on its data strengths and limits. Do not estimate missing values.
+Launch in all five countries with two labels, "Full forecast" and "Limited figures". Give each country a page section on its data strengths and limits. Do not estimate missing values.
 
 ## Rejected
 

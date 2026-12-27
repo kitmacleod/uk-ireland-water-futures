@@ -1,5 +1,6 @@
 ---
 title: "12. Count visits with GoatCounter"
+description: "Use GoatCounter, which sets no cookies."
 status: "Accepted, 26 December 2026"
 order: 12
 toc: false

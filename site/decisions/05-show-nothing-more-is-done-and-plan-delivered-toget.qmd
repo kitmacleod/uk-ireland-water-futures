@@ -1,5 +1,6 @@
 ---
 title: "5. Show “nothing more is done” and “plan delivered” together"
+description: "Always show both cases with equal weight, and split the change into its drivers."
 status: "Accepted, 26 December 2026"
 order: 5
 toc: false

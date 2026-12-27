@@ -1,0 +1,13 @@
+# Only code is formatted automatically. Pages, data and vendored files are left alone.
+*
+!*/
+!*.js
+!*.mjs
+!*.d.ts
+!/package.json
+!/tsconfig.json
+node_modules/
+raw/
+site/_site/
+site/.quarto/
+site/vendor/

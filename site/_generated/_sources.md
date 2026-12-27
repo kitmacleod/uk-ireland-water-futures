@@ -20,6 +20,7 @@
 | Dataset | Covers | Used for | Edition | Licence |
 |---|---|---|---|---|
 | [eFLaG river flow, rainfall and evaporation projections](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9)<br>UK Centre for Ecology & Hydrology | UK | Change in river flow, rainfall and evaporation at 200 gauges | 2022, doi 10.5285/1bb90673-ad37-4679-90b9-0126109639a9 | Open Government Licence v3.0 |
+| [eFLaG groundwater level and recharge projections](https://doi.org/10.5285/1bb90673-ad37-4679-90b9-0126109639a9)<br>UK Centre for Ecology & Hydrology and British Geological Survey | Great Britain | Change in groundwater level at 53 boreholes, and in recharge for 558 groundwater areas | 2022, doi 10.5285/1bb90673-ad37-4679-90b9-0126109639a9 | Open Government Licence v3.0 |
 | [CHESS-SCAPE climate projections](https://catalogue.ceda.ac.uk/uuid/8194b416cbee482b89e0dfbe17c5786c)<br>UK Centre for Ecology & Hydrology, through CEDA | Great Britain | Rainfall and temperature under four emissions pathways | 2022 | Open Government Licence v3.0 |
 | [High-resolution climate projections for Ireland, Research Report 339](https://www.epa.ie/publications/research/climate-change/research-339-high-resolution-climate-projections-for-ireland--a-multi-model-ensemble-approach.php)<br>Environmental Protection Agency | Ireland | National warming range by mid-century | 2020 | Published document, figures quoted |
 
@@ -41,7 +42,7 @@
 
 | Dataset | Covers | Used for | Edition | Licence |
 |---|---|---|---|---|
-| [Water resources management plan 2024, planning tables](https://www.dwrcymru.com/en/our-services/water/water-resources/final-water-resources-management-plan-2024)<br>Dŵr Cymru Welsh Water | Wales and Herefordshire | Zone figures for 2035 and 2050, which would make Wales “Detailed” | 2024 | To be confirmed |
+| [Water resources management plan 2024, planning tables](https://www.dwrcymru.com/en/our-services/water/water-resources/final-water-resources-management-plan-2024)<br>Dŵr Cymru Welsh Water | Wales and Herefordshire | Zone figures for 2035 and 2050, which would give Wales full forecasts | 2024 | To be confirmed |
 | [Study area technical reports for the rest of Ireland](https://www.water.ie/projects/strategic-plans/national-water-resources/rwrp/south-east)<br>Uisce Éireann | Ireland | Shortfall for each zone in 2035 | 2022 to 2024 | To be confirmed |
 | [TRANSLATE standardised climate projections](https://doi.org/10.3389/fclim.2023.1166828)<br>Met Éireann | Ireland | Rainfall and temperature change by place | 2023 | To be confirmed |
 | [CS-N0W gridded river flows and abstraction scenarios](https://catalogue.ceda.ac.uk/uuid/cf66055440344d7eb9b6f834e81736c6/)<br>Department for Energy Security and Net Zero, through CEDA | Great Britain | River flow for places far from a modelled gauge, and the effect of abstraction | 2024 | Open Government Licence v3.0 |

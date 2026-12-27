@@ -1,5 +1,6 @@
 ---
 title: "8. Publish with Quarto on GitHub Pages"
+description: "Write pages in Quarto and the explorer in plain JavaScript."
 status: "Accepted, 26 December 2026"
 order: 8
 toc: false

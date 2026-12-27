@@ -1,8 +1,10 @@
 ---
 title: "Water futures for the UK and Ireland"
-pagetitle: "Explore a place"
+pagetitle: "Future water supply and demand where you live"
 page-layout: full
+description: "Search a town or postcode to see how water supply, demand and river flows are projected to change by about 2035 and 2050, across the UK and Ireland."
 toc: false
+include-in-header: structured-data.html
 include-after-body:
   - text: |
       <script src="vendor/leaflet.js"></script>
@@ -13,6 +15,8 @@ css: vendor/leaflet.css
 ```{=html}
 <div id="explorer" data-view="simple">
   <p class="lede">See how water supply and demand are projected to change where you live or work, in about 2035 and 2050.</p>
+  <p class="start">To start, type a town or postcode, or click the map. You will see whether the area is likely to have enough water, what is driving the change, and how nearby rivers and groundwater may alter.</p>
+  <h2 class="step">1. Choose a place</h2>
   <form id="place-form" class="search" autocomplete="off">
     <label for="place-input">Town, village or UK postcode</label>
     <div class="search-row">
@@ -25,14 +29,22 @@ css: vendor/leaflet.css
     <p id="search-message" role="status"></p>
   </form>
   <div class="switches">
-    <div role="group" aria-label="Year"><button type="button" data-act="year" data-value="2035">2035</button><button type="button" data-act="year" data-value="2050">2050</button></div>
-    <div role="group" aria-label="Level of detail"><button type="button" data-act="view" data-value="simple">Simple view</button><button type="button" data-act="view" data-value="expert">Expert view</button></div>
+    <div class="switch">
+      <h2 class="step" id="year-heading">2. Choose a year</h2>
+      <div role="group" aria-labelledby="year-heading"><button type="button" data-act="year" data-value="2035">2035</button><button type="button" data-act="year" data-value="2050">2050</button></div>
+    </div>
+    <div class="switch">
+      <h2 class="step" id="view-heading">3. Choose how much detail</h2>
+      <div role="group" aria-labelledby="view-heading"><button type="button" data-act="view" data-value="simple">Simple view</button><button type="button" data-act="view" data-value="detailed">Detailed view</button></div>
+      <p class="hint">Both views use the same figures. Detailed view adds yearly charts, full tables and a download.</p>
+    </div>
   </div>
   <div class="wf-columns">
     <div class="map-side">
       <div id="map" role="application" aria-label="Map of supply zones. Click a place to see its results. You can also search by name above."></div>
       <div class="map-key">
-        <div role="group" aria-label="What the map shows" class="mini"><button type="button" data-act="mapcase" data-value="baseline">Nothing more is done</button><button type="button" data-act="mapcase" data-value="plan">Plan is delivered</button></div>
+        <p id="mapcase-heading" class="step">Colour the map as if</p>
+        <div role="group" aria-labelledby="mapcase-heading" class="mini"><button type="button" data-act="mapcase" data-value="baseline">Nothing more is done</button><button type="button" data-act="mapcase" data-value="plan">Plan is delivered</button></div>
         <p>Water balance in <span id="map-year">2035</span>, as a share of water needed</p>
         <ul id="map-legend"></ul>
       </div>
@@ -44,7 +56,7 @@ css: vendor/leaflet.css
       <h2>Choose a place to begin</h2>
       <p>Search above, click the map, or try one of these:</p>
       <p class="actions"><button type="button" data-act="example" data-value="London" data-nation="England">London</button><button type="button" data-act="example" data-value="Cardiff" data-nation="Wales">Cardiff</button><button type="button" data-act="example" data-value="Edinburgh" data-nation="Scotland">Edinburgh</button><button type="button" data-act="example" data-value="Belfast" data-nation="Northern Ireland">Belfast</button><button type="button" data-act="example" data-value="Wexford" data-nation="Ireland">Wexford</button></p>
-      <p>England has a forecast for every supply zone. The other countries publish less, so the site shows a summary there and says what is missing.</p>
+      <p>England has a forecast for almost every supply zone. The other countries publish less, so the site shows a summary there and says what is missing.</p>
     </div>
   </template>
   <noscript><p class="notice">The explorer needs JavaScript. The methodology, country and data pages work without it.</p></noscript>

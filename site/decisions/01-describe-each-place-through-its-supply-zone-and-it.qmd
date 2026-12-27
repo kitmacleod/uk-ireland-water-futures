@@ -1,5 +1,6 @@
 ---
 title: "1. Describe each place through its supply zone and its rivers"
+description: "Match every location to a supply zone and to nearby modelled river gauges."
 status: "Proposed"
 order: 1
 toc: false

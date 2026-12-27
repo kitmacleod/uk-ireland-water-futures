@@ -1,5 +1,6 @@
 ---
 title: "What this adds"
+description: "How this site compares with CS-N0W, the eFLaG portal and the National Framework, and when to use each one."
 ---
 
 Good tools already show parts of the UK's water future. None that we found starts from a place and shows public supply, demand and rivers together across the UK and Ireland. That is the gap this site fills.
@@ -11,9 +12,9 @@ Good tools already show parts of the UK's water future. None that we found start
 | Public water supply and demand | Yes | No | No | Yes |
 | What the plan would change | Yes, beside "nothing more is done" | Abstraction scenarios | No | Yes, as scenarios |
 | River flows | Yes, at 200 gauges | Yes, in more detail | Yes, in more detail | Not its focus |
-| Groundwater levels | No | No | Yes | No |
+| Groundwater | Yes, changes at 53 boreholes and in recharge | No | Yes, in more detail | No |
 | Written for residents | Yes, simple view | No | No | No |
-| Detail for professionals | Yes, expert view and CSV | Yes | Yes | Yes |
+| Detail for professionals | Yes, detailed view and CSV | Yes | Yes | Yes |
 
 ## Where the other tools are better
 
