@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["leaflet"],
+    "rootDir": "site/app",
+    "outDir": "site/js",
+    "noEmit": false,
+    "noEmitOnError": true
+  },
+  "include": ["site/app"]
+}

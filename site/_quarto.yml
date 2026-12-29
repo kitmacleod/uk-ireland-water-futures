@@ -1,6 +1,7 @@
 project:
   type: website
-  resources: [app/, data/, vendor/, fonts/, images/]
+  pre-render: npm run build # Turns the TypeScript in app/ into the JavaScript in js/.
+  resources: [js/, data/, vendor/, fonts/, images/]
 
 website:
   title: "Water futures"

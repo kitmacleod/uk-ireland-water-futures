@@ -2,7 +2,7 @@
 
 A website that shows how water supply and demand are projected to change for a chosen place, in about 2035 and 2050. It has a simple view for residents and a detailed view for water professionals, both built from the same published figures.
 
-- **Pages:** Quarto and plain JavaScript in `site/`. [How the JavaScript is organised](docs/javascript.md)
+- **Pages:** Quarto and TypeScript in `site/`. [How the TypeScript is organised](docs/typescript.md)
 - **Data:** Python pipeline in `pipeline/`, results in `site/data/`
 - **Sources:** every dataset is listed in `data/sources.yaml`
 - **Decisions:** `site/decisions/`
@@ -11,8 +11,8 @@ A website that shows how water supply and demand are projected to change for a c
 ## Preview and test
 
 ```sh
-quarto preview site          # live preview
-npm ci                       # installs the development tools
+npm ci                       # installs the development tools, needs Node.js 22.18 or later
+quarto preview site          # live preview, which first turns the TypeScript into JavaScript
 npm run check                # formatting, linting, types, data and calculation checks
 quarto render site && npm run test:site   # browser checks, needs "npx playwright install chromium"
 ```

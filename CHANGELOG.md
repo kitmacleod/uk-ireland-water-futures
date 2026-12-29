@@ -29,6 +29,7 @@ To make a release, change the version in `package.json` and `site/_variables.yml
 
 ### Changed
 
+- The explorer and its tests are written in TypeScript instead of JavaScript. The site works as before.
 - On phones, the map comes straight after the options and above the results.
 - Shorter text on every page. In the simple view, groundwater recharge is closed until you open it.
 - Wide tables scroll inside their own box, so pages no longer scroll sideways on phones.

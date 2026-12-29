@@ -56,4 +56,4 @@ The [methodology](methodology.qmd) explains how the figures were made.
 
 ## Everything else
 
-The files behind the whole site are in [`site/data/`](https://github.com/kitmacleod/uk-ireland-water-futures/tree/main/site/data), and [`types.d.ts`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/types.d.ts) describes their fields.
+The files behind the whole site are in [`site/data/`](https://github.com/kitmacleod/uk-ireland-water-futures/tree/main/site/data), and [`types.ts`](https://github.com/kitmacleod/uk-ireland-water-futures/blob/main/site/app/types.ts) describes their fields.
