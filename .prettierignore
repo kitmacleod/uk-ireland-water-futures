@@ -2,8 +2,7 @@
 *
 !*/
 !*.js
-!*.mjs
-!*.d.ts
+!*.ts
 !/package.json
 !/tsconfig.json
 node_modules/
@@ -11,3 +10,4 @@ raw/
 site/_site/
 site/.quarto/
 site/vendor/
+site/js/

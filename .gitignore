@@ -8,3 +8,5 @@ node_modules
 site/_site/
 site/.quarto/
 site/.gitignore
+# Compiled from site/app/ by "npm run build"
+site/js/

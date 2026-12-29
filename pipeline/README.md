@@ -35,6 +35,6 @@ Run `england.py` before `geography.py`, which uses its zone names.
 
 1. Add it to `data/sources.yaml` with `status: planned`.
 2. For a published table or a country summary, add a block to `data/regions.yaml`. No code is needed.
-3. For a new type of data, add a download step to `download.py` and a script here that writes one file to `site/data/`, then load it in `site/app/data.js` and describe it in `site/app/types.d.ts`.
+3. For a new type of data, add a download step to `download.py` and a script here that writes one file to `site/data/`, then load it in `site/app/data.ts` and describe it in `site/app/types.ts`.
 4. Add a test that checks one total or value printed in the source.
 5. Set `status: used`, then run `regions.py` and `pages.py`.

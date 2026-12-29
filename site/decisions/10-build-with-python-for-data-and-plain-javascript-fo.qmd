@@ -1,12 +1,12 @@
 ---
-title: "10. Build with Python for data and plain JavaScript for the explorer"
-description: "Use Python for the pipeline, Leaflet for the map and no JavaScript framework or build step."
-status: "Proposed, changed 26 December 2026"
+title: "10. Build with Python for data and TypeScript for the explorer"
+description: "Use Python for the pipeline, Leaflet for the map and no JavaScript framework."
+status: "Proposed, changed 29 December 2026"
 order: 10
 toc: false
 ---
 
-**Status:** Proposed, changed 26 December 2026
+**Status:** Proposed, changed 29 December 2026
 
 ## Context
 
@@ -14,12 +14,12 @@ The site needs one interactive page. The rest is text.
 
 ## Decision
 
-Use Python for the pipeline, Leaflet for the map and no JavaScript framework or build step. Every result is also readable as text or a table.
+Use Python for the pipeline, TypeScript for the explorer, Leaflet for the map and no JavaScript framework. Every result is also readable as text or a table.
 
 ## Rejected
 
-React with MapLibre was the first plan. It suits a larger application, but it adds a build chain that a Quarto site does not need. Shiny and Streamlit need a running server.
+React with MapLibre was the first plan. It suits a larger application, but it adds a framework and a bundler that one page does not need. Plain JavaScript with types in comments was used until 29 December 2026. TypeScript says the same with less text and checks the tests too. Shiny and Streamlit need a running server.
 
 ## Consequences
 
-The code is easy to host and change. If the explorer grows much larger, this should be revisited.
+Browsers cannot run TypeScript, so each build first turns it into JavaScript, file by file. Previewing the site now needs Node.js. If the explorer grows much larger, this should be revisited.
